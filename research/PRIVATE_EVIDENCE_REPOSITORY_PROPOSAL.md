@@ -1,6 +1,12 @@
 # Ehdotus: tutkimuskohtainen yksityinen aineistorepo
 
-7.10.2026 · suunnittelumuistio · ei vielä toteutettu
+7.10.2026 · alkuperäinen suunnittelumuistio
+
+**Tilanne 5.12.2026:** yksityinen repo on perustettu ja ensimmäinen rajattu
+tallennus-, tiivistetarkastus-, nouto- ja viitetietueen vientityökalu on toteutettu.
+Katso [käyttöohje](../docs/RESEARCH_EVIDENCE_STORE.md). Alla kuvattu laajempi
+PR-, agentti- ja arviointiautomaatio on edelleen suunnitelma. Pelkkä arkistointi
+ei tee lähde- tai väitetarkastusta.
 
 ## Tarkoitus
 

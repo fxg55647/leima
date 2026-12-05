@@ -5,6 +5,13 @@ ei generoitu artikkeli. Pysyvät lähde- ja väitetunnisteet yhdistävät esityk
 
 **Uusi osallistuja:** [aloita tästä](START_HERE.md).
 
+**Yksityinen aineistovarasto:** [käyttöohje](../docs/RESEARCH_EVIDENCE_STORE.md).
+`python -m research.evidence_store` tallentaa hankitun lähdetiedoston erilliseen
+yksityiseen Git-klooniin, tarkistaa tiivisteet, noutaa aineiston tarkastettavaksi
+ja vie rajatun julkisen viitetietueen. Julkaisu yksityisen repon staging-haaraan
+on erillinen komento. Viitetietueiden renderöinti ja agentti-/PR-automaatio eivät
+vielä kuulu tutkimusrakentajaan.
+
 Valinnainen `reviews`-lista tallentaa myös arviot, joissa ei löydy huomautuksia.
 Yksi arvio koskee yhtä kohdetta ja sisältää tekijän, päivän, tarkastetun version,
 täyden commit-SHA:n, kohteen tiivisteen, tarkastuksen syvyyden ja rajat sekä
