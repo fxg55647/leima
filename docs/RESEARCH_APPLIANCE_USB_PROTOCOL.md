@@ -161,6 +161,17 @@ muuten `PACKAGE_CHANGED`. Silta kutsuu tätä vasta, kun ZIP on tarkistettu ja t
 
 ### Selainmetodit
 
+`browser.observe` hyväksyy valinnaiset `text_offset` (0–2147483647, oletus 0) ja
+`text_limit` (1–50000, oletus 50000). Vastauksen `text_offset`, `text_total_length`
+ja `next_text_offset` kuvaavat palautettua tekstiosaa. Jatka `next_text_offset`-arvosta,
+kunnes se on null. Offsetit ovat JavaScriptin UTF-16-koodiyksiköitä. Kukin kutsu lukee
+elävän sivun ja korvaa aiemmat elementtiviitteet; sivun muuttuessa aloita lukeminen
+alusta. `TEXT_PAGED` kertoo jatkettavasta tekstistä, ei pysyvästä katkaisusta.
+`browser.capture` tallentaa koko `document.body.innerText`-tekstin tiedostoon
+`visible-text.txt` riippumatta havaintojen sivutusrajasta. Nykyiset frame- ja
+Shadow DOM -rajoitukset sekä tietosuojan vientisuodattimet ovat edelleen voimassa.
+
+
 Tilaa muuttavat metodit (`browser.navigate`, `browser.click`, `browser.type`, `browser.back`,
 `browser.capture`) vaativat `request_id`:n (1–64 merkkiä `[A-Za-z0-9_-]`). Sama `request_id`
 uudelleen palauttaa tallennetun lopputuloksen (`"replayed": true`) tai saman virheen, eikä toimintoa

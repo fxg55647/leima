@@ -5,6 +5,11 @@ ei generoitu artikkeli. Pysyvät lähde- ja väitetunnisteet yhdistävät esityk
 
 **Uusi osallistuja:** [aloita tästä](START_HERE.md).
 
+**Lähdekartta ja tutkijahakemisto:** [käyttö- ja päivitysohje](../docs/RESEARCH_SOURCE_MAP.md).
+`python -m research.source_map` rakentaa tutkimuksesta ja lähdekatalogista
+haettavan paikallisen kartan. Viittaukset, saatavuus, lukutila ja tekijät
+säilyvät erillisinä tietueina. Tutkijakortit perustuvat kirjattuun tekijyyteen.
+
 **Yksityinen aineistovarasto:** [käyttöohje](../docs/RESEARCH_EVIDENCE_STORE.md).
 `python -m research.evidence_store` tallentaa hankitun lähdetiedoston erilliseen
 yksityiseen Git-klooniin, tarkistaa tiivisteet, noutaa aineiston tarkastettavaksi
@@ -96,11 +101,66 @@ ei lisätä tähän julkiseen malliin. Renderer hylkää muut kuin public-lähte
 korvaa ihmisen metadatan tietosuojatarkistusta. `access: public` tarkoittaa tässä
 metadatan julkaisukelpoisuutta, ei kokotekstin lisenssiä tai vapaata saatavuutta.
 
+## Julkinen tutkimusnäkymä ja hankkeen esittelysivusto
+
+Leima Researchin yhteyteen julkaistaan verkossa kaksi yleisölle tarkoitettua tuotosta.
+
+- **Tutkimuksen julkinen HTML-lukunäkymä.** Tutkimusversiosta generoitu `index.html`
+  julkaistaan osoitteessa, jonka voi avata ilman kirjautumista. Lukija voi lukea
+  tutkimuksen ja avata väitteisiin liittyvät lähdekohdat, epävarmuudet ja arviot.
+- **Leima Researchin julkinen esittelysivusto.** Sivusto kertoo, mitä hankkeessa
+  tapahtuu, miten ihmiset ja agentit keräävät ja tarkastavat lähteitä sekä mitä
+  väitteiden versiointi, arviot ja Leima-leimat merkitsevät lukijalle. Sivustolta
+  pääsee lukemaan julkaistua tutkimusta.
+
+### Ehdotus lähdeviitteiden ja arvioiden esitystavaksi
+
+- Artikkelissa arvioitavan väitteen vieressä näkyy klikattava lähdeviite, kuten
+  `[1]`. Se avaa lähteen nimen, tarkan kohdan (esimerkiksi sivun, taulukon tai
+  aikakoodin), linkin alkuperäiseen lähteeseen ja mahdollisen julkaisukelpoisen
+  katkelman. Pysyvä osoite yksilöi väitteen, lähdekohdan ja arvioidun version.
+- Jokaisessa uudessa lähdearviossa (`verdict`) näytetään **sanallinen arvioluokka**
+  (esimerkiksi *Tukee täysin*, *Tukee osittain* tai *Ei riitä arviointiin*),
+  **yhden virkkeen perustelu** ja avattava **koko arvio**. Virke kertoo, mitä
+  lähde osoittaa ja mikä olennainen rajaus jää voimaan. Se tallennetaan osaksi
+  samaa arvioitua versiota. Vanha arvio saa näyttää saatavilla olevat tiedot.
+- Arvio koskee yhtä väite–lähdekohta-paria. Tutkimuksen väitteen kokonaistila ja
+  lähteen lukutila näytetään omina tietoinaan. Jos samasta väitteestä on useita
+  lähdearvioita, lukija voi avata kunkin erikseen ja nähdä myös eriävät arviot.
+
+#### Vertailtavat avaustavat
+
+Viitenumeron vieressä voi olla arvioluokkaa kuvaava väripiste. Sanallinen luokka
+ja yhden virkkeen perustelu näkyvät esikatselussa, kun lukija vie osoittimen
+viitteelle tai kohdistaa sen näppäimistöllä. Esikatselu kertoo, että viitteestä
+voi avata koko arvion. Kosketusnäytöllä napautus avaa arvion suoraan.
+
+- **Modaali** antaa pitkälle arviolle tilaa artikkelin päällä ja palauttaa
+  kohdistuksen suljettaessa samaan viitteeseen.
+- **Tekstin alle avautuva arvio** pitää väitteen ja arvion samassa lukujärjestyksessä.
+  Pitkä arvio siirtää jäljempänä olevaa tekstiä.
+- **Sivupaneeli** näyttää väitteen ja arvion rinnakkain leveällä näytöllä.
+  Kapealla näytöllä sama sisältö voi avautua tekstin alle.
+
 ## Seuraavat kokonaisuudet
 
+- Valinnainen nanopublication-vienti yksittäisille, erikseen valituille väitteille:
+  väite, lähdeperusta/alkuperätiedot ja julkaisutiedot RDF-muodossa sekä muodon
+  validointi. Nykyinen tutkimuspaketti säilyy ensisijaisena; verkkoon julkaiseminen
+  on erillinen toiminto. Kokeile ensin Finlex-esimerkillä. Hypoteesin tila säilyy
+  viennissä eikä vienti merkitse väitteen vahvistamista.
+- Valinnaiset tarkemmat viittaukset ja esitystilat: tavallinen teksti,
+  klikattavat pysyvät väitetunnisteet sekä tarkastusnäkymä, jossa näkyvät tarkat
+  lähdekohdat, epävarmuudet ja arvioinnit. Viittaus erottaa tutkimuksen, väitteen
+  ja arvioidun version; tunnisteet eivät vaihdu tekstin järjestyksen mukana.
+  Beetle-tutkimus voi alkaa tavallisena tekstinä ja saada rakenteiset viitteet
+  vähitellen. Näiden käyttöä ei edellytetä kaikilta tutkimuksilta.
 - Kirjallisuuskatsaus, lähdepaketit ja tarkat kohtaviitteet Japanin tutkimukseen.
+- [Rekursiivinen viitehaku ja samalla päivittyvä tutkimuskentän kartta](../docs/RESEARCH_SOURCE_MAP.md#suunnitelma-rekursiivinen-viitehaku-ja-päivittyvä-tutkimuskentän-kartta).
 - Työ- ja kustannuslokin formaatti sekä yhteenvedot (puuttuva tieto erikseen).
-- Väitemuutosten vaikutusraportti ja julkaisuversioiden vertailu.
+- [HTML-versionäkymä, versionumerointi ja Arweave-julkaisu](../docs/RESEARCH_RELEASE_PLAN.md).
+  Suunnitelma kattaa myös yksittäisten lähdeviitteiden tallennuksen ja agenttien haun.
+- [Päivittäinen julkaiseminen julkisessa tutkimuspäiväkirjassa](../docs/RESEARCH_RELEASE_PLAN.md#päivittäinen-julkaiseminen).
 - RO-Crate-profiili ja riippumaton validointi.
 - Lähteistetty simulaatio/peli, jonka oletukset ovat erillisiä tutkimustuloksista.
 - Leima-integraatio release-manifestille; rakentaja ei kutsu leimauspalvelua.
