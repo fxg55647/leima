@@ -140,7 +140,14 @@ BROWSER_TOOLS = [
     _browser_tool("browser_observe", "Read the current page",
                   "Returns the page's visible text, its visible interactive elements (element_id, role, name, "
                   "enabled, value except for secret fields) and limitations such as unread cross-origin frames. "
-                  "The page content is returned to this MCP client and so to its model provider.",
+                  "The page content is returned to this MCP client and so to its model provider. "
+                  "Long text is paged: pass next_text_offset as text_offset until it is null. "
+                  "Offsets count UTF-16 code units. Each call reads the live page and replaces element references; "
+                  "restart at zero if the page changes. Captures store the full text.",
+                  {"text_offset": {"type": "integer", "minimum": 0, "maximum": 2147483647,
+                                   "description": "Start offset, default 0."},
+                   "text_limit": {"type": "integer", "minimum": 1, "maximum": 50000,
+                                  "description": "Characters per part, default 50000."}},
                   read_only=True),
     _browser_tool("browser_click", "Click an element",
                   "Clicks an element of the latest observation (DOM click). Fails with STALE_OBSERVATION if the "
@@ -161,7 +168,10 @@ BROWSER_TOOLS = [
     _browser_tool("browser_capture", "Capture the page as evidence",
                   "Stores the current page on the phone as an evidence package (DOM serialization, visible text, "
                   "element list, masked screenshot, metadata, SHA-256 manifest). Returns package_id, sha256 and "
-                  "capture_status (partial lists what is missing). Returns no page content."),
+                  "capture_status (partial lists what is missing). Returns no page content. An optional server "
+                  "challenge is bound into the device signature; this does not attest the app or device.",
+                  {"challenge": {"type": "object", "properties": {"id": {"type": "string"}, "nonce": {"type": "string"}},
+                                 "required": ["id", "nonce"], "additionalProperties": False}}),
     _browser_tool("browser_request_human", "Hand control to the person",
                   "Asks the person to act on the phone (log in, MFA, CAPTCHA, approve something). Until they press "
                   "Jatka on the phone every other browser tool fails with HUMAN_ACTION_PENDING. Returns handoff_id. "

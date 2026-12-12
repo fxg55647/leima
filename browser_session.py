@@ -94,9 +94,11 @@ class EvidenceBodyLimitMiddleware:
         self.app = app
 
     async def __call__(self, scope, receive, send):
-        if scope['type'] != 'http' or scope.get('method') != 'POST' or scope.get('path') != '/api/evidence/browser-sessions':
+        paths = {'/api/evidence/browser-sessions': MAX_ZIP_BYTES + 1024 * 1024,
+                 '/api/evidence/capture-verifications': 5 * 1024 * 1024}
+        if scope['type'] != 'http' or scope.get('method') != 'POST' or scope.get('path') not in paths:
             return await self.app(scope, receive, send)
-        limit = MAX_ZIP_BYTES + 1024 * 1024  # bounded multipart overhead
+        limit = paths[scope['path']]  # bounded multipart overhead
         chunks = deque()
         size = 0
         while True:

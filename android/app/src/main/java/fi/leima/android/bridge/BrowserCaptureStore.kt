@@ -16,7 +16,7 @@ import java.util.zip.ZipOutputStream
 object BrowserCaptureStore {
     const val ZIP_NAME = "evidence.zip"
     private val REQUIRED = setOf("metadata.json", "observation.json", "dom.html", "visible-text.txt")
-    private val OPTIONAL = setOf("screenshot.png")
+    private val OPTIONAL = setOf("screenshot.png", "capture-receipt.json")
 
     fun finish(directory: File, files: Map<String, ByteArray>): File {
         require(files.keys.containsAll(REQUIRED) && (files.keys - REQUIRED - OPTIONAL).isEmpty()) { "Unexpected capture files ${files.keys}" }

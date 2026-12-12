@@ -20,6 +20,7 @@ class BrowserControllerTest {
         var page = PageState("https://example.org/a?token=abc&q=kissa#frag", "Example", false, 1, true)
         var crossOriginFrames = 0
         val commands = mutableListOf<String>()
+        var lastObserveArgs = JSONObject()
         val navigations = mutableListOf<String>()
         var clickError: String? = null
         var shotBytes = byteArrayOf(1, 2, 3)
@@ -34,6 +35,7 @@ class BrowserControllerTest {
         override fun settle(timeoutMs: Long) = state()
         override fun pageCommand(command: String, args: JSONObject, timeoutMs: Long): JSONObject {
             check(); commands += command
+            if (command == "observe") lastObserveArgs = JSONObject(args.toString())
             return when (command) {
                 "observe" -> JSONObject().put("url", page.url).put("title", page.title).put("ready_state", "complete")
                     .put("visible_text", "Hello").put("elements", JSONArray().put(JSONObject().put("element_id", "el_1").put("role", "button")))
@@ -59,6 +61,20 @@ class BrowserControllerTest {
     private fun JSONObject.req(id: String) = put("request_id", id)
 
     private fun code(block: () -> Unit): String = try { block(); "none" } catch (e: ProtocolError) { e.code }
+
+    @Test
+    fun observeForwardsOnlyValidatedPagingAndCaptureRequestsFullText() {
+        val c = controller()
+        c.observe(JSONObject().put("text_offset", 50000).put("text_limit", 1000).put("capture_full_text", true))
+        assertEquals(50000, host.lastObserveArgs.getInt("text_offset"))
+        assertEquals(1000, host.lastObserveArgs.getInt("text_limit"))
+        assertFalse(host.lastObserveArgs.has("capture_full_text"))
+        assertEquals("BAD_REQUEST", code { c.observe(JSONObject().put("text_limit", 50001)) })
+        assertEquals("BAD_REQUEST", code { c.observe(JSONObject().put("text_offset", -1)) })
+        assertEquals("BAD_REQUEST", code { c.observe(JSONObject().put("text_offset", 0.5)) })
+        c.capture(JSONObject().req("full-text"))
+        assertTrue(host.lastObserveArgs.getBoolean("capture_full_text"))
+    }
 
     @Test
     fun clickNeedsTheCurrentObservationAndInvalidatesIt() {

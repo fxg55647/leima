@@ -24,12 +24,18 @@ from bridge.client import pair, session, sync, unpair  # noqa: E402
 from bridge.config import BridgeConfig  # noqa: E402
 from bridge.errors import BridgeError  # noqa: E402
 from bridge.leima_api import capture_metadata, leima_url, stamp_archived  # noqa: E402
+from bridge.leima_api import capture_auth_request
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m bridge", description="Leima USB-silta")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("devices", help="listaa USB-laitteet")
+    commands.add_parser("capture-challenge", help="hae palvelimen tallennushaaste")
+    receipt_cmd = commands.add_parser("verify-receipt", help="lähetä arkistoitu paketti allekirjoituksen ja haasteen tarkistukseen")
+    receipt_cmd.add_argument("sha256")
+    receipt_cmd.add_argument("--archive")
+    receipt_cmd.add_argument("--yes", action="store_true", help="hyväksy paketin lähetys palvelimelle")
     for name, text in (("pair", "parita tämä PC puhelimeen"), ("status", "näytä puhelimen tila"), ("unpair", "poista paritus")):
         commands.add_parser(name, help=text).add_argument("--serial", help="laitteen ADB-sarjanumero")
     sync_cmd = commands.add_parser("sync", help="siirrä paketit puhelimesta PC:n arkistoon")
@@ -62,6 +68,21 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     try:
+        if args.command == "capture-challenge":
+            print(json.dumps(capture_auth_request("capture-challenges"), indent=2))
+            return 0
+        if args.command == "verify-receipt":
+            archive = Archive(args.archive)
+            row = archive.find(args.sha256)
+            archive.verify_entry(row["sha256"])
+            if not args.yes and input(f"Lähetetään koko paketti palvelimelle {leima_url()}. Jatketaanko? [y/N] ").strip().lower() != "y":
+                return 1
+            package = (archive.root / row["path"]).read_bytes()
+            result = capture_auth_request("capture-verifications", package)
+            if result.get("package_sha256") != row["sha256"]:
+                raise BridgeError("CAPTURE_MISMATCH", "Verification refers to another package")
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            return 0
         if args.command == "stamp":
             return stamp_command(args)
         if args.command in ("verify", "tag"):

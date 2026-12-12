@@ -20,6 +20,24 @@ def leima_url() -> str:
     return os.environ.get("LEIMA_URL", DEFAULT_LEIMA_URL).rstrip("/")
 
 
+def capture_auth_request(path: str, package: bytes | None = None) -> dict:
+    """Authenticated challenge/verification API; bearer key never appears in the URL."""
+    key = os.environ.get("LEIMA_CAPTURE_API_KEY", "")
+    if not key:
+        raise BridgeError("AUTH_REQUIRED", "Set LEIMA_CAPTURE_API_KEY to an authorized Leima API key")
+    if package is not None and len(package) > MAX_UPLOAD_BYTES:
+        raise BridgeError("PACKAGE_TOO_LARGE", "Capture exceeds verification upload limit")
+    try:
+        response = requests.post(f"{leima_url()}/api/evidence/{path}",
+            headers={"Authorization": f"Bearer {key}"},
+            files={"package": ("capture.zip", package, "application/zip")} if package is not None else None,
+            timeout=60)
+        response.raise_for_status()
+        return response.json()
+    except (requests.RequestException, ValueError) as exc:
+        raise BridgeError("CAPTURE_VERIFICATION_FAILED", "Capture verification service failed; check configuration and challenge freshness") from exc
+
+
 def capture_metadata(package: bytes) -> dict:
     with zipfile.ZipFile(io.BytesIO(package)) as archive:
         return json.loads(archive.read("metadata.json"))

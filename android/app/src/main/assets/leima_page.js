@@ -169,14 +169,23 @@
     store.observationId = args.observation_id;
     store.elements = refs;
     var text = document.body ? document.body.innerText || "" : "";
-    var truncated = text.length > MAX_TEXT;
-    if (truncated) limitations.push({ code: "TEXT_TRUNCATED", count: MAX_TEXT, detail: "visible_text was cut" });
+    var offset = args.text_offset === undefined ? 0 : args.text_offset;
+    var limit = args.text_limit === undefined ? MAX_TEXT : args.text_limit;
+    if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > MAX_TEXT)
+      return { error: "BAD_REQUEST", detail: "text_offset must be nonnegative and text_limit must be 1..50000" };
+    offset = Math.min(offset, text.length);
+    var end = args.capture_full_text ? text.length : Math.min(offset + limit, text.length);
+    if (!args.capture_full_text && end < text.length)
+      limitations.push({ code: "TEXT_PAGED", count: text.length, detail: "Read more using text_offset=next_text_offset" });
     frameLimitations(limitations);
     return {
       url: location.href,
       title: document.title,
       ready_state: document.readyState,
-      visible_text: truncated ? text.slice(0, MAX_TEXT) : text,
+      visible_text: text.slice(offset, end),
+      text_offset: offset,
+      text_total_length: text.length,
+      next_text_offset: end < text.length ? end : null,
       elements: elements,
       limitations: limitations,
       human_action_hints: humanActionHints()

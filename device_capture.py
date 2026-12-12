@@ -8,6 +8,7 @@ import hashlib
 import io
 import sys
 import zipfile
+from capture_receipt import verify_receipt
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -38,6 +39,7 @@ class DeviceCapture:
     manifest_sha256: str
     metadata: dict
     visible_text: str
+    receipt: dict | None = None
 
     @property
     def url(self) -> str:
@@ -54,12 +56,20 @@ def parse(package_bytes: bytes) -> DeviceCapture:
     with zipfile.ZipFile(io.BytesIO(package_bytes)) as archive:
         manifest_bytes = archive.read("manifest.json")
         visible_text = archive.read("visible-text.txt").decode("utf-8", errors="replace")
+        receipt = None
+        if "capture-receipt.json" in info["manifest"]["files"]:
+            try:
+                receipt = verify_receipt(archive.read("capture-receipt.json"),
+                    {name: archive.read(name) for name in info["manifest"]["files"] if name != "capture-receipt.json"})
+            except ValueError as exc:
+                raise DeviceCaptureError(str(exc)) from exc
     return DeviceCapture(
         package_bytes=package_bytes,
         package_sha256=hashlib.sha256(package_bytes).hexdigest(),
         manifest_sha256=hashlib.sha256(manifest_bytes).hexdigest(),
         metadata=info["details"],
         visible_text=visible_text,
+        receipt=receipt,
     )
 
 
@@ -83,8 +93,16 @@ def source_block(capture: DeviceCapture) -> dict:
             "webview_version": m.get("webViewVersion"),
             "certificate": m.get("certificate"),
             "export_policy_at_capture": m.get("exportPolicy"),
+            "receipt": capture.receipt,
         },
     }
+
+
+def limits(capture: DeviceCapture) -> list[str]:
+    result = list(LIMITS)
+    if capture.receipt:
+        result[2] = "The capture signature verifies against an included self-asserted key; app and device are not attested."
+    return result
 
 
 def analysis_text(capture: DeviceCapture) -> str:

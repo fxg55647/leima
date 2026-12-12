@@ -162,3 +162,23 @@ def test_relabelled_element_is_stale(page):
     result = run(page, "click", observation_id="obs_1", element_id=element)
     assert result["error"] == "STALE_OBSERVATION" and "changed" in result["detail"]
     assert page.evaluate("document.body.dataset.clicked") is None
+
+
+def test_long_text_is_paged_and_capture_keeps_the_tail(page):
+    text = "A" * 50000 + "TAIL" * 2500
+    page.set_content("<body><p>" + text + "</p></body>")
+    first = run(page, "observe", observation_id="first")
+    assert first["visible_text"] == text[:50000]
+    assert first["text_total_length"] == len(text)
+    assert first["next_text_offset"] == 50000
+    second = run(page, "observe", observation_id="second", text_offset=50000)
+    assert first["visible_text"] + second["visible_text"] == text
+    assert second["next_text_offset"] is None
+    full = run(page, "observe", observation_id="capture", capture_full_text=True)
+    assert full["visible_text"] == text and full["next_text_offset"] is None
+    assert not any(x["code"] in {"TEXT_TRUNCATED", "TEXT_PAGED"} for x in full["limitations"])
+
+
+@pytest.mark.parametrize("params", [{"text_offset": -1}, {"text_limit": 0}, {"text_limit": 50001}, {"text_offset": 1.5}])
+def test_invalid_text_paging_is_rejected(page, params):
+    assert run(page, "observe", observation_id="invalid", **params)["error"] == "BAD_REQUEST"

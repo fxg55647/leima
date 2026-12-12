@@ -19,7 +19,7 @@ KINDS = {
     "photo": (1, {"photo.jpg", "metadata.json"}, set(), set()),
     "screenshot": (1, {"screenshot.png", "metadata.json"}, set(), set()),
     "meeting": (2, None, set(), {"signature.json"}),
-    "browser": (1, {"metadata.json", "observation.json", "dom.html", "visible-text.txt"}, {"screenshot.png"}, set()),
+    "browser": (1, {"metadata.json", "observation.json", "dom.html", "visible-text.txt"}, {"screenshot.png", "capture-receipt.json"}, set()),
 }
 
 
@@ -115,4 +115,6 @@ if __name__ == "__main__":
         result = verify(sys.argv[1])
     except (OSError, ValueError, KeyError, zipfile.BadZipFile) as error:
         sys.exit(f"INVALID: {error}")
-    print(f"Hashes valid ({result['kind']}). Package is unsigned by any trusted party; origin and timestamps are not authenticated.")
+    print(f"Hashes valid ({result['kind']}). This check does not authenticate the app/device, source origin or timestamps.")
+    if "capture-receipt.json" in result["manifest"]["files"]:
+        print("Capture receipt present; this envelope checker does not verify its signature. Use capture_receipt.py or the server verification API.")

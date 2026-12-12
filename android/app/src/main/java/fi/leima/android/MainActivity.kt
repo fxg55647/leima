@@ -423,7 +423,8 @@ class MainActivity : ComponentActivity() {
                 onActivity = { action -> runOnUiThread { status = "USB-agentti $action." } },
                 onControlChanged = { snap -> runOnUiThread { control = snap } },
                 privateOrigins = privateOrigins,
-                initialExportPolicy = savedExportPolicy())
+                initialExportPolicy = savedExportPolicy(),
+                receiptSigner = fi.leima.android.bridge.CaptureReceipt::sign)
             browserControl = browser
             control = browser.snapshot()
             BridgeServer {

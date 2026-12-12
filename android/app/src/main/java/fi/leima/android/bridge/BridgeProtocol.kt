@@ -135,7 +135,7 @@ class BridgeConnection(
     private fun browserResult(browser: BrowserController, method: String, params: JSONObject): JSONObject {
         return when (method) {
             "browser.navigate" -> browser.navigate(params)
-            "browser.observe" -> browser.observe()
+            "browser.observe" -> browser.observe(params)
             "browser.click" -> browser.click(params)
             "browser.type" -> browser.type(params)
             "browser.back" -> browser.back(params)

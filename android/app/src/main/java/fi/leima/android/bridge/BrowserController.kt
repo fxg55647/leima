@@ -83,6 +83,7 @@ class BrowserController(
     private val onControlChanged: (ControlSnapshot) -> Unit = {},
     private val privateOrigins: PrivateOriginStore? = null,
     initialExportPolicy: ExportPolicy = ExportPolicy.AUTO,
+    private val receiptSigner: ((Map<String, ByteArray>, JSONObject?) -> ByteArray)? = null,
 ) {
     /** Set by the person on the phone; the agent cannot change it. */
     @Volatile var exportPolicy: ExportPolicy = initialExportPolicy
@@ -153,15 +154,26 @@ class BrowserController(
         ControlSnapshot(state, sessionId, handoff, exportPolicy)
     }
 
-    fun observe(): JSONObject {
+    fun observe(params: JSONObject = JSONObject()): JSONObject {
         ensureAgentAllowed()
-        return observeNow()
+        return observeNow(params)
     }
 
-    private fun observeNow(): JSONObject = synchronized(lock) {
+    private fun observeNow(params: JSONObject = JSONObject()): JSONObject = synchronized(lock) {
+        val paging = JSONObject()
+        for (key in listOf("text_offset", "text_limit")) {
+            if (params.has(key)) {
+                val value = params.opt(key)
+                if (value !is Number || value.toDouble() != value.toLong().toDouble() ||
+                    value.toLong() < (if (key == "text_limit") 1 else 0) ||
+                    value.toLong() > (if (key == "text_limit") 50000L else Int.MAX_VALUE.toLong()))
+                    throw ProtocolError("BAD_REQUEST", "Invalid $key")
+                paging.put(key, value.toInt())
+            }
+        }
         val state = host.state()
         val id = "obs_" + token(9)
-        val page = pageCommand("observe", JSONObject().put("observation_id", id))
+        val page = pageCommand("observe", paging.put("observation_id", id))
         observationId = id
         observationGeneration = state.generation
         onActivity("luki sivun ${hostOf(state.url)}")
@@ -169,6 +181,9 @@ class BrowserController(
             .put("url", page.optString("url", state.url)).put("title", page.optString("title", state.title))
             .put("loading", state.loading || page.optString("ready_state") != "complete")
             .put("visible_text", page.optString("visible_text"))
+            .put("text_offset", page.optInt("text_offset"))
+            .put("text_total_length", page.optInt("text_total_length"))
+            .put("next_text_offset", page.opt("next_text_offset") ?: JSONObject.NULL)
             .put("elements", page.optJSONArray("elements") ?: JSONArray())
             .put("limitations", page.optJSONArray("limitations") ?: JSONArray())
             .put("human_action_hints", page.optJSONArray("human_action_hints") ?: JSONArray())
@@ -229,7 +244,18 @@ class BrowserController(
             .put("sha256", BrowserCaptureStore.sha256Hex(stored.png))
     }
 
-    fun capture(params: JSONObject): JSONObject = mutating(params) { captureNow() }
+    fun capture(params: JSONObject): JSONObject = mutating(params) {
+        val challenge = if (params.has("challenge")) {
+            val raw = params.optJSONObject("challenge") ?: throw ProtocolError("BAD_REQUEST", "challenge must be an object")
+            if (raw.keys().asSequence().toSet() != setOf("id", "nonce") ||
+                listOf("id", "nonce").any { raw.opt(it) !is String || raw.getString(it).length !in 1..128 }) {
+                throw ProtocolError("BAD_REQUEST", "challenge requires id and nonce strings")
+            }
+            JSONObject(raw.toString())
+        } else null
+        if (challenge != null && receiptSigner == null) throw ProtocolError("SIGNING_UNAVAILABLE", "Capture signer is unavailable")
+        captureNow(challenge)
+    }
 
     /** One chunk of the latest screenshot. Same handoff and export checks as taking it. */
     fun screenshotRead(params: JSONObject): JSONObject {
@@ -501,12 +527,12 @@ class BrowserController(
         return host.screenshot(list, cssWidth) to list.size
     }
 
-    private fun captureNow(): JSONObject {
+    private fun captureNow(challenge: JSONObject?): JSONObject {
         val startedAt = clock()
         val startedNanos = elapsedNanos()
         val state = host.state()
         onActivity("tallentaa lähteen ${hostOf(state.url)}")
-        val observation = pageCommand("observe", JSONObject().put("observation_id", "cap_" + token(6)))
+        val observation = pageCommand("observe", JSONObject().put("observation_id", "cap_" + token(6)).put("capture_full_text", true))
         val dom = pageCommand("dom", JSONObject())
         val missing = JSONArray()
         val files = linkedMapOf<String, ByteArray>()
@@ -551,6 +577,7 @@ class BrowserController(
             .put("timing", "Files are captured one after another; the package is not an atomic snapshot")
             .put("scope", "Integrity of these bytes only. Not proof of origin, server response, time or truth.")
         files["metadata.json"] = metadata.toString(2).toByteArray(Charsets.UTF_8)
+        receiptSigner?.let { signer -> files["capture-receipt.json"] = signer(files.toMap(), challenge) }
         val zip = BrowserCaptureStore.finish(File(captureRoot, UUID.randomUUID().toString()), files)
         return JSONObject().put("package_id", "evidence:${zip.parentFile!!.name}").put("kind", "browser")
             .put("capture_status", metadata.getString("captureStatus")).put("missing", missing)
