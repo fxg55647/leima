@@ -60,7 +60,9 @@ def test_initialize_and_tools_list(mcp):
     assert 'tools' in init['result']['capabilities']
     assert mcp({'jsonrpc': '2.0', 'method': 'notifications/initialized'}).status_code == 202
     tools = mcp(rpc('tools/list')).json()['result']['tools']
-    assert [t['name'] for t in tools] == ['stamp_citation']
+    assert [t['name'] for t in tools] == ['stamp_citation', 'get_provider_reputation', 'search_leima_records',
+                                          'get_leima_record', 'verify_leima_record',
+                                          'verify_access_offer', 'check_access_response']
 
 
 def test_unknown_protocol_version_falls_back_to_latest(mcp):

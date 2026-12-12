@@ -51,13 +51,15 @@ from browser_session import EvidenceBodyLimitMiddleware, MAX_ZIP_BYTES
 import email_eml
 from fpdf import FPDF
 from irys_sdk import Builder
-from irys_sdk.bundle.tags import from_dict as tags_from_dict
+from irys_sdk.bundle.tags import encode_tags
+from irys_sdk.bundle.constants import MAX_TAG_BYTES
 import device_capture
 from capture_receipt import ChallengeStore
 import evidence_package
 import mcp_server
 import historical_email_anchor
 import historical_email_policy
+from research import ldp
 import historical_email_proof
 import proof_delivery
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -382,6 +384,11 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
 templates.env.filters["b64encode"] = lambda s: base64.b64encode(s.encode("utf-8")).decode("ascii") if isinstance(s, str) else base64.b64encode(s).decode("ascii")
 templates.env.globals["deploy_sha"] = os.getenv("VERCEL_GIT_COMMIT_SHA", "")[:7]
+
+
+@app.get("/.well-known/leima.json")
+def leima_discovery():
+    return ldp.discovery()
 templates.env.globals["test_network"] = IRYS_NETWORK == "devnet"
 _MD_ALLOWED_TAGS = ["p", "strong", "em", "ul", "ol", "li", "blockquote", "code", "pre", "br", "h1", "h2", "h3"]
 templates.env.filters["md"] = lambda text: bleach.clean(
@@ -2112,8 +2119,7 @@ def _irys_upload(data: bytes, content_type: str, tags: dict) -> str:
     if IRYS_RPC_URL:
         builder = builder.rpc_url(IRYS_RPC_URL)
     uploader = builder.build()
-    all_tags = {"Content-Type": content_type, "App-Name": "Leima", **tags}
-    result = uploader.upload(bytearray(data), tags_from_dict(all_tags))
+    result = uploader.upload(bytearray(data), pairs)
     return result["id"]
 
 
@@ -2152,6 +2158,12 @@ def _check_c2pa(image_bytes: bytes, mime: str) -> dict | None:
             label = assertion.get("label", "")
             data = assertion.get("data", {})
             if label == "c2pa.actions":
+    all_tags = {"Content-Type": content_type, "App-Name": "Leima", **tags}
+    # Irys represents repeated tag names as separate pairs.
+    pairs = [(name, item) for name, value in all_tags.items()
+             for item in (value if isinstance(value, list) else [value])]
+    if len(encode_tags(pairs)) > MAX_TAG_BYTES:
+        raise ValueError(f"Public tags exceed {MAX_TAG_BYTES} bytes. Shorten metadata.")
                 for a in data.get("actions", []):
                     act = a.get("action", "")
                     if act:
@@ -3401,7 +3413,8 @@ async def mcp_endpoint(request: Request):
         return JSONResponse({"jsonrpc": "2.0", "id": None,
                              "error": {"code": -32600, "message": "Batch requests are not supported"}},
                             status_code=400)
-    response = await run_in_threadpool(mcp_server.handle_message, message, _mcp_call_tool)
+    response = await run_in_threadpool(mcp_server.handle_message, message, _mcp_call_tool,
+                                       tools=[*mcp_server.TOOLS, *ldp.TOOLS])
     if response is None:
         return Response(status_code=202)
     return JSONResponse(response)
@@ -3463,6 +3476,12 @@ async def api_code_review(body: CodeReviewRequest):
             "application/json",
             {"Leima-Type": "code-review"},
         )
+    if name in ldp.TOOL_NAMES:
+        try:
+            return ldp.call(name, arguments)
+        except (ValueError, TypeError, KeyError, AttributeError, RecursionError,
+                http_requests.RequestException) as exc:
+            raise mcp_server.ToolError("LDP lookup or verification failed") from exc
         arweave_url = f"{IRYS_GATEWAY}/{tx_id}"
     except Exception:
         tx_id = ""

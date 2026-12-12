@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Leima Discovery Protocol 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["body", "signature"],
+  "properties": {
+    "body": {"$ref":"#/$defs/encoded", "description":"Unpadded base64url of UTF-8 JSON conforming to #/$defs/body"},
+    "signature": {"$ref":"#/$defs/encoded", "description":"Ed25519 or P-256 ECDSA SHA-256 DER over ASCII Leima-LDP-v1, a zero byte and decoded body bytes"}
+  },
+  "$defs": {
+    "sealedContent": {
+      "description":"Decoded content for private, shared and paid records. Binary fields use unpadded base64url.",
+      "type":"object","additionalProperties":false,
+      "required":["preview","nonce","ciphertext","proof","slots"],
+      "properties":{
+        "preview":{"type":"string","pattern":"^[A-Za-z0-9_-]*$"},
+        "nonce":{"$ref":"#/$defs/encoded","minLength":16,"maxLength":16},
+        "ciphertext":{"$ref":"#/$defs/encoded","minLength":22},
+        "proof":{"$ref":"#/$defs/encoded","minLength":43,"maxLength":43},
+        "slots":{"type":"array","minItems":1,"maxItems":32,"items":{"$ref":"#/$defs/encoded","minLength":107,"maxLength":107}}
+      }
+    },
+    "encoded": {"type":"string","pattern":"^[A-Za-z0-9_-]+$"},
+    "text": {"type":"string","minLength":1,"maxLength":256},
+    "body": {
+      "type":"object","additionalProperties":false,
+      "required":["public_key","metadata","content"],
+      "properties":{
+        "public_key":{"$ref":"#/$defs/encoded","description":"DER SubjectPublicKeyInfo"},
+        "content":{"type":"string","pattern":"^[A-Za-z0-9_-]*$"},
+        "name":{"$ref":"#/$defs/text","description":"Optional self-declared public name"},
+        "original":{"$ref":"#"},
+        "metadata":{
+          "type":"object","required":["type"],"additionalProperties":false,
+          "properties":{
+            "type":{"$ref":"#/$defs/text"},
+            "access":{"enum":["public","private","shared","paid"]},
+            "resource":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+            "provider":{"type":"string","pattern":"^[A-Za-z0-9_-]{43}$"},
+            "research_id":{"$ref":"#/$defs/text"},
+            "version":{"$ref":"#/$defs/text"},
+            "claim_id":{"$ref":"#/$defs/text"},
+            "citation_id":{"$ref":"#/$defs/text"},
+            "doi":{"$ref":"#/$defs/text"},
+            "language":{"type":"string","pattern":"^[a-zA-Z]{2,3}(-[a-zA-Z]{4})?(-([a-zA-Z]{2}|[0-9]{3}))?$"},
+            "keywords":{"type":"array","minItems":1,"maxItems":16,"uniqueItems":true,"items":{"$ref":"#/$defs/text"}},
+            "concepts":{"type":"array","minItems":1,"maxItems":16,"uniqueItems":true,
+                        "items":{"$ref":"#/$defs/text","format":"uri","pattern":"^[Hh][Tt][Tt][Pp][Ss]?://"}}
+          }
+        }
+      }
+    }
+  }
+}
