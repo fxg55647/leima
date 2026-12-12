@@ -1,5 +1,9 @@
 import os
 import io
+import zipfile
+from pathlib import Path
+from research import build as research_build
+from research import reader as research_reader
 
 import asyncio
 import base64
@@ -31,6 +35,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingRes
 from pydantic import BaseModel
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
+from credentials.routes import router as vc_key_router
 from starlette.concurrency import run_in_threadpool
 from fpdf.enums import MethodReturnValue
 from google.genai import types
@@ -48,6 +53,7 @@ from fpdf import FPDF
 from irys_sdk import Builder
 from irys_sdk.bundle.tags import from_dict as tags_from_dict
 import device_capture
+from capture_receipt import ChallengeStore
 import evidence_package
 import mcp_server
 import historical_email_anchor
@@ -370,13 +376,14 @@ def _fetch_monitor_hashes(token: str) -> dict | None:
 
 
 app = FastAPI()
+app.include_router(vc_key_router)
 app.add_middleware(EvidenceBodyLimitMiddleware)
 app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
 templates.env.filters["b64encode"] = lambda s: base64.b64encode(s.encode("utf-8")).decode("ascii") if isinstance(s, str) else base64.b64encode(s).decode("ascii")
 templates.env.globals["deploy_sha"] = os.getenv("VERCEL_GIT_COMMIT_SHA", "")[:7]
-_MD_ALLOWED_TAGS = ["p", "strong", "em", "ul", "ol", "li", "blockquote", "code", "pre", "br", "h1", "h2", "h3"]
 templates.env.globals["test_network"] = IRYS_NETWORK == "devnet"
+_MD_ALLOWED_TAGS = ["p", "strong", "em", "ul", "ol", "li", "blockquote", "code", "pre", "br", "h1", "h2", "h3"]
 templates.env.filters["md"] = lambda text: bleach.clean(
     _md.markdown(text or "", extensions=["nl2br"]),
     tags=_MD_ALLOWED_TAGS, strip=True
@@ -1602,6 +1609,80 @@ def _fix_doc_links(html: str) -> str:
             return f'href="{href}" target="_blank" rel="noopener"'
         return m.group(0)
     return re.sub(r'href="([^"]+)"', replace, html)
+
+# Only explicitly listed studies are public. Other directories may contain drafts.
+_STUDIES = {"japan-americas": "Tutkimussuunnitelma", "example": "Esimerkki"}
+if os.getenv("LEIMA_BEETLE_PREVIEW") == "1":
+    _STUDIES["bombardier-beetle"] = "Paikallinen tutkimusluonnos"
+
+
+def _study_path(slug):
+    if slug not in _STUDIES:
+        raise HTTPException(status_code=404)
+    return Path(__file__).parent / "research" / slug / "research.json"
+
+
+def _research_page(request, title, **context):
+    return templates.TemplateResponse("research.html", {
+        "request": request, "title": title, "readme_intro": _readme_intro(),
+        "tread_intro": _tread_intro(), "community_intro": _community_intro(), **context,
+    })
+
+
+@app.get("/research", response_class=HTMLResponse)
+def research_library(request: Request):
+    studies = [(slug, kind, json.loads(_study_path(slug).read_text(encoding="utf-8")))
+               for slug, kind in _STUDIES.items()]
+    return _research_page(request, "Tutkimukset", studies=studies)
+
+
+_RESEARCH_VIEWS = {"article": "Artikkeli", "sources": "Lähteet", "reviews": "Arvioinnit",
+                   "audit": "Auditointi", "appendix": "Liitteet"}
+
+
+@app.get("/research/{slug}", response_class=HTMLResponse)
+def research_article(request: Request, slug: str):
+    return _study_page(request, slug, "article")
+
+
+def _study_page(request, slug, view):
+    path = _study_path(slug)
+    extended = (path.parent / "reader.json").exists()
+    views = _RESEARCH_VIEWS if extended else {"article": "Artikkeli", "audit": "Auditointi"}
+    if view not in views:
+        raise HTTPException(status_code=404)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    reader = research_reader.reader(path.parent, data, view) if extended else None
+    content = ""
+    if not extended or view == "audit":
+        markdown = research_build.text_view(data, view == "audit")
+        html = _md.markdown(markdown, extensions=["nl2br", "sane_lists"])
+        clean = bleach.clean(html, tags=[*_MD_ALLOWED_TAGS, "a"], attributes={"a": ["href"]},
+                             protocols=["https", "http"], strip=True)
+        content = bleach.linkify(clean, skip_tags=["pre", "code"])
+    title = data["title"] if view == "article" else views[view] + " – " + data["title"]
+    return _research_page(request, title, slug=slug, view=view, views=views, content=content,
+                          reader=reader, study=data)
+
+
+@app.get("/research/{slug}/package.zip")
+def research_package(slug: str):
+    files = research_build.package_files(_study_path(slug))
+    for name, body in research_reader.companions(_study_path(slug).parent).items():
+        files["materials/" + name] = body
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, content in files.items():
+            archive.writestr(name, content)
+    return Response(buffer.getvalue(), media_type="application/zip", headers={
+        "Content-Disposition": f'attachment; filename="{slug}.zip"',
+    })
+
+
+@app.get("/research/{slug}/{view}", response_class=HTMLResponse)
+def research_section(request: Request, slug: str, view: str):
+    return _study_page(request, slug, view)
+
 
 @app.get("/docs/{name}", response_class=HTMLResponse)
 async def doc_page(request: Request, name: str):
@@ -3028,6 +3109,45 @@ async def api_stamp(body: StampRequest):
 DEVICE_CAPTURE_MAX_BYTES = 4 * 1024 * 1024  # under Vercel's request body limit
 
 
+def _capture_challenge_store(request: Request):
+    keys = _mcp_keys()
+    if not keys or not _mcp_authorized(request, keys):
+        raise HTTPException(status_code=401, detail="Capture verification requires an authorized caller")
+    path = os.getenv("LEIMA_CAPTURE_CHALLENGE_DB", "")
+    if not path:
+        raise HTTPException(status_code=503, detail="Durable capture challenge storage is not configured")
+    auth = request.headers.get("authorization", "")
+    supplied = auth[7:].strip() if auth.lower().startswith("bearer ") else request.query_params.get("key", "")
+    return ChallengeStore(path), hashlib.sha256(supplied.encode()).hexdigest()
+
+
+@app.post("/api/evidence/capture-challenges")
+async def issue_capture_challenge(request: Request):
+    store, owner = _capture_challenge_store(request)
+    return await run_in_threadpool(store.issue, owner)
+
+
+@app.post("/api/evidence/capture-verifications")
+async def verify_capture_receipt(request: Request, package: UploadFile = File(...)):
+    store, owner = _capture_challenge_store(request)
+    raw = await package.read(DEVICE_CAPTURE_MAX_BYTES + 1)
+    await package.close()
+    if len(raw) > DEVICE_CAPTURE_MAX_BYTES:
+        raise HTTPException(status_code=413, detail="Capture package too large")
+    try:
+        capture = await run_in_threadpool(device_capture.parse, raw)
+        if not capture.receipt or not capture.receipt["challenge"]:
+            raise ValueError("A signed capture with a server challenge is required")
+        await run_in_threadpool(store.consume, capture.receipt["challenge"], owner, capture.package_sha256)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return {"type": "LeimaCaptureVerification", "schema_version": "0.1",
+            "package_sha256": capture.package_sha256, "manifest_sha256": capture.manifest_sha256,
+            "checks": {**capture.receipt, "challenge": "verified_single_use", "payload_integrity": "verified"},
+            "limits": ["The public key is self-asserted; app, device and source origin are not attested.",
+                       "The challenge proves fresh signing, not fresh source acquisition."]}
+
+
 @app.post("/api/stamp/device-capture")
 async def api_stamp_device_capture(
     claim: str = Form(...),
@@ -3105,7 +3225,7 @@ async def api_stamp_device_capture(
             "package_url": f"{LEIMA_URL}/download/{session_id}/package.zip",
             "storage": _storage_info(),
         },
-        "limits": device_capture.LIMITS,
+        "limits": device_capture.limits(capture),
         "citation": citation,
     })
 

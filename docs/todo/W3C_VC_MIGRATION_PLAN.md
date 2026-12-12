@@ -1,6 +1,15 @@
 # Leiman siirtyminen W3C Verifiable Credentials -malliin
 
-Päiväys: 22.9.2026. Tila: toteutusehdotus ja TODO, ei toteutettu ominaisuus.
+Päiväys 22.9.2026. Päivitys 12.12.2026. Avainhistorian ensimmäinen paikallinen toteutus on valmis. VC-myöntäminen ja tuotantokäyttö ovat kesken.
+
+### Päätös 12.12.2026 — HTTPS-identiteetti ja riippumaton avainhistoria
+
+Leima käyttää pysyvää HTTPS-myöntäjätunnistetta. Domainin hallinta yksin ei anna oikeutta vaihtaa luotettuja avaimia. Tuotantodomainia ja vaihtoväliä ei ole lukittu.
+
+- Offline-työkaluissa kutsuttava `credentials.keys.append_event` allekirjoittaa Ed25519-juuriavaimella ES256-julkisen avaimen vaihdon (`rotate`) tai perumisen (`revoke`). Ensimmäisellä kutsulla historia on tyhjä lista ja edellinen tiiviste on None. Aika on Unix-sekunteja ja kasvaa joka tapahtumassa. Julkaise vain jo voimaan tulleet tapahtumat. Peruminen hylkää toistaiseksi myös aiemmat allekirjoitukset kyseisellä avaimella.
+- Säilytä palautettu JSON-lista myös domainin ulkopuolella. Viimeisen tietueen SHA-256-tiiviste sitoo koko ketjun edeltäjäviitteiden kautta. Suunniteltu Arweave-julkaisu sisältää vain tiivisteen ja algoritmin. Julkaisua tai riippumatonta arkistointia ei ole vielä kytketty.
+- Palvelin lukee asetukset `VC_ISSUER`, `VC_ROOT_PUBLIC` (32 julkista tavua base64url-muodossa ilman täytettä), `VC_HISTORY_FILE` (JSON-listan polku) ja `VC_HISTORY_HEAD` (palautettu tiiviste). Yksityinen juuriavain jää palvelimen ulkopuolelle. Ilman tiedostopolun asetusta molemmat reitit palauttavat 404.
+- `/.well-known/jwks.json` näyttää aktiiviset avaimet. `/.well-known/leima-key-history.json` tarjoaa koko allekirjoitetun historian. Tarkistaja antaa `verify_history`-funktiolle erikseen luotetun myöntäjän, julkisen juuriavaimen ja viimeisimmän tiivisteen. Vanha tiiviste todistaa vain oman historiaversionsa. Ennen tuotantoa toteutetaan riippumaton jakelu ja tuoreuden tarkistus sekä juuriavaimen palautumismenettely. `key_at` edellyttää luotettua aikaa, jota VC:n oma päiväys ei yksin osoita.
 
 ## 1. Tavoite ja suositus
 

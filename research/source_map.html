@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lähdekartta ja tutkijahakemisto · Leima</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ed,#17221f);--fg:light-dark(#20382f,#e5eee8);--panel:light-dark(#fff,#23352d);--muted:light-dark(#52645b,#b3c5b9);--line:light-dark(#b5c5b9,#62776c);--active:light-dark(#205f4b,#a1dfbf);--active-text:light-dark(#fff,#142c22)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}main{max-width:1220px;margin:auto;padding:28px}h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.2}h2{font-size:1.35rem}h3{font-size:1.08rem}p{margin:.5rem 0}a{color:var(--active)}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;text-align:left}button:hover{outline:2px solid var(--line)}button[aria-pressed=true]{background:var(--active);color:var(--active-text)}input,select{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px;max-width:100%;min-height:44px}label{display:grid;gap:4px}small,.muted{color:var(--muted)}button[aria-pressed=true] small{color:inherit}small{display:block}nav,.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:24px 0}.controls label:first-child{flex:1;min-width:190px}.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}.graph{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}.column{min-width:0;display:grid;gap:14px}.column h3{margin:0 0 8px}.node{position:relative;z-index:1;width:100%;overflow-wrap:anywhere;box-shadow:none}.node strong{font-weight:600;display:block}.node small{font-size:.8rem}svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.detail{background:var(--panel);border-radius:12px;padding:22px;align-self:start;min-width:0;overflow-wrap:anywhere}.detail h2{margin-top:0}.detail section{margin:20px 0}.detail ul{padding-left:20px}.inline-buttons{display:flex;flex-wrap:wrap;gap:8px}.person-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.person{background:var(--panel);padding:20px;border-radius:12px;min-width:0;overflow-wrap:anywhere}.person:target{outline:3px solid var(--active)}.person h3{margin:0}.directory{margin-top:40px}.edge-list{margin-top:20px}.edge-list ul{padding-left:24px}.notice{max-width:85ch}.chip{font-size:.85rem}.empty{padding:18px 0;color:var(--muted)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--active);outline-offset:3px}@media(max-width:850px){.layout{grid-template-columns:1fr}}@media(max-width:480px){main{padding:16px}.graph{grid-template-columns:1fr;gap:24px}.wires{display:none}.person-grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><small>LEIMA RESEARCH · LÄHTEET JA IHMISET</small><h1>Lähdekartta ja kuka on kuka</h1><p id="question"></p><p class="muted notice">Kartta näyttää tunnetut lähteet ja kirjatut viittaukset. Nuoli tarkoittaa viittausta, ei väitteen tukemista. Tutkijahakemisto perustuu tähän kokoelmaan kirjattuun tekijyyteen, eikä ole kattava luettelo alan tutkijoista.</p><small id="updated"></small></header>
+<nav><a href="#map-section">Lähdekartta</a><a href="#people">Tutkijahakemisto</a><a href="#citations">Viittausluettelo</a></nav>
+<section id="map-section"><h2>Lähdekartta</h2><div class="controls"><label>Hae lähteistä<input id="source-query" type="search" placeholder="Nimi, aihe, otsikko tai DOI"></label><label>Lukutila<select id="reading"><option value="all">Kaikki</option><option value="not_read">Ei luettu</option><option value="partial">Osittain luettu</option><option value="read">Luettu kirjatusti</option></select></label><label>Saatavuus<select id="availability"><option value="all">Kaikki</option><option value="needs_human">Tarvitsee ihmistä</option><option value="queued">Hankintajonossa</option><option value="stored">Tallennettu</option><option value="available">Saatavilla</option><option value="unknown">Ei tarkistettu</option></select></label></div>
+<p id="count" class="muted" aria-live="polite"></p><div class="layout"><div><div class="graph" id="graph"><svg class="wires" aria-hidden="true"></svg><div class="column"><h3>Tutkimuksen lähtölähteet</h3><div id="primary" class="column"></div></div><div class="column"><h3>Viitteet ja muut lähteet</h3><div id="references" class="column"></div></div></div></div><article id="detail" class="detail" aria-live="polite"></article></div></section>
+<section id="people" class="directory"><h2>Kuka on kuka koppistutkimuksessa</h2><p class="muted">Aihe kuvaa linkitettyä julkaisua. Se ei ole koko henkilön uran tai asiantuntemuksen arvio. Nykyisiä työpaikkoja ja yhteystietoja ei päätellä vanhoista julkaisuista.</p><div class="controls"><label>Hae tutkijoista<input id="people-query" type="search" placeholder="Nimi tai julkaisun aihe"></label></div><div id="person-list" class="person-grid"></div></section>
+<section id="citations" class="edge-list"><h2>Varmennetut viittausyhteydet</h2><p class="muted">Luettelo sisältää vain kirjatut yhteydet. Yhteyden puuttuminen ei osoita, etteivätkö artikkelit viittaisi toisiinsa.</p><ul id="edge-list"></ul></section>
+<noscript>Kartan käyttö vaatii JavaScriptin. Lähteiden alkuperäistiedot löytyvät research.json- ja source-catalog.json-tiedostoista.</noscript>
+</main><script id="map-data" type="application/json">__SOURCE_MAP_DATA__</script>
+<script>
+(()=>{
+ const d=JSON.parse(document.getElementById('map-data').textContent);
+ const byId=Object.fromEntries(d.sources.map(s=>[s.id,s]));
+ const people=Object.fromEntries(d.people.map(p=>[p.id,p]));
+ const reading={not_read:'Ei luettu',partial:'Osittain luettu',read:'Luettu kirjatusti'};
+ const availability={unknown:'Saatavuus tarkistamatta',queued:'Hankintajonossa',available:'Saatavilla',stored:'Tallennettu',needs_human:'Tarvitsee ihmisen apua'};
+ const $=id=>document.getElementById(id);
+ const el=(tag,value,parent)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(parent)parent.append(n);return n;};
+ const link=(text,url,parent)=>{const n=el('a',text,parent);n.href=url;return n;};
+ const sourceButton=(s,parent)=>{const b=el('button',s.label,parent);b.type='button';b.addEventListener('click',()=>select(s.id));return b;};
+ let selected=d.sources[0]?.id;
+ $('question').textContent=d.question;$('updated').textContent='Viimeisin kirjattu metatietotarkastus: '+d.updated_on+' · Muutokset tulevat näkyviin uudelleenrakennuksessa.';
+ function draw(){
+   const graph=$('graph'),svg=graph.querySelector('svg'),r=graph.getBoundingClientRect();svg.replaceChildren();
+   if(r.width<300)return;
+   const defs=document.createElementNS(svg.namespaceURI,'defs');
+   const marker=document.createElementNS(svg.namespaceURI,'marker');marker.id='arrow';marker.setAttribute('viewBox','0 0 10 10');marker.setAttribute('refX','9');marker.setAttribute('refY','5');marker.setAttribute('markerWidth','6');marker.setAttribute('markerHeight','6');marker.setAttribute('orient','auto');
+   const tip=document.createElementNS(svg.namespaceURI,'path');tip.setAttribute('d','M0 0L10 5L0 10Z');tip.setAttribute('fill','var(--line)');marker.append(tip);defs.append(marker);svg.append(defs);
+   d.citations.forEach(e=>{const a=$('node-'+e.from),b=$('node-'+e.to);if(!a||!b)return;const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();const p=document.createElementNS(svg.namespaceURI,'path');const x1=x.right-r.left+2,y1=x.top+x.height/2-r.top,x2=y.left-r.left-5,y2=y.top+y.height/2-r.top;
+     p.setAttribute('d',`M${x1} ${y1} C${x1+18} ${y1},${x2-18} ${y2},${x2} ${y2}`);p.setAttribute('fill','none');p.setAttribute('stroke',e.from===selected||e.to===selected?'var(--active)':'var(--line)');p.setAttribute('stroke-width','1.5');p.setAttribute('marker-end','url(#arrow)');svg.append(p);});
+ }
+ function select(id){selected=id;document.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',String(n.id==='node-'+id)));const s=byId[id],box=$('detail');box.replaceChildren();
+   if(!s){el('p','Ei valittua lähdettä.',box);return;}
+   el('small',s.id+' · '+s.label,box);el('h2',s.title,box);link('Avaa alkuperäislähde',s.url,box);el('p','Aihe: '+s.topic,box);
+   const state=el('section',undefined,box);el('h3','Työn tila',state);el('p',availability[s.availability]+' · '+reading[s.reading],state);el('p',s.reading_scope,state);el('p','Seuraava tehtävä: '+s.next_action,state);
+   const authors=el('section',undefined,box);el('h3','Tekijät',authors);const names=el('div',undefined,authors);names.className='inline-buttons';s.authors.forEach(id=>link(people[id].name,'#person-'+id,names));if(!s.authors_complete)el('p','Tekijäluettelo on vielä täydentämättä.',authors);
+   const citations=el('section',undefined,box);el('h3','Kirjatut viittaukset',citations);const outgoing=d.citations.filter(e=>e.from===id),incoming=d.citations.filter(e=>e.to===id);
+   if(!outgoing.length&&!incoming.length)el('p','Ei vielä kirjattuja yhteyksiä; lähdeluettelo voi olla tarkastamatta.',citations);
+   outgoing.forEach(e=>{const p=el('p',undefined,citations);el('span','Viittaa: ',p);sourceButton(byId[e.to],p);});incoming.forEach(e=>{const p=el('p',undefined,citations);el('span','Tähän viittaa: ',p);sourceButton(byId[e.from],p);});
+   const claims=el('section',undefined,box);el('h3','Suhde tutkimusväitteisiin',claims);if(!d.claims[id].length)el('p','Ei kirjattua näyttösuhdetta.',claims);d.claims[id].forEach(c=>{el('p',c.id+' · '+c.relation+' — '+c.text,claims);el('p',c.rationale,claims);});
+   const basis=el('details',undefined,box);el('summary','Metatietojen tarkastusperusta',basis);el('p',s.checked_on+' · '+s.locator,basis);el('p',s.scope,basis);link('Tarkastettu tietolähde',s.basis_url,basis);draw();
+ }
+ function renderSources(){const query=$('source-query').value.toLocaleLowerCase('fi'),mode=$('reading').value,access=$('availability').value;
+   const visible=d.sources.filter(s=>[s.title,s.label,s.topic,s.doi,...s.authors.map(id=>people[id].name)].join(' ').toLocaleLowerCase('fi').includes(query)&&(mode==='all'||s.reading===mode)&&(access==='all'||s.availability===access));
+   $('primary').replaceChildren();$('references').replaceChildren();visible.forEach(s=>{const parent=s.primary?$('primary'):$('references'),b=sourceButton(s,parent);b.id='node-'+s.id;b.className='node';b.textContent='';el('strong',s.label,b);el('small',s.topic,b);el('small',reading[s.reading]+' · '+availability[s.availability],b);b.setAttribute('aria-pressed',String(s.id===selected));});
+   $('count').textContent=visible.length+' / '+d.sources.length+' lähdettä · '+d.citations.length+' kirjattua viittausyhteyttä yhteensä';
+   if(!visible.length){el('p','Ei hakua vastaavia lähteitä.',$('primary'));select(null);}else if(!visible.some(s=>s.id===selected))select(visible[0].id);else draw();
+ }
+ function renderPeople(){const query=$('people-query').value.toLocaleLowerCase('fi');$('person-list').replaceChildren();let count=0;
+   d.people.forEach(p=>{const works=d.sources.filter(s=>s.authors.includes(p.id));if(![p.name,...works.map(s=>s.topic)].join(' ').toLocaleLowerCase('fi').includes(query))return;count++;const card=el('article',undefined,$('person-list'));card.className='person';card.id='person-'+p.id;el('h3',p.name,card);el('p','Kirjatut julkaisut tässä kokoelmassa: '+works.length,card);
+     works.forEach(s=>{const b=sourceButton(s,card);b.addEventListener('click',()=>{$('source-query').value='';$('reading').value='all';$('availability').value='all';renderSources();select(s.id);$('map-section').scrollIntoView({behavior:'auto'});});el('p',s.topic,card);const basis=el('small',s.checked_on+' · '+s.locator+' · ',card);link('Tekijyyden lähde',s.basis_url,basis);});});
+   if(!count)el('p','Ei hakua vastaavia tutkijoita.',$('person-list'));
+ }
+ d.citations.forEach(e=>{const li=el('li',undefined,$('edge-list'));el('span',byId[e.from].label+' → '+byId[e.to].label+' · '+e.locator+' · '+e.checked_on+' ',li);link('Tarkastusperusta',e.basis_url,li);});
+ ['source-query','reading','availability'].forEach(id=>$(id).addEventListener('input',renderSources));$('people-query').addEventListener('input',renderPeople);
+ renderSources();select(selected);renderPeople();new ResizeObserver(draw).observe($('graph'));
+})();
+</script></body></html>

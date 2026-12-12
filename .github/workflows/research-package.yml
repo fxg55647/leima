@@ -1,9 +1,9 @@
 name: Research package
 on:
   push:
-    paths: ['research/**', 'tests/test_research_package.py', 'tests/test_research_evidence_store.py', '.github/workflows/research-package.yml']
+    paths: ['research/**', 'tests/test_research_package.py', 'tests/test_research_evidence_store.py', 'tests/test_source_map.py', '.github/workflows/research-package.yml']
   pull_request:
-    paths: ['research/**', 'tests/test_research_package.py', 'tests/test_research_evidence_store.py', '.github/workflows/research-package.yml']
+    paths: ['research/**', 'tests/test_research_package.py', 'tests/test_research_evidence_store.py', 'tests/test_source_map.py', '.github/workflows/research-package.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,7 +22,7 @@ jobs:
       - name: Test validation and reproducibility
         run: |
           python -m pip install pytest requests python-dotenv
-          python -m pytest tests/test_research_package.py tests/test_research_evidence_store.py -q
+          python -m pytest tests/test_research_package.py tests/test_research_evidence_store.py tests/test_source_map.py -q
       - uses: actions/upload-artifact@v4
         with:
           name: research-${{ github.sha }}

@@ -357,14 +357,11 @@ def web_view(data):
 <main id="research">{''.join(cards)}{activities_html}<section id="criticism"><h2>Vahvimmat vastaväitteet ja avoimet tarkistukset</h2>{''.join(reviews) or '<p>Ei kirjattuja kritiikkejä. Tämä ei tarkoita, että tutkimus olisi tarkastettu.</p>'}</section><section id="game"><h2>Pelattava tulkinta</h2><p>{esc(data.get('game',{}).get('disclaimer','Ei pelimallia.'))}</p>{''.join(scenes)}</section></main></html>'''
 
 
-def build(input_path, output):
+def package_files(input_path):
     # Git may check out CRLF on Windows. Publish the same LF bytes on every host.
     raw = input_path.read_bytes().replace(b'\r\n', b'\n')
     data = json.loads(raw)
     validate(data)
-    if output.resolve() == input_path.parent.resolve() or output.resolve() in input_path.resolve().parents:
-        raise ValueError("Output must be separate from the authored input")
-    output.mkdir(parents=True, exist_ok=True)
     files = {"research.json": raw, "article.md": text_view(data).encode(),
              "audit.md": text_view(data, True).encode(), "index.html": web_view(data).encode()}
     graph = [
@@ -422,6 +419,14 @@ def build(input_path, output):
     files["ro-crate-metadata.json"] = (json.dumps({"@context": "https://w3id.org/ro/crate/1.3/context", "@graph": graph}, ensure_ascii=False, indent=2) + '\n').encode()
     # This external envelope avoids hashing a manifest containing its own hash or stamp.
     files["release-manifest.json"] = (json.dumps({"schema_version": "0.1", "research_version": data["version"], "files": {name: digest(content) for name, content in files.items()}}, indent=2) + '\n').encode()
+    return files
+
+
+def build(input_path, output):
+    if output.resolve() == input_path.parent.resolve() or output.resolve() in input_path.resolve().parents:
+        raise ValueError("Output must be separate from the authored input")
+    files = package_files(input_path)
+    output.mkdir(parents=True, exist_ok=True)
     for name, content in files.items():
         (output / name).write_bytes(content)
     return files

@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Leima-viitteet",
+  "version": "0.1.0",
+  "description": "Vertaa HTML-viitteen tiivisteitä julkaistuun Leima-leimatietueeseen.",
+  "background": { "service_worker": "verify.js" },
+  "host_permissions": ["https://gateway.irys.xyz/*"],
+  "content_scripts": [{
+    "matches": ["https://*/*", "http://*/*"],
+    "js": ["hover.js"]
+  }]
+}

@@ -1,0 +1,50 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix npx: <http://purl.org/nanopub/x/> .
+@prefix ns1: <https://leima.fi/ns/evidence#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sub: <https://w3id.org/np/RAnbKOzchdbXLhfwIqeEzWwARZOj5KsUn358fYY0Mmo2w/> .
+@prefix this: <https://w3id.org/np/RAnbKOzchdbXLhfwIqeEzWwARZOj5KsUn358fYY0Mmo2w> .
+
+sub:Head {
+    this: a np:Nanopublication ;
+        np:hasAssertion sub:assertion ;
+        np:hasProvenance sub:provenance ;
+        np:hasPublicationInfo sub:pubinfo .
+}
+
+sub:assertion {
+    <https://raw.githubusercontent.com/fxg55647/leima/46a32ceee538f1c6782d018e503a15da75c01aba/research/example/research.json> dcterms:hasVersion "0.1.0" ;
+        dcterms:identifier "leima-research-demo" ;
+        ns1:packageSha256 "d17bfbd9fb5e40d41f8c08fff23f783e133e493d35fec925c5628ba97230cfdb" .
+
+    sub:assessment a ns1:IndependentEvidenceAttestation ;
+        dcterms:identifier "L1" ;
+        dcterms:source <https://www.finlex.fi/fi/lainsaadanto/1999/731> ;
+        rdf:value "Strongly matches" ;
+        prov:wasAttributedTo <https://leima.fi/> ;
+        prov:wasDerivedFrom <https://devnet.irys.xyz/HCvnSNnTw1MtUJ9VWgEwPB4USChfy6wxZP8nQkkWpfQY> ;
+        ns1:inputHash "6cfb94badbe4ae8e3950ff55e25e8d4f956cadc9c3682d71f72f0eaecd599296" ;
+        ns1:reviewedClaim sub:claim ;
+        ns1:sourceLocator "17 §, 1 momentti" .
+
+    sub:claim rdf:value "Suomen virallisia kieliä ovat suomi ja ruotsi" .
+
+    <https://www.finlex.fi/fi/lainsaadanto/1999/731> dcterms:identifier "S1" .
+}
+
+sub:provenance {
+    sub:assertion prov:wasDerivedFrom <https://raw.githubusercontent.com/fxg55647/leima/46a32ceee538f1c6782d018e503a15da75c01aba/research/example/research.json> .
+}
+
+sub:pubinfo {
+    sub:sig npx:hasAlgorithm "RSA" ;
+        npx:hasPublicKey "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsgQEOOcKcqnGThFu31jDSDmCTS7/dzE3vt2S58Il3kSgd4X/+3+kFZjfvA5Y63y4MPR2Z6uC+xZx6ciBBIwOEMNp9JGJ/gMnYBZ6bqrKH9VNHSCgVkweWITSvi+8H6MTywwVk/p+jQkxbyCzJNG+w7D+shMGq3bTOmB0qFNPcvJj9xS22QSUJrcXn6DRkvGRU2qnlAMV2fEshBUK9Fqch9Ww+OQN938/sA+WIMYOHcOvtCsgPHSV24CxiXCFOcmK1ewkvo0NgLBAbmVBBY4a1YX9Yr5IMDDvq80SKqZDIiNs+Q69/4lN81wXmZx9m0W2jzpadE2PoTHjo/caA7FnUQIDAQAB" ;
+        npx:hasSignature "JjiKFhPVjx3kNk21aOV72BvNyBoAOXx3FVACgtMslZrslDLky0GRUxHSvJWH/FemsZSbNr3+I5DepXq+pVQbVVK5bW+uDPhdGvrZBbpDAijxFxTvQ/Cf4BRezHK9pELWoOiqTn2ZraR18jdQY8bqswLy6rRK2XT5EdEBFbO+1Wj3pzHVgjV/RYgXwCQ7KAkqnA9aQCywrBQ5kvqMfVqDckDswWCy5qWQLcIezdVW3iD1m4nOpZgMn1xTrH5g59zPnmwViNDoOMaTU9+Npdz6jWssROuXr3/sm0Ki7rb2SezvI2zj+hKPDwCL1oqQJTC7uYwUrqh0WuRvy8pOxb2R/A==" ;
+        npx:hasSignatureTarget this: ;
+        npx:signedBy <urn:uuid:ad3a82fd-04bf-4b13-8b2c-9a005e248fe6> .
+
+    this: dcterms:publisher <https://leima.fi/> .
+}
+

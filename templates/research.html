@@ -1,0 +1,115 @@
+{% extends "doc.html" %}
+{% block header_tagline %}Leima Research{% endblock %}
+{% block footer_tagline %}Leima Research{% endblock %}
+{% block footer_cols %}{% endblock %}
+{% block tabs_nav %}{% endblock %}
+{% block extra_style %}
+  {{ super() }}
+  .library { overflow-wrap: anywhere; }
+  .library nav { display:flex; flex-wrap:wrap; gap:.6rem 1.25rem; align-items:baseline; }
+  .library [aria-current] { color:var(--text); font-weight:700; text-decoration:none; }
+  .library section, .library article { border-top:1px solid var(--border); margin-top:1.5rem; padding-top:1.25rem; }
+  .library section h2, .library article h1 { margin-top:.4rem; line-height:1.35; }
+  .library small { color:var(--blue-deep); font-weight:600; }
+  .library .contents { background:var(--surface-input); padding:1rem 1.4rem; border-radius:8px; }
+  .library .contents h2 { margin-top:0; }
+  .library figure { margin:1rem 0; }
+  .library img { width:100%; }
+  .library figcaption { font-size:.86rem; }
+  .library iframe { width:100%; height:75vh; border:1px solid var(--border); }
+  .library table { display:block; overflow-x:auto; }
+  .library summary { cursor:pointer; padding:.5rem 0; }
+  .library :target { scroll-margin-top:1rem; }
+  .library .paper { font:1.07rem/1.72 Georgia,serif; }
+  .library .paper h1 { font-size:1.8rem; line-height:1.22; }
+  .library .paper h1 + p { font: .85rem/1.6 system-ui; margin:1rem 0 2rem; }
+  .library .paper h2 { font-size:1.22rem; }
+  .library .paper td:not(:first-child) { text-align:right; white-space:nowrap; }
+  .library .paper a[href^="#ref-"] { vertical-align:super; font-size:.75em; }
+  .library nav { font-size:.86rem; }
+  .validate-btn { display:none; }
+  @media print { header, footer, .library nav { display:none; } }
+{% endblock %}
+{% block main_content %}
+<div class="doc-wrap library prose" lang="fi">
+  {% if slug %}
+    <nav aria-label="Tutkimuksen näkymät">
+      <a href="/research">← Tutkimukset</a>
+      {% for key, label in views.items() %}
+        <a href="/research/{{ slug }}{% if key != 'article' %}/{{ key }}{% endif %}"{% if view == key %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+      {% if not reader or view == 'appendix' %}<a href="/research/{{ slug }}/package.zip" download>Lataa paketti (ZIP)</a>{% endif %}
+    </nav>
+    {% if reader and view == 'article' %}
+      <article class="paper">
+        {{ reader.article | safe }}
+        <h2>Kirjallisuus</h2>
+        <ol>{% for source in study.sources %}
+          <li id="ref-{{ loop.index }}"><a href="{{ source.url }}">{{ source.title }}</a></li>
+        {% endfor %}</ol>
+      </article>
+    {% elif reader %}
+      <article>
+        {% if content %}{{ content | safe }}{% else %}<h1>{{ views[view] }}</h1>{% endif %}
+        {% if view == 'sources' %}
+          <ol>{% for source in study.sources %}
+            <li><a href="{{ source.url }}">{{ source.title }}</a><p>{{ source.criticism }}</p></li>
+          {% endfor %}</ol>
+        {% endif %}
+        {% if view == 'appendix' %}
+          <div class="contents" id="contents">
+            <h2>Sisällys</h2>
+            <ol>
+              {% for chapter in reader.chapters %}
+                <li><a href="#{{ chapter.key }}">{{ chapter.title }}</a>
+                  {% if chapter.links %}<ul>{% for anchor, label in chapter.links %}
+                    <li><a href="#{{ anchor }}">{{ label }}</a></li>
+                  {% endfor %}</ul>{% endif %}
+                </li>
+              {% endfor %}
+              <li><a href="#files">Laskentakoodi ja tulostiedostot</a></li>
+            </ol>
+          </div>
+        {% endif %}
+        {% for chapter in reader.chapters %}
+          <section id="{{ chapter.key }}">
+
+            <h2>{{ chapter.title }}</h2>
+            {% if chapter.map_html %}
+              <iframe title="{{ chapter.title }}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" srcdoc="{{ chapter.map_html }}"></iframe>
+            {% else %}
+              {{ chapter.html | safe }}
+            {% endif %}
+            {% if view == 'appendix' %}<a href="#contents">↑ Takaisin sisällykseen</a>{% endif %}
+          </section>
+        {% endfor %}
+        {% if reader.attachments %}
+          <section id="files">
+            <h2>Laskentakoodi ja tulostiedostot</h2>
+            {% for anchor, name, body in reader.attachments %}
+              <details id="{{ anchor }}"><summary>{{ name }}</summary><pre><code>{{ body }}</code></pre></details>
+            {% endfor %}
+            {% if view == 'appendix' %}<a href="#contents">↑ Takaisin sisällykseen</a>{% endif %}
+          </section>
+        {% endif %}
+      </article>
+    {% else %}
+      <article>{{ content | safe }}</article>
+    {% endif %}
+  {% else %}
+    <h1>Tutkimukset</h1>
+    <p>Lue artikkeli tai avaa auditointi, jos haluat tarkastella lähdelainauksia, lähdekritiikkiä ja kirjattuja työvaiheita.</p>
+    {% for key, kind, study in studies %}
+      <section>
+        <small>{{ kind }} · Versio {{ study.version }} · {{ study.date }}</small>
+        <h2><a href="/research/{{ key }}">{{ study.title }}</a></h2>
+        <p>{{ study.question }}</p>
+        <nav aria-label="{{ study.title }}">
+          <a href="/research/{{ key }}">Lue artikkeli →</a>
+          <a href="/research/{{ key }}/audit">Auditointi</a>
+        </nav>
+      </section>
+    {% endfor %}
+  {% endif %}
+</div>
+{% endblock %}
