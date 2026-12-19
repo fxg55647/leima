@@ -10,7 +10,7 @@ on:
 run-name: Review ${{ inputs.request_id || github.sha }}
 
 permissions:
-  actions: write
+  contents: read
 
 jobs:
   review:
@@ -19,6 +19,7 @@ jobs:
       - name: Leima code review
         env:
           LEIMA_URL: https://leima.io
+          REVIEW_READ_TOKEN: ${{ github.token }}
           RULES_URL: https://gateway.irys.xyz/EenhCycs7RSe9thFKupexRMNkW3qriybLjN7Az4S9s4z
           CR_CHECK: |
             import sys, json, os
@@ -45,8 +46,9 @@ jobs:
                 print(f'::error title=Policy violation::{d.get("verdict","")[:300]}')
             sys.exit(0 if compliant else 1)
         run: |
-          curl -fsS -o /tmp/cr_result.json --max-time 300 -X POST \
-            -H "Content-Type: application/json" \
-            -d "{\"repo\":\"$GITHUB_REPOSITORY\",\"ref\":\"$GITHUB_SHA\",\"rules_url\":\"$RULES_URL\"}" \
-            "$LEIMA_URL/api/code-review"
+          # Keep the job-scoped read token out of command arguments and logs.
+          jq -n '{repo: env.GITHUB_REPOSITORY, ref: env.GITHUB_SHA, rules_url: env.RULES_URL, token: env.REVIEW_READ_TOKEN}' |
+            curl -fsS -o /tmp/cr_result.json --max-time 300 \
+              -H "Content-Type: application/json" --data-binary @- \
+              "$LEIMA_URL/api/code-review"
           python3 <<< "$CR_CHECK"
