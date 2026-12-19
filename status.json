@@ -1,21 +1,21 @@
 {
-  "ok": false,
+  "ok": true,
   "rapid_deploy_warning": false,
   "deployment_ok": true,
   "github_commit_unknown": false,
   "github_commit_http_status": 200,
-  "vercel_deployed_commit": "2c6efebb86d4356282e6e3943cf50cc0a8a60242",
+  "vercel_deployed_commit": "0c5e7786c033e5b8e5d5e465b0cf3ebaf0af3a1f",
   "vercel_deploying": false,
-  "vercel_service_url": "https://leima-knxfoustv-teemu-lantta-s-projects.vercel.app",
+  "vercel_service_url": "https://leima-lcyp26tb0-teemu-lantta-s-projects.vercel.app",
   "vercel_source_ok": null,
   "vercel_source_mismatches": [],
-  "review_ok": false,
+  "review_ok": true,
   "review_consecutive_failures": 0,
   "review_stuck": false,
   "deploying_commit_ok": false,
-  "expected_commit": "2c6efebb86d4356282e6e3943cf50cc0a8a60242",
-  "review_conclusion": null,
-  "cron_fresh": false,
+  "expected_commit": "0c5e7786c033e5b8e5d5e465b0cf3ebaf0af3a1f",
+  "review_conclusion": "success",
+  "cron_fresh": true,
   "workflow_states": {
     "tread.yml": "active"
   },
@@ -24,12 +24,12 @@
     "scanned_deploys": 20,
     "last_mismatch_at": null,
     "last_mismatch_commit": null,
-    "clean_since": "2026-09-21T22:55:17.049000+00:00",
+    "clean_since": "2026-09-21T23:06:51.806000+00:00",
     "deploys_last_hour": 2
   },
   "repo": "fxg55647/leima",
   "branch": "main",
-  "checked_at": "2026-12-19 14:10:42 UTC",
+  "checked_at": "2026-12-19 14:32:45 UTC",
   "monitor_files": {
     ".github/workflows/tread.yml": "84fcea4afdff876494d9577bd76d69fa75e2dce2deb966050139c73eb70e95c0",
     ".github/workflows/monthly-audit.yml": "05b3b6d6a2c1ff304e3815b6bafce8496a842283da855f14b46ac821e88d79b3",
@@ -40,6 +40,6 @@
     "code_review.py": "0e95520a00329f097d238fccfca6b15825ce8fd36110698175a1fce220bb27be",
     "POLICY.example.md": "6d90f6c32317783a5e5976a754d57d68935179113090b71b0bc03658e812006e"
   },
-  "actions_run_id": "50497121216",
-  "actions_run_url": "https://github.com/fxg55647/leima/actions/runs/50497121216"
+  "actions_run_id": "50499356458",
+  "actions_run_url": "https://github.com/fxg55647/leima/actions/runs/50499356458"
 }
