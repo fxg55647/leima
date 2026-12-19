@@ -2115,6 +2115,12 @@ def _fetch_web_context(question: str) -> tuple[str, list[str]]:
 
 
 def _irys_upload(data: bytes, content_type: str, tags: dict) -> str:
+    all_tags = {"Content-Type": content_type, "App-Name": "Leima", **tags}
+    # Irys represents repeated tag names as separate pairs.
+    pairs = [(name, item) for name, value in all_tags.items()
+             for item in (value if isinstance(value, list) else [value])]
+    if len(encode_tags(pairs)) > MAX_TAG_BYTES:
+        raise ValueError(f"Public tags exceed {MAX_TAG_BYTES} bytes. Shorten metadata.")
     builder = Builder("ethereum").wallet(IRYS_PRIVATE_KEY).network(IRYS_NETWORK)
     if IRYS_RPC_URL:
         builder = builder.rpc_url(IRYS_RPC_URL)
@@ -2158,12 +2164,6 @@ def _check_c2pa(image_bytes: bytes, mime: str) -> dict | None:
             label = assertion.get("label", "")
             data = assertion.get("data", {})
             if label == "c2pa.actions":
-    all_tags = {"Content-Type": content_type, "App-Name": "Leima", **tags}
-    # Irys represents repeated tag names as separate pairs.
-    pairs = [(name, item) for name, value in all_tags.items()
-             for item in (value if isinstance(value, list) else [value])]
-    if len(encode_tags(pairs)) > MAX_TAG_BYTES:
-        raise ValueError(f"Public tags exceed {MAX_TAG_BYTES} bytes. Shorten metadata.")
                 for a in data.get("actions", []):
                     act = a.get("action", "")
                     if act:
@@ -3392,6 +3392,12 @@ def _storage_info() -> dict:
 
 
 def _mcp_call_tool(name: str, arguments: dict) -> dict:
+    if name in ldp.TOOL_NAMES:
+        try:
+            return ldp.call(name, arguments)
+        except (ValueError, TypeError, KeyError, AttributeError, RecursionError,
+                http_requests.RequestException) as exc:
+            raise mcp_server.ToolError("LDP lookup or verification failed") from exc
     if name == "stamp_citation":
         return _stamp_citation(arguments)
     raise mcp_server.ToolError(f"Unknown tool: {name}")
@@ -3476,12 +3482,6 @@ async def api_code_review(body: CodeReviewRequest):
             "application/json",
             {"Leima-Type": "code-review"},
         )
-    if name in ldp.TOOL_NAMES:
-        try:
-            return ldp.call(name, arguments)
-        except (ValueError, TypeError, KeyError, AttributeError, RecursionError,
-                http_requests.RequestException) as exc:
-            raise mcp_server.ToolError("LDP lookup or verification failed") from exc
         arweave_url = f"{IRYS_GATEWAY}/{tx_id}"
     except Exception:
         tx_id = ""
