@@ -153,3 +153,21 @@ def test_preview_claim_cannot_turn_production_green(page, live_url, status):
     page.goto(live_url + '/app')
     expect(page.locator('#tread-text')).to_contain_text('preview reported')
     expect(page.locator('#tread-text')).not_to_contain_text('deploy matches git')
+
+
+@pytest.mark.parametrize('width,height', [(375, 560), (1024, 600)])
+def test_visible_acceptance_only_covers_verified_files(page, live_url, status, width, height):
+    page.set_viewport_size({'width': width, 'height': height})
+    status['monitor'].update(ok=False, changed=['tread_check.py'])
+    page.goto(live_url + '/app')
+    accept = page.locator('#tread-modal-accept')
+    expect(accept).to_be_in_viewport(ratio=1)
+    expect(page.locator('#tread-modal-verify')).to_be_hidden()
+    accept.click()
+    expect(page.locator('#tread-text')).to_contain_text('deploy matches git')
+    page.reload()
+    expect(page.locator('#tread-text')).to_contain_text('deploy matches git')
+    status['monitor']['hashes']['tread_check.py'] = 'another version'
+    refresh(page)
+    expect(page.locator('#tread-modal-body')).to_contain_text('tread_check.py')
+    expect(accept).to_be_visible()
