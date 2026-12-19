@@ -1702,15 +1702,35 @@ async def doc_page(request: Request, name: str):
     try:
         path = os.path.join(os.path.dirname(__file__), filename)
         text = open(path, encoding="utf-8").read()
-        content = _md.markdown(text, extensions=["tables", "fenced_code", "nl2br", "toc"])
+        parser = _md.Markdown(extensions=["tables", "fenced_code", "nl2br", "toc"])
+        content = parser.convert(text)
+        toc_label = {
+            "trustless-science": "Table of contents",
+            "trustless-science-fi": "Sisällysluettelo",
+        }.get(name)
+        # The first H2 is the subtitle, before the article sections.
+        sections = parser.toc_tokens[0]["children"][1:] if toc_label and parser.toc_tokens else []
         content = _fix_doc_links(content)
+        front_matter = ""
+        for section in sections:
+            if section["name"].startswith("1. "):
+                before, heading, after = content.partition(f'<h2 id="{section["id"]}"')
+                if heading:
+                    front_matter, content = before, heading + after
+                break
     except FileNotFoundError:
         raise HTTPException(status_code=404)
     _kv_hincrby(_KV_DOC_VIEWS, name)
     today = datetime.utcnow().strftime("%Y-%m-%d")
     _kv_hincrby(f"{_KV_DOC_VIEWS_DAILY_PREFIX}{today}", name)
     _kv_setnx_str(_KV_STATS_FIRST_DATE, today)
-    return templates.TemplateResponse("doc.html", {"request": request, "title": title, "content": content, "readme_intro": _readme_intro(), "tread_intro": _tread_intro(), "community_intro": _community_intro(), "proteus_intro": _proteus_intro()})
+    return templates.TemplateResponse("doc.html", {
+        "request": request, "name": name, "title": title,
+        "front_matter": front_matter, "content": content,
+        "toc_label": toc_label, "sections": sections,
+        "readme_intro": _readme_intro(), "tread_intro": _tread_intro(),
+        "community_intro": _community_intro(), "proteus_intro": _proteus_intro(),
+    })
 
 
 @app.get("/", response_class=HTMLResponse)

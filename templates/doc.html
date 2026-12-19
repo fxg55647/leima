@@ -22,11 +22,15 @@
       border-bottom: 1px solid var(--border);
     }
 
+    .doc-toc { margin-bottom: 1.75rem; border: 1px solid var(--border); border-radius: 6px; }
+    .doc-toc summary { cursor: pointer; padding: 0.85rem 1rem; font-weight: 600; color: var(--blue-deep); }
+    .doc-toc nav { padding: 0 1rem 0.75rem; }
+    .doc-toc a { display: block; padding: 0.4rem 0; line-height: 1.5; color: var(--blue-deep); overflow-wrap: anywhere; }
     .prose { line-height: 1.8; font-size: 0.925rem; color: var(--text); }
     .prose h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.35rem; font-weight: 700; color: var(--text); margin: 2rem 0 0.75rem; letter-spacing: 0.02em; }
-    .prose h2 { font-size: 1.05rem; font-weight: 600; color: var(--blue-deep); margin: 1.75rem 0 0.6rem; }
-    .prose h3 { font-size: 0.72rem; font-weight: 600; color: var(--blue-mid); margin: 1.25rem 0 0.4rem; text-transform: uppercase; letter-spacing: 0.08em; }
-    .prose h4 { font-size: 0.875rem; font-weight: 600; color: var(--text-muted); margin: 1rem 0 0.35rem; }
+    .prose h2 { font-size: 1.2rem; font-weight: 600; color: var(--blue-deep); margin: 1.75rem 0 0.6rem; }
+    .prose h3 { font-size: 1.1rem; font-weight: 600; color: var(--blue-mid); margin: 1.25rem 0 0.4rem; }
+    .prose h4 { font-size: 1rem; font-weight: 600; color: var(--text-muted); margin: 1rem 0 0.35rem; }
     .prose h1:first-child, .prose h2:first-child { margin-top: 0; }
     .prose p { margin-bottom: 0.875rem; }
     .prose p:last-child { margin-bottom: 0; }
@@ -71,6 +75,19 @@
 {% block main_content %}
   <div class="doc-wrap">
     <div class="doc-heading">{{ title }}</div>
+    {% if front_matter %}
+    <div class="prose">{{ front_matter | safe }}</div>
+    {% endif %}
+    {% if sections %}
+    <details class="doc-toc" lang="{{ 'fi' if name == 'trustless-science-fi' else 'en' }}">
+      <summary>{{ toc_label }}</summary>
+      <nav aria-label="{{ toc_label }}">
+        {% for section in sections %}
+        <a href="#{{ section.id }}">{{ section.name | striptags }}</a>
+        {% endfor %}
+      </nav>
+    </details>
+    {% endif %}
     <div class="prose">
       {{ content | safe }}
     </div>
