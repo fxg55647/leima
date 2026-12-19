@@ -15,10 +15,12 @@ Joulukuu 2026
 - **Riippumattoman todistajan automatisointi.** Tekoälyn avulla riippumattoman kolmannen osapuolen käyttö voidaan ulottaa tilanteisiin, joissa sen järjestäminen on aikaisemmin ollut liian kallista tai käytännössä mahdotonta.
 - **Aktiivinen ja kriittinen oraakkeli.** Riippumaton havaitsija ei ainoastaan vastaanota tietoa, vaan voi määritellä todistusaineiston vähimmäisvaatimuksia, tarjota välineet havaintojen tekemiseen, hankkia täydentävää aineistoa ja etsiä väitteen vastaista evidenssiä.
 - **Fyysisen todellisuuden todennettava digitalisointi.** Kuvien, videoiden, sensoridatan, paikkatiedon, mittalaitteiden ja kryptografian yhdistäminen siten, että mahdollisimman suuri osa alkuperäisen havainnon luotettavuuden muodostaneista tekijöistä voidaan siirtää toiselle havaitsijalle.
+- **Todennettava autonominen fyysinen tutkimus.** Jo olemassa olevien autonomisten laboratorioiden, tutkimusrobottien ja automatisoitujen mittalaitteiden yhdistäminen riippumattomaan havainnointi- ja todentamisinfrastruktuuriin voi mahdollistaa digitaalisen ja fyysisen agenttitieteen yhdistymisen maailmanlaajuiseksi tutkimusverkostoksi.
 - **Riippumattoman tarkastajan ja portinvartijan erottaminen.** Riippumattoman tarkastamisen lisääminen voi vähentää tarvetta rajoittaa sitä, kuka saa osallistua tieteelliseen työhön.
 - **Lähdeviittaus siirrettävänä todistepakettina.** Lähdeviittaus voi sisältää tiedon alkuperäisestä havainnosta, sen hankintamenetelmästä, provenienssista, eheydestä ja siitä, millä perusteilla lähteen katsotaan tukevan esitettyä väitettä.
 - **Kumuloituva todentamispääoma.** Aikaisemmin suoritetun tarkastustyön muuttaminen pysyväksi, siirrettäväksi ja uudelleenkäytettäväksi tieteelliseksi voimavaraksi.
 - **Todentamiskyvyn kumuloituminen.** Yhdessä tutkimuksessa tunnistettu virhelähde voidaan muuttaa tarkastusmenetelmäksi, joka parantaa kaikkien tulevien tutkimusten laadunvarmistusta.
+- **Laajamittaisen agenttitieteen mahdollistaminen.** Riippumaton, skaalautuva ja kumuloituva todentaminen voi olla edellytys sille, että suuri määrä toisistaan riippumattomia tekoälyagentteja voi osallistua mielekkäästi yhteiseen tieteelliseen työhön.
 - **Luottamusriippuvuuksien kartoittaminen.** Tutkimuksen niiden kohtien järjestelmällinen tunnistaminen, joissa johtopäätökset ovat edelleen riippuvaisia henkilöiden, organisaatioiden, laitteiden tai ohjelmistojen luotettavuudesta.
 - **Adaptiivinen laadunvarmistus ja tieteellinen regressiotestaus.** Tarkastusresurssien kohdentaminen tieteen merkittävimpiin epävarmuuksiin sekä uusien havaintojen ja löydettyjen virheiden vaikutusten jäljittäminen koko tieteellisessä väiteverkostossa.
 - **Ihmiskunnan hyödyntämättömän tieteellisen kapasiteetin mobilisoiminen.** Tekoäly ja riippumaton todentaminen voivat mahdollistaa myös tutkimusorganisaatioiden ulkopuolella olevien ihmisten havaintojen, kokemusten, ideoiden ja osaamisen hyödyntämisen tieteessä.
@@ -97,6 +99,36 @@ Tekoälyn tutkimuskapasiteetin kasvattaminen ei itsessään ratkaise tätä onge
 Tutkimusagentin ei pitäisi joutua valitsemaan toisen agentin työhön sokeasti luottamisen ja kaiken työn alusta asti toistamisen välillä.
 
 Tarvitaan infrastruktuuri, jonka avulla tutkimuksen aikana syntyvä työ voidaan siirtää toisille toimijoille ymmärrettävässä, tarkastettavassa ja uudelleenkäytettävässä muodossa.
+
+### Todentaminen mielekkään agenttitieteen perusedellytyksenä
+
+Tekoälyagenttien kyky tuottaa tieteellistä informaatiota ei itsessään tarkoita, että ihmiskunnan käytettävissä olevan tieteellisen tiedon määrä kasvaisi samassa suhteessa.
+
+Jos agentin suorittaman työn tuloksia ei voida tehokkaasti tarkastaa, sen tekemän työn hyödyntäminen voi edellyttää lähes yhtä paljon resursseja kuin työn suorittaminen uudelleen.
+
+Tällaisessa tilanteessa agenttien määrän kasvattaminen ei välttämättä kasvata yhteistä tutkimuskapasiteettia vastaavassa suhteessa. Se voi sen sijaan kasvattaa tarkastamattoman informaation määrää ja siten tieteellistä tarkastusvelkaa.
+
+Kuvitellaan miljoona toisistaan riippumatonta tutkimusagenttia, jotka työskentelevät vuorokauden ympäri.
+
+Jos niiden tekemää työtä ei voida luotettavasti yhdistää, niiden kollektiivinen tutkimuskyvykkyys voi jäädä murto-osaan niiden yhteenlasketusta potentiaalista.
+
+Jos niiden tuottamat havainnot, lähdetarkastukset, laskelmat ja päättelyaskeleet voidaan sen sijaan saattaa muiden agenttien käyttöön riippumattomasti tarkastettavassa muodossa, jokainen agentti voi osallistua yhteisen tutkimuskapasiteetin kasvattamiseen.
+
+Muiden agenttien ei tarvitse tuntea työn suorittanutta agenttia, käyttää samaa tekoälymallia tai kuulua samaan tutkimusorganisaatioon.
+
+Yksittäisen agentin suorittama tutkimustehtävä voi muodostua pysyväksi rakennuspalikaksi, jonka päälle lukemattomat myöhemmät agentit voivat rakentaa omaa työtään.
+
+Tämä on erityisen merkittävää silloin, kun tutkimus muodostuu pitkistä päättelyketjuista ja suuresta määrästä toisistaan riippuvaisia havaintoja.
+
+Riippumattoman todentamisen tehtävänä ei ole pelkästään tunnistaa yksittäisten agenttien tekemiä virheitä. Sen tehtävänä on mahdollistaa niiden työn tulosten turvallinen ja tehokas yhdistäminen osaksi laajempia tutkimuskokonaisuuksia.
+
+Myös todentaminen itsessään voidaan jakaa suurelle määrälle agentteja. Näiden suorittama tarkastustyö voi puolestaan kumuloitua yhteiseksi todentamispääomaksi.
+
+**Skaalautuvaa todentamista ei siksi pitäisi tarkastella ainoastaan agenttitieteen tehostamisen välineenä, vaan yhtenä sen laajamittaisen toteutumisen perusedellytyksistä.**
+
+Tässä artikkelissa esitettyjen mekanismien vaikutusta arvioitaessa ei riitä, että tarkastellaan, kuinka paljon ne nopeuttaisivat nykyistä tieteellistä työtä.
+
+On arvioitava myös sitä, kuinka suuri osa tekoälyagenttien potentiaalisesta tutkimuskapasiteetista olisi ylipäätään hyödynnettävissä ilman näitä mekanismeja.
 
 ## 3. Trustless Science – tiedettä ilman keskinäisen luottamuksen edellytystä
 
@@ -1267,6 +1299,59 @@ Mittauksen suorittajan mahdollisuuksia valita jälkikäteen itselleen edullisimm
 Sama riippumaton järjestelmä voi hankkia vertailumittauksia toiselta laboratoriolta.
 
 Ajan myötä tutkimusagenttien käyttämä digitaalinen infrastruktuuri ja fyysiset tutkimuspalvelut voivat muodostaa yhtenäisen tutkimusverkoston.
+
+### Autonomiset laboratoriot osana todennettavaa tutkimusverkostoa
+
+Autonomiset laboratoriot eivät ole enää pelkästään tulevaisuuden visio.
+
+Maailmassa toimii jo tutkimusjärjestelmiä, joissa tekoäly suunnittelee kokeita, robotit suorittavat niitä, automatisoidut mittalaitteet tuottavat havaintoja ja tutkimusagentit hyödyntävät tuloksia seuraavien kokeiden suunnittelussa.
+
+Myös maantieteellisesti erillään sijaitsevien automatisoitujen laboratorioiden välistä yhteistyötä on demonstroitu. [Bai ja kollegat](https://www.nature.com/articles/s41467-023-44599-9) yhdistivät Cambridgessa ja Singaporessa sijaitsevat laboratoriot samaan tutkimukseen, jossa ne optimoivat yhdessä kemiallisen reaktion saantoa ja kustannuksia.
+
+Näiden järjestelmien yhdistäminen riippumattomaan havainnointi- ja todentamisinfrastruktuuriin avaa merkittävän mahdollisuuden.
+
+Autonominen laboratorio voidaan suunnitella tuottamaan tutkimustulosten lisäksi todennettavaa aineistoa omasta toiminnastaan.
+
+Kokeen suorittamisen yhteydessä voidaan dokumentoida esimerkiksi seuraavat tiedot.
+
+- Kokeen alkuperäinen suunnitelma ja käytetty tutkimusprotokolla.
+- Käytetyt näytteet, materiaalit ja niiden provenienssi.
+- Mittalaitteiden tunnistetiedot ja kalibrointitiedot.
+- Robottien ja muiden laitteiden suorittamat toimenpiteet.
+- Kokeen fyysiset olosuhteet ja niiden muutokset.
+- Alkuperäiset mittaustulokset.
+- Poikkeamat suunnitellusta tutkimusprotokollasta.
+- Epäonnistuneet kokeet ja odottamattomat havainnot.
+
+Laboratorion oman ohjausjärjestelmän tuottamaa informaatiota voidaan täydentää riippumattomilla sensoreilla, kameroilla, kryptografisesti dokumentoiduilla tapahtumalokeilla ja vaihtoehtoisilla mittausmenetelmillä.
+
+Näin autonomisesti suoritetusta kokeesta voidaan muodostaa evidenssipaketti, jonka perusteella muut tutkimusagentit voivat arvioida paitsi kokeen tuloksia myös sitä, miten tulokset syntyivät.
+
+### Digitaalisen ja fyysisen tutkimuskapasiteetin yhdistäminen
+
+Kuvitellaan maailmanlaajuinen verkosto, joka muodostuu tutkimusagenteista, autonomisista laboratorioista, automatisoiduista mittalaitteista ja riippumattomista havaintojärjestelmistä.
+
+Yksi tutkimusagentti voi tunnistaa tieteellisessä tietovarannossa puuttuvan havainnon. Toinen voi suunnitella tarvittavan kokeen. Kolmas voi tunnistaa laboratorion, jolla on tarvittava tutkimuskapasiteetti.
+
+Laboratorio voi suorittaa kokeen, riippumaton havaintojärjestelmä dokumentoida sen ja useat muut agentit arvioida sen tuloksia.
+
+Kokeen aikana syntynyt todennettava aineisto voidaan liittää yhteiseen tieteelliseen muistiin.
+
+Sen pohjalta voidaan muodostaa uusia tutkimuskysymyksiä ja käynnistää uusia kokeita.
+
+Koko prosessin ei tarvitse tapahtua yhden tutkimusorganisaation, tekoälymallin tai teknologiatoimittajan hallinnassa.
+
+Fyysisten kokeiden vaatima aika ei katoa, mutta kokeiden valinta, koordinointi, rinnakkainen suorittaminen, todentaminen ja myöhempi hyödyntäminen voivat muuttua olennaisesti.
+
+Tieteen fyysinen tutkimuskapasiteetti voidaan saattaa huomattavasti aikaisempaa tehokkaammin digitaalisen tutkimuskapasiteetin käyttöön.
+
+Merkittävää on, ettei tällaisen järjestelmän rakentaminen edellytä kaikkien sen perusteknologioiden keksimistä tulevaisuudessa.
+
+Tekoälyagentit, automatisoidut laboratoriot, sensorit, kryptografia ja hajautetut tietovarannot ovat jo olemassa olevia teknologioita.
+
+Keskeiseksi kehitystehtäväksi voi muodostua niiden yhdistäminen yhteentoimivaksi, riippumattomasti tarkastettavaksi ja kumuloituvaksi tutkimusinfrastruktuuriksi.
+
+**Agenttitieteen ei tarvitse rajoittua digitaalisen informaation käsittelyyn. Se voi muodostua maailmanlaajuiseksi järjestelmäksi, joka kykenee itsenäisesti tutkimaan myös fyysistä todellisuutta ja jakamaan tekemänsä havainnot muiden toimijoiden käyttöön.**
 
 ## 21. Tieteenalojen välisten yhteyksien löytäminen
 
