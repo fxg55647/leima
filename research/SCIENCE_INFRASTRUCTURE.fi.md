@@ -1,14 +1,41 @@
-# LEIMA JA TIETEEN SEURAAVA INFRASTRUKTUURI
+# TRUSTLESS SCIENCE
 
-[Read in English](SCIENCE_INFRASTRUCTURE.md)
+## Leima ja tieteen seuraava infrastruktuuri
 
-### Agenttitiede, kumuloituva todentamispääoma ja ihmiskunnan tieteellisen yhteistyön uudelleenorganisointi
+*Riippumaton havainnointi, agenttitiede, kumuloituva todentamispääoma ja ihmiskunnan tieteellisen yhteistyön uudelleenorganisointi*
 
 Joulukuu 2026
 
-## Tiivistelmä
+[Read in English](SCIENCE_INFRASTRUCTURE.md)
+
+## Keskeiset ajatukset ja kontribuutiot
+
+- **Trustless Science.** Tieteellinen yhteistyö ilman, että osallistujien tarvitsee ennalta tuntea, arvostaa tai luottaa toisiinsa. Yksittäisen kontribuution arvo voidaan arvioida erillään sen tekijän asemasta, maineesta ja muodollisesta pätevyydestä.
+- **Riippumattoman todistajan automatisointi.** Tekoälyn avulla riippumattoman kolmannen osapuolen käyttö voidaan ulottaa tilanteisiin, joissa sen järjestäminen on aikaisemmin ollut liian kallista tai käytännössä mahdotonta.
+- **Aktiivinen ja kriittinen oraakkeli.** Riippumaton havaitsija ei ainoastaan vastaanota tietoa, vaan voi määritellä todistusaineiston vähimmäisvaatimuksia, tarjota välineet havaintojen tekemiseen, hankkia täydentävää aineistoa ja etsiä väitteen vastaista evidenssiä.
+- **Fyysisen todellisuuden todennettava digitalisointi.** Kuvien, videoiden, sensoridatan, paikkatiedon, mittalaitteiden ja kryptografian yhdistäminen siten, että mahdollisimman suuri osa alkuperäisen havainnon luotettavuuden muodostaneista tekijöistä voidaan siirtää toiselle havaitsijalle.
+- **Riippumattoman tarkastajan ja portinvartijan erottaminen.** Riippumattoman tarkastamisen lisääminen voi vähentää tarvetta rajoittaa sitä, kuka saa osallistua tieteelliseen työhön.
+- **Lähdeviittaus siirrettävänä todistepakettina.** Lähdeviittaus voi sisältää tiedon alkuperäisestä havainnosta, sen hankintamenetelmästä, provenienssista, eheydestä ja siitä, millä perusteilla lähteen katsotaan tukevan esitettyä väitettä.
+- **Kumuloituva todentamispääoma.** Aikaisemmin suoritetun tarkastustyön muuttaminen pysyväksi, siirrettäväksi ja uudelleenkäytettäväksi tieteelliseksi voimavaraksi.
+- **Todentamiskyvyn kumuloituminen.** Yhdessä tutkimuksessa tunnistettu virhelähde voidaan muuttaa tarkastusmenetelmäksi, joka parantaa kaikkien tulevien tutkimusten laadunvarmistusta.
+- **Luottamusriippuvuuksien kartoittaminen.** Tutkimuksen niiden kohtien järjestelmällinen tunnistaminen, joissa johtopäätökset ovat edelleen riippuvaisia henkilöiden, organisaatioiden, laitteiden tai ohjelmistojen luotettavuudesta.
+- **Adaptiivinen laadunvarmistus ja tieteellinen regressiotestaus.** Tarkastusresurssien kohdentaminen tieteen merkittävimpiin epävarmuuksiin sekä uusien havaintojen ja löydettyjen virheiden vaikutusten jäljittäminen koko tieteellisessä väiteverkostossa.
+- **Ihmiskunnan hyödyntämättömän tieteellisen kapasiteetin mobilisoiminen.** Tekoäly ja riippumaton todentaminen voivat mahdollistaa myös tutkimusorganisaatioiden ulkopuolella olevien ihmisten havaintojen, kokemusten, ideoiden ja osaamisen hyödyntämisen tieteessä.
+- **Tieteellisen älykkyyden kumuloituminen tekoälymallien ulkopuolella.** Ihmiskunnan yhteinen tutkimuskapasiteetti voi jatkaa kasvamistaan, vaikka yksittäisten tekoälymallien suorituskyky ei enää paranisi.
+- **Itseorganisoituva tiede.** Yhteinen tieteellinen tietovaranto voi toimia paitsi muistina myös mekanismina, joka tunnistaa tutkimustarpeita, muodostaa tutkimustehtäviä ja auttaa kohdentamaan resursseja niiden ratkaisemiseen.
+- **Tiedettä laajempi todentamisinfrastruktuuri.** Tieteessä, kaupankäynnissä, journalismissa ja muilla yhteiskunnan osa-alueilla kehitetyt havainto- ja todentamismenetelmät voivat täydentää toisiaan ja muodostaa yleiskäyttöisen inhimillisen yhteistyön infrastruktuurin.
+
+Leima pyrkii yhdistämään näitä periaatteita avoimeksi, yleiskäyttöiseksi havainnoinnin ja todentamisen infrastruktuuriksi, joka täydentää muita kehittyviä tutkimusjärjestelmiä.
+
+### Tiivistelmä
 
 Tekoälyn merkittävin vaikutus tieteeseen ei välttämättä ole sen kyky suorittaa tutkimustyötä, vaan sen mahdollistama tieteellisen työn organisatoristen rakenteiden uudistaminen.
+
+Entä jos kuka tahansa ihminen tai tekoäly voisi tuottaa jotakin ihmiskunnan tieteelliselle työlle arvokasta ilman, että muiden tarvitsee ennalta tuntea, arvostaa tai luottaa häneen?
+
+Tieteellisen yhteistyön mahdollisuuksia ovat historiallisesti rajoittaneet tiedon hankkimisen, tarkastamisen ja koordinoinnin kustannukset. Kaikkien havaintojen ja tutkimustulosten itsenäinen tarkastaminen on ollut käytännössä mahdotonta. Siksi tiede on joutunut tukeutumaan huomattavassa määrin myös tiedon tuottajien maineeseen, pätevyyteen ja institutionaaliseen asemaan.
+
+Tekoäly, kryptografia, automatisoitu havainnointi ja avoimet protokollat voivat muuttaa näitä reunaehtoja. Yhä suurempi osa tieteellisen yhteistyön edellyttämästä luottamuksesta voidaan mahdollisesti korvata riippumattomasti tarkastettavissa olevalla todistusaineistolla. Tästä kehityssuunnasta voidaan käyttää nimitystä *Trustless Science*.
 
 Maailmalla kehitetään parhaillaan tutkimusagentteja, hajautettuja tieteellisiä tietovarantoja, koneellisesti käsiteltäviä väiteverkostoja, automatisoitua vertaisarviointia ja jatkuvasti päivittyviä tutkimuksia. Näiden kehityssuuntien yhdistyminen voi muuttaa olennaisesti tieteen tapaa tuottaa, tarkastaa, säilyttää ja hyödyntää tietoa.
 
@@ -16,13 +43,17 @@ Leima on avoimen lähdekoodin hanke, jonka keskeisenä lähtökohtana on riippum
 
 Tekoälyn avulla riippumaton kolmas osapuoli voi osallistua aktiivisesti havaintojen hankintaan, määritellä todistusaineiston vähimmäisvaatimuksia, tarjota välineitä niiden täyttämiseen, esittää kriittisiä lisäkysymyksiä ja arvioida hankitun aineiston merkitystä.
 
-Tällaisen toiminnan automatisointi voi ulottaa riippumattoman tarkastamisen tilanteisiin, joissa sen järjestäminen on aikaisemmin ollut liian kallista tai käytännössä mahdotonta.
+Tällaisen toiminnan automatisointi voi ulottaa riippumattoman tarkastamisen tilanteisiin, joissa sen järjestäminen on aikaisemmin ollut liian kallista tai käytännössä mahdotonta. Samalla se voi antaa huomattavasti aikaisempaa useammille ihmisille mahdollisuuden tuottaa tieteellisesti hyödynnettävää aineistoa riippumatta heidän koulutuksestaan, tunnettuudestaan tai asemastaan.
 
 Leiman tavoitteena on mahdollistaa eri tutkimusjärjestelmien, tekoälyagenttien ja ihmisten välinen yhteistyö yhteisen, todennettavan ja siirrettävän aineiston pohjalta.
 
 Artikkelissa esitetään kumuloituvan todentamispääoman käsite kuvaamaan aikaisemmin suoritetun tarkastustyön säilyvää ja uudelleenkäytettävää arvoa. Tällaisen pääoman muodostuminen voi yhdessä adaptiivisen laadunvarmistuksen kanssa auttaa hallitsemaan tekoälyn kasvavan tiedontuotantokapasiteetin synnyttämää tieteellistä tarkastusvelkaa.
 
+Artikkelissa tarkastellaan myös mahdollisuutta, että tiede alkaa kumuloida tiedon ja suoritetun tarkastustyön lisäksi itse todentamisen menetelmiä ja kykyä hankkia luotettavaa tietoa.
+
 Pidemmällä aikavälillä kyse voi olla infrastruktuurista, jonka avulla tieteellinen älykkyys kumuloituu riippumatta siitä, ketkä ihmiset tai minkä valmistajien tekoälyjärjestelmät sitä kulloinkin tuottavat.
+
+Tavoitteena ei ole ainoastaan tehdä nykyisestä tieteestä tehokkaampaa, vaan saattaa huomattavasti suurempi osa ihmiskunnan havaintokyvystä, kokemuksesta, osaamisesta ja älyllisestä kapasiteetista yhteisen tieteellisen työn käyttöön.
 
 ## 1. Entä jos suunnittelisimme tieteen tänään?
 
@@ -66,7 +97,180 @@ Tutkimusagentin ei pitäisi joutua valitsemaan toisen agentin työhön sokeasti 
 
 Tarvitaan infrastruktuuri, jonka avulla tutkimuksen aikana syntyvä työ voidaan siirtää toisille toimijoille ymmärrettävässä, tarkastettavassa ja uudelleenkäytettävässä muodossa.
 
-## 3. Havainnon digitalisointi – Leiman lähtökohta
+## 3. Trustless Science – tiedettä ilman keskinäisen luottamuksen edellytystä
+
+Yksi tieteen keskeisistä ihanteista on, että väitteen paikkansapitävyyttä arvioidaan sen perustelujen ja todistusaineiston perusteella riippumatta siitä, kuka väitteen esittää.
+
+Käytännössä tieteellinen yhteistyö perustuu kuitenkin huomattavassa määrin luottamukseen.
+
+Luotamme siihen, että tutkija on suorittanut ilmoittamansa kokeet. Luotamme siihen, että mittaustulokset on kirjattu oikein, mittalaitteet ovat toimineet kuvatulla tavalla eikä epäedullisia havaintoja ole jätetty tarkoituksellisesti julkaisematta. Luotamme siihen, että lähdeviittaus vastaa alkuperäisen lähteen sisältöä ja tutkimuksen kuvaus todellista tutkimusprosessia.
+
+Tämä ei johdu siitä, etteikö näitä asioita haluttaisi tarkastaa. Niiden itsenäinen tarkastaminen on yksinkertaisesti ollut liian kallista ja työlästä.
+
+Tekoäly, kryptografia, automatisoitu havainnointi ja avoimet protokollat muuttavat tarkastamisen teknisiä ja taloudellisia edellytyksiä.
+
+Voimme siksi esittää uuden tutkimuskysymyksen:
+
+**Kuinka suuri osa tieteellisen yhteistyön edellyttämästä luottamuksesta voidaan korvata riippumattomasti tarkastettavissa olevalla todistusaineistolla?**
+
+Tästä kehityssuunnasta voidaan käyttää nimitystä *Trustless Science*.
+
+### Luottamus, arvostus ja tunnettuus
+
+Luottamus ei ole ainoa tieteellistä yhteistyötä rajoittava tekijä.
+
+Kuvitellaan, että kahdella ihmisellä on hallussaan täsmälleen sama tieteellisesti merkittävä havainto. Toinen on kansainvälisesti tunnettu professori, toinen tutkimusmaailman ulkopuolella elävä ihminen, jolla ei ole aikaisempia tieteellisiä saavutuksia.
+
+Kuinka todennäköistä on, että heidän havaintonsa saavat yhtä paljon huomiota?
+
+Tieteelliseen yhteistyöhön osallistumisessa voidaan erottaa ainakin neljä erilaista kynnystä:
+
+- **Luottamus:** Voinko hyödyntää havaintoasi, vaikka en luota sinuun?
+- **Arvostus:** Voiko havaintosi olla arvokas, vaikka en pidä sinua asiantuntijana?
+- **Tunnettuus:** Voiko havaintosi tulla löydetyksi, vaikka kukaan ei tiedä, kuka olet?
+- **Asema:** Voitko osallistua tutkimukseen, vaikka et kuulu mihinkään tutkimusorganisaatioon?
+
+Tekoäly ja riippumaton todentaminen voivat auttaa madaltamaan kaikkia näitä kynnyksiä.
+
+Tekoäly voi auttaa tunnistamaan havainnon tieteellisen merkityksen, yhdistämään sen aikaisempaan tutkimukseen ja saattamaan sen asiaankuuluvien tutkijoiden tietoon. Riippumaton havaitsija voi auttaa tuottamaan sellaista todistusaineistoa, jonka arvioiminen ei edellytä havaitsijan henkilökohtaista tuntemista tai arvostamista.
+
+**Ihmisen ei tarvitse ensin saavuttaa tieteellistä arvostusta voidakseen tuottaa jotakin tieteellisesti arvokasta.**
+
+### Yhteistyötä ilman yhteisymmärrystä
+
+Luottamuksen tarpeen vähentäminen voi mahdollistaa myös yhteistyön sellaisten toimijoiden välillä, jotka suhtautuvat toisiinsa aktiivisen epäluuloisesti.
+
+Kaksi keskenään kilpailevaa yritystä voi tutkia samaa teknologista ongelmaa. Kaksi tutkijaa voi olla syvästi eri mieltä jonkin ilmiön selityksestä. Kahden valtion tutkimusorganisaatioiden välillä ei välttämättä ole minkäänlaista keskinäistä luottamusta.
+
+Ne voivat silti hyötyä toistensa tuottamista havainnoista, jos havaintojen alkuperä, hankintamenetelmät ja sisältö ovat riittävän hyvin tarkastettavissa.
+
+Tieteellinen yhteistyö ei tällöin edellytä edes sitä, että osapuolet hyväksyisivät samat johtopäätökset.
+
+Ne voivat hyödyntää yhteistä havaintoaineistoa, esittää siitä kilpailevia tulkintoja ja hankkia uusia havaintoja, joiden avulla tulkintojen paikkansapitävyyttä voidaan arvioida.
+
+Myös keskinäinen erimielisyys voi tällä tavalla kasvattaa yhteistä tieteellistä tietovarantoa.
+
+### Luottamuksen vähentäminen teknisenä suunnittelutehtävänä
+
+Trustless Science ei tarkoita sitä, että kaikesta luottamuksesta voitaisiin päästä eroon tai että tieteellisestä tiedosta tulisi erehtymätöntä.
+
+Sen sijaan luottamuksen tarpeeseen voidaan suhtautua teknisenä suunnittelukysymyksenä.
+
+Mitä joudumme hyväksymään pelkästään toisen toimijan luotettavuuden perusteella? Mitä voisimme tarkastaa itsenäisesti? Millaista täydentävää aineistoa tarvittaisiin? Voisiko toinen riippumaton toimija tehdä saman havainnon? Voisiko havaintomenetelmää kehittää niin, että tulevaisuudessa vastaava epävarmuus olisi pienempi?
+
+Jokainen tällainen parannus voi vähentää tulevan tieteellisen yhteistyön edellyttämää luottamusta.
+
+Merkittävää on, että myös nämä parannukset voivat kumuloitua. Yhdessä tutkimuksessa kehitettyä todentamismenetelmää voidaan hyödyntää tuhansissa myöhemmissä tutkimuksissa.
+
+Luottamuksen tarvetta ei siis tarvitse vähentää jokaisessa yhteistyösuhteessa erikseen. Sitä voidaan vähentää kehittämällä yhteistä infrastruktuuria.
+
+Trustless Science -periaatteen voisi lopulta ilmaista hyvin yksinkertaisesti:
+
+**Sinun ei tarvitse tuntea minua, luottaa minuun eikä arvostaa minua voidaksesi hyödyntää jotakin, jonka olen havainnut ja jonka voit itse todentaa.**
+
+## 4. Aikaisempi Trustless Science -ajattelu ja Leiman lähestymistapa
+
+Ajatus tieteen uudelleenorganisoinnista hajautettujen teknologioiden avulla ei ole uusi. Avoimen tieteen (Open Science) ja hajautetun tieteen (Decentralized Science, DeSci) piirissä on jo pitkään pohdittu, kuinka tieteen osallistumiskynnystä voitaisiin madaltaa, institutionaalisia pullonkauloja poistaa ja tieteellistä työtä organisoida uudelleen.
+
+Jonathan Starr tarkastelee vuonna 2022 julkaistussa kirjoituksessaan *Building Systems of Trustless Science* mahdollisuutta suunnitella tieteen rakenteita uudelleen hajautettujen teknologioiden pohjalta.
+
+Starr esittää kysymyksiä muun muassa tutkimusvälineiden saatavuudesta, tutkimustulosten julkaisemisesta, asiantuntijuuden määrittelemisestä, tieteellisen arvostuksen muodostumisesta, tutkimusrahoituksesta ja yksittäisten tutkimuskontribuutioiden taloudellisesta palkitsemisesta.
+
+Erityisen kiinnostava on hänen ajatuksensa itsenäisistä tutkimusobjekteista, joita muut toimijat voivat hyödyntää rakentaessaan uusia tutkimuksia, menetelmiä ja tuotteita. Näin muodostuvista tietokokonaisuuksista hän käyttää nimitystä *knowledge stack*.
+
+Yksittäisen tutkimusobjektin merkitystä voitaisiin arvioida myös sen perusteella, kuinka paljon sitä myöhemmin hyödynnetään.
+
+Ajatus on hyvin lähellä tässä artikkelissa käsiteltävää modulaarista tiedettä ja kumuloituvaa tutkimuskapasiteettia.
+
+Leiman näkökulmasta myös tutkimusobjektiin kohdistuva riippumaton tarkastus voidaan julkaista itsenäisenä, uudelleenkäytettävänä tutkimusobjektina. Myös tarkastuksen tekijä voi saada tunnustusta työnsä myöhemmän hyödyntämisen perusteella.
+
+### Tekoäly muuttaa avoimen tieteen mahdollisuuksia
+
+Starrin kirjoituksen ilmestymisen jälkeen tekoälyn kehitys on avannut uusia mahdollisuuksia monien hajautetun tieteen piirissä tunnistettujen ongelmien ratkaisemiseen.
+
+Yksi avoimen tieteen vaikeimmista kysymyksistä voidaan ilmaista hyvin yksinkertaisesti:
+
+**Jos kuka tahansa saa tuottaa ja julkaista tieteellistä aineistoa, kuka ehtii tarkastaa kaiken?**
+
+Pelkkä julkaisumahdollisuuksien lisääminen ei vielä takaa, että arvokkaat havainnot löydetään, että virheelliset väitteet tunnistetaan tai että eri toimijoiden tuottamaa aineistoa pystytään hyödyntämään yhdessä.
+
+Täysin avoimessa julkaisujärjestelmässä yksittäinen merkittävä havainto voi hukkua miljoonien muiden julkaisujen joukkoon.
+
+Tekoäly voi auttaa tunnistamaan merkityksellisiä kontribuutioita, yhdistämään havaintoja aikaisempaan tutkimukseen, tarkastamaan lähdeviittauksia, etsimään ristiriitoja ja hankkimaan täydentävää aineistoa.
+
+Se voi myös auttaa ihmistä muuttamaan arkielämässä tekemänsä havainnon tieteellisesti hyödynnettäväksi aineistoksi.
+
+Hajautetun tieteen kehittämisen kannalta tekoäly ei siten ole ainoastaan uusi tutkimusväline. Se voi tarjota mekanismeja, joiden avulla aikaisemmin esitettyjä visioita avoimesta ja laajasti osallistavasta tieteestä voidaan toteuttaa käytännössä.
+
+### Portinvartija ja riippumaton tarkastaja
+
+Hajautettujen järjestelmien suunnittelussa pyritään usein vähentämään luotettujen kolmansien osapuolten tarvetta.
+
+Leiman lähtökohta on ensi näkemältä erilainen. Sen tavoitteena on tehdä riippumattoman kolmannen osapuolen käyttämisestä mahdollisimman edullista ja yleisesti saatavilla olevaa.
+
+Näiden tavoitteiden välillä ei kuitenkaan välttämättä ole ristiriitaa.
+
+On hyödyllistä erottaa toisistaan kaksi hyvin erilaista tehtävää, joita kolmas osapuoli voi suorittaa.
+
+| Portinvartija | Riippumaton tarkastaja |
+|---|---|
+| Päättää, kuka saa osallistua. | Auttaa ihmisiä osallistumaan. |
+| Päättää, mitä voidaan julkaista. | Tuottaa aineistoa julkaisun arvioimiseksi. |
+| Voi hallita pääsyä tutkimusresursseihin. | Voi tarjota avoimia havainto- ja tarkastusvälineitä. |
+| Voi myöntää institutionaalisen auktoriteettiaseman. | Auttaa arvioimaan yksittäisen kontribuution arvoa. |
+| Voi muodostua yhteistyön pullonkaulaksi. | Voi kasvattaa käytettävissä olevaa tarkastuskapasiteettia. |
+
+Nämä ovat erilaisia tehtäviä, vaikka sama instituutio voi nykyisin suorittaa molempia.
+
+Kuvitellaan, että tutkimusmaailman ulkopuolella toimiva ihminen tekee mahdollisesti merkittävän biologisen havainnon.
+
+Hänen ei tarvitse ensin vakuuttaa tutkimusorganisaatiota omasta pätevyydestään. Riippumaton havaintojärjestelmä voi tarjota hänelle tarvittavat välineet ja ohjeet havainnon dokumentoimiseen, pyytää täydentäviä havaintoja ja auttaa arvioimaan aineiston tieteellistä merkitystä.
+
+Havainto voidaan tämän jälkeen saattaa muiden arvioitavaksi.
+
+Riippumattoman tarkastajan tehtävänä ei ole myöntää ihmiselle oikeutta osallistua tieteeseen. Sen tehtävänä on auttaa häntä tuottamaan sellaista aineistoa, jota muut voivat hyödyntää.
+
+Tästä seuraa kiinnostava mahdollisuus:
+
+**Riippumattoman tarkastamisen lisääminen voi vähentää tarvetta rajoittaa tieteelliseen tiedontuotantoon osallistumista etukäteen.**
+
+### Kuka tarkastaa riippumattoman tarkastajan?
+
+Jos riippumattoman tarkastajan lausunto hyväksytään yksinomaan hänen auktoriteettinsa perusteella, luottamuksen kohde vaihtuu, mutta luottamuksen tarve ei välttämättä vähene.
+
+Tilanne on toinen, jos tarkastaja hankkii täydentävää todistusaineistoa, dokumentoi menetelmänsä, säilyttää alkuperäiset havaintonsa ja mahdollistaa työnsä uudelleenarvioinnin.
+
+Useat riippumattomat tarkastajat voivat hankkia samasta ilmiöstä erilaisia havaintoja. Ne voivat arvioida toistensa työtä, tunnistaa toistensa käyttämiin menetelmiin liittyviä ongelmia ja täydentää aikaisemmin hankittua aineistoa.
+
+Myös Leiman itsensä tuottamien havaintojen, attestointien ja tarkastusten tulee olla ulkopuolisten arvioitavissa.
+
+**Riippumattoman tarkastajan tärkeä tehtävä on tuottaa sellaista evidenssiä, jonka arvo säilyy mahdollisimman pitkälle myös silloin, kun vastaanottaja ei luota tarkastajaan itseensä.**
+
+Tavoitteena ei siten ole rakentaa uutta yleismaailmallista tieteellistä auktoriteettia, vaan kasvattaa toisistaan riippumattomien toimijoiden mahdollisuuksia arvioida ja hyödyntää yhteistä todistusaineistoa.
+
+### Avoimuudesta tarkastettavuuteen
+
+Avoimen tieteen, hajautetun tieteen ja Trustless Science -ajattelun välisiä painotuseroja voidaan havainnollistaa seuraavilla kysymyksillä.
+
+| Kehityssuunta | Keskeinen kysymys |
+|---|---|
+| Open Science | Miten tieteellinen tieto ja tutkimusmenetelmät saadaan kaikkien saataville? |
+| Decentralized Science | Miten tieteen infrastruktuuria, omistajuutta ja päätöksentekoa voidaan hajauttaa? |
+| Trustless Science | Miten tietoa voidaan hyödyntää ilman ennakkoluottamusta sen tuottajaan? |
+| Agenttitiede | Miten tutkimisen, tarkastamisen ja koordinoinnin kapasiteettia voidaan kasvattaa tekoälyn avulla? |
+
+Nämä kehityssuunnat ovat osittain päällekkäisiä ja täydentävät toisiaan.
+
+Leiman erityinen kiinnostuksen kohde on niiden yhdistäminen infrastruktuuriksi, joka ulottuu alkuperäisestä havaintotapahtumasta aina havainnon tieteellisen merkityksen arviointiin ja aikaisemman tarkastustyön uudelleenkäyttöön saakka.
+
+Tieteellisen tiedon avoimuuden rinnalle voidaan näin kehittää sen riippumatonta tarkastettavuutta. Tieteellisen osallistumisen vapauttamisen rinnalle voidaan kehittää kykyä hyödyntää vapaan osallistumisen tuottamaa aineistoa.
+
+### Lähteet
+
+- Starr, Jonathan. *[Building Systems of Trustless Science](https://medium.com/@jringo/building-systems-of-trustless-science-1cd2d072f673)*, 2022.
+- Weidener, L. & Spreckelsen, C. *[Decentralized science (DeSci): definition, shared values, and guiding principles](https://doi.org/10.3389/fbloc.2024.1375763)*. Frontiers in Blockchain, 2024.
+
+## 5. Havainnon digitalisointi – Leiman lähtökohta
 
 Leiman lähtökohta on tutkimustyötä yleisempi.
 
@@ -107,6 +311,91 @@ Jos väitteen esittäjä tuottaa itse kaiken väitettään tukevan todistusainei
 Tämä mahdollistaa sekä tahallisen harhaanjohtamisen että aineiston tahattoman valikoitumisen.
 
 Kryptografisesti allekirjoitettu ja muuttumattomana säilytetty aineisto voi edelleen olla harhaanjohtavasti valittu, lavastettu tai puutteellinen.
+
+### Oraakkeliongelma ja aktiivinen, kriittinen oraakkeli
+
+Lohkoketjuteknologian yhteydessä tunnetaan ongelma, josta käytetään nimitystä oraakkeliongelma (*oracle problem*).
+
+Digitaalinen järjestelmä voi varmistaa sille toimitetun tiedon eheyden, säilyttää sen muuttumattomana ja käsitellä sitä täsmälleen sovittujen sääntöjen mukaisesti. Mutta miten järjestelmä voi varmistua siitä, että sille toimitettu tieto vastaa järjestelmän ulkopuolista todellisuutta?
+
+Jos lohkoketjuun tallennetaan tieto siitä, että tietyllä pellolla kasvaa tiettyä kasvilajia, lohkoketju ei itsessään pysty arvioimaan havainnon paikkansapitävyyttä.
+
+Kryptografia voi auttaa osoittamaan, ettei valokuvaa ole muutettu sen allekirjoittamisen jälkeen. Se ei kuitenkaan yksin osoita, mitä kuvassa todella on, missä kuva on otettu tai millaisissa olosuhteissa se syntyi.
+
+Leiman näkökulmasta voidaan erottaa kolme toisiinsa liittyvää todentamisongelmaa.
+
+| Ongelma | Keskeinen kysymys |
+|---|---|
+| Oraakkeliongelma | Vastaako digitaalinen havainto todellisuutta? |
+| Eheyden todentaminen | Onko havaintoa muutettu sen tallentamisen jälkeen? |
+| Semanttinen todentaminen | Tukeeko havainto siitä esitettyä väitettä? |
+
+Leima pyrkii käsittelemään kaikkia kolmea samassa infrastruktuurissa.
+
+Tekoäly mahdollistaa myös uudenlaisen lähestymistavan itse oraakkeliongelmaan.
+
+Oraakkelin tehtävänä ei tarvitse olla pelkästään tiedon vastaanottaminen ja välittäminen digitaaliseen järjestelmään. Se voi osallistua aktiivisesti sen selvittämiseen, millainen tieto vastaisi esitettyyn kysymykseen ja millä tavoin tällainen tieto voitaisiin hankkia mahdollisimman luotettavasti.
+
+Tästä voidaan käyttää nimitystä **aktiivinen ja kriittinen oraakkeli** (*active and critical oracle*).
+
+Kuvitellaan, että ihminen haluaa dokumentoida harvinaisen kasvilajin esiintymisen tietyllä pellolla.
+
+Passiivinen järjestelmä voi vastaanottaa ihmisen ottaman valokuvan, tallentaa sen paikkatiedon ja allekirjoittaa aineiston kryptografisesti.
+
+Aktiivinen järjestelmä voi puolestaan arvioida, riittääkö valokuva kasvilajin tunnistamiseen. Se voi pyytää kuvaamaan kasvin lehtiä, vartta ja kukintoa tarkemmin. Se voi ohjata ihmistä ottamaan laajempia kuvia ympäristöstä ja verrata niitä kartta- ja satelliittiaineistoon.
+
+Jos ensimmäinen havainto ei riitä erottamaan kahta samankaltaista kasvilajia toisistaan, järjestelmä voi pyytää dokumentoimaan juuri ne ominaisuudet, joiden perusteella lajit voidaan erottaa.
+
+Se voi myös tunnistaa tarpeen hankkia toinen, alkuperäisestä havaitsijasta riippumaton havainto.
+
+Oraakkeli ei tällöin ainoastaan välitä havaintoa. Se osallistuu sen muodostamiseen ja pyrkii aktiivisesti tunnistamaan sen luotettavuutta heikentäviä tekijöitä.
+
+| Passiivinen oraakkeli | Aktiivinen ja kriittinen oraakkeli |
+|---|---|
+| Vastaanottaa aineistoa. | Osallistuu aineiston hankintaan. |
+| Käyttää annettua tietolähdettä. | Voi etsiä vaihtoehtoisia ja täydentäviä tietolähteitä. |
+| Vastaa ennalta määriteltyyn kysymykseen. | Voi muodostaa uusia tarkentavia kysymyksiä. |
+| Välittää mittaustuloksen. | Voi pyytää täydentäviä mittauksia. |
+| Dokumentoi saatua aineistoa. | Voi vaikuttaa siihen, millaista aineistoa syntyy. |
+| Välittää väitettä koskevaa informaatiota. | Voi aktiivisesti etsiä myös väitteen vastaista evidenssiä. |
+
+### Havainnoinnin mukauttaminen tilanteeseen
+
+Perinteisessä automatisoidussa havaintojärjestelmässä kaikki mahdollisesti tarvittavat tarkistukset on yleensä määriteltävä etukäteen.
+
+Tekoälyavusteisessa järjestelmässä havainnointi voi mukautua siihen, mitä aikaisempien havaintojen perusteella saadaan selville.
+
+Kaksi näennäisesti samanlaista tutkimustehtävää voi edellyttää hyvin erilaisia tarkastuksia. Yhdessä tapauksessa muutama valokuva voi riittää. Toisessa voidaan tarvita uusia mittauksia, aikaisempien havaintojen hankkimista tai kokonaan toisenlaisen havaintomenetelmän käyttämistä.
+
+Havaintojen hankkimista voidaan jatkaa, kunnes aineisto on riittävää esitetyn kysymyksen arvioimiseen tai kunnes tunnistetaan sellainen epävarmuus, jota käytettävissä olevilla välineillä ei pystytä ratkaisemaan.
+
+Tällöin myös tieto ratkaisematta jääneestä epävarmuudesta muodostaa osan tutkimusaineistoa.
+
+### Oraakkelien yhteistyö
+
+Yksittäisen oraakkelin ei tarvitse pystyä selvittämään kaikkea.
+
+Yksi riippumaton toimija voi hankkia alkuperäisen kuva-aineiston, toinen tarkastaa sen paikkatietoa, kolmas arvioida biologista sisältöä ja neljäs hankkia täydentävän havainnon toisesta lähteestä.
+
+Myös oraakkelien käyttämät menetelmät, ohjelmistot ja havaintovälineet voidaan saattaa riippumattoman tarkastamisen kohteeksi.
+
+Näin voidaan rakentaa järjestelmiä, joissa digitaalisen tiedon yhteys fyysiseen todellisuuteen ei ole yksinomaan yhden tietolähteen tai yhden toimijan luotettavuuden varassa.
+
+Oraakkeliongelmaa ei tällä tavoin yleisesti poisteta. Sen sijaan yksittäiseen tietolähteeseen kohdistuvaa luottamuksen tarvetta voidaan vähentää, havaintojen luotettavuutta parantaa ja jäljelle jääviä epävarmuuksia tehdä näkyviksi.
+
+### Myös oraakkelien toimintakyky voi kumuloitua
+
+Kun jossakin havaintotapahtumassa tunnistetaan uusi virhelähde tai havaitaan käytetyn aineiston olevan riittämätöntä, kokemuksesta voidaan muodostaa uusi tarkastusmenetelmä.
+
+Se voidaan jakaa muiden havaintojärjestelmien käyttöön.
+
+Kasvilajin tunnistamiseen kehitettyä menetelmää voidaan käyttää myöhemmissä biologisissa tutkimuksissa. Kuvauspaikan todentamiseen kehitettyä menetelmää voidaan puolestaan hyödyntää yhtä hyvin historiantutkimuksessa, journalismissa, vakuutustoiminnassa tai kaupankäynnissä.
+
+Kaikkien havaintojärjestelmien ei tarvitse itsenäisesti löytää ratkaisuja samoihin ongelmiin.
+
+Tekoälyavusteisen havainnoinnin kehittyminen voi näin kasvattaa yhteistä kykyämme muodostaa luotettavaa digitaalista tietoa fyysisestä todellisuudesta.
+
+**Digitaalinen järjestelmä ei enää ainoastaan käsittele sille annettua tietoa. Se voi osallistua aktiivisesti sen selvittämiseen, mitä tietoa todellisuudesta pitäisi hankkia ja miten se pitäisi hankkia.**
 
 Ihmiskunta on jo vuosisatojen ajan käyttänyt riippumattomia kolmansia osapuolia tämän ongelman ratkaisemiseen. Tilintarkastajat, katsastajat, tavarantarkastajat, puolueettomat todistajat ja tieteelliset vertaisarvioijat edustavat tämän periaatteen erilaisia sovelluksia.
 
@@ -154,7 +443,7 @@ Sama periaate soveltuu valokuvaan, verkkosivuun, sähköpostiin, tutkimusjulkais
 
 Tieteen kannalta tästä seuraa kiinnostava mahdollisuus: havainnosta voidaan muodostaa itsenäisesti arvioitava ja siirrettävä digitaalinen objekti.
 
-## 4. Lähdeviittaus muuttuu todistepaketiksi
+## 6. Lähdeviittaus muuttuu todistepaketiksi
 
 Perinteinen lähdeviittaus kertoo lukijalle, mistä hänen pitäisi löytää väitteen peruste.
 
@@ -194,7 +483,7 @@ Leiman erityinen painotus on siinä, että nämä mekanismit yhdistetään myös
 
 Tarkastustulos ei jää sitä suorittaneen agentin keskusteluhistoriaan tai tutkimuspalvelun sisäiseen tietokantaan. Se voidaan siirtää muiden tutkimusjärjestelmien käyttöön.
 
-## 5. Parhaillaan muodostuva kansainvälinen agenttitieteen ekosysteemi
+## 7. Parhaillaan muodostuva kansainvälinen agenttitieteen ekosysteemi
 
 Leima ei ole yksin näiden kysymysten äärellä. Monet tieteen tulevaisuuden kannalta keskeiset mekanismit ovat jo pitkään olleet tutkimuksen kohteena, ja tekoälyn kehitys on kiihdyttänyt niiden käytännön toteuttamista.
 
@@ -296,7 +585,7 @@ Näiden yhdistäminen voi tarjota merkittävän uuden komponentin agenttitieteen
 
 Tässä vaiheessa ei ole tarpeellista ratkaista, mikä yksittäinen hanke on ensimmäisenä keksinyt minkäkin periaatteen. Olennaisempaa on saada eri toimijoiden rakentamat ratkaisut täydentämään toisiaan.
 
-## 6. Tutkimusartikkeli ei enää ole tieteen pienin yksikkö
+## 8. Tutkimusartikkeli ei enää ole tieteen pienin yksikkö
 
 Tutkimusartikkeli on tehokas tapa välittää kokonaisuus ihmiselle. Koneellisesti käsiteltävässä tieteessä sen ei kuitenkaan tarvitse olla tiedon, tutkimustyön tai vertaisarvioinnin pienin yksikkö.
 
@@ -314,7 +603,7 @@ Tieteellinen artikkeli voi tällöin olla ihmiselle tarkoitettu, tiettyyn ajanko
 
 Tutkimuksen julkaiseminen ei enää päätä tutkimuksen kehitystä. Se tekee yhden kehitysvaiheen pysyvästi viitattavaksi.
 
-## 7. Yhteentoimivuus uutena kehityksen periaatteena
+## 9. Yhteentoimivuus uutena kehityksen periaatteena
 
 Tulevaisuudessa voi olla satoja erilaisia tutkimusjärjestelmiä ja tuhansia tutkimustyöhön erikoistuneita agentteja.
 
@@ -352,7 +641,7 @@ Merkittävää on, ettei uuden järjestelmän tarvitse rakentaa omaa käyttäjä
 
 **Kilpailevat tutkimusjärjestelmät voivat samalla kasvattaa yhteistä tieteellistä infrastruktuuria.**
 
-## 8. Tutkimus, joka rakentaa samalla yhteistä infrastruktuuria
+## 10. Tutkimus, joka rakentaa samalla yhteistä infrastruktuuria
 
 Maailmanlaajuisen tieteellisen tietovarannon rakentaminen on perinteisesti näyttänyt valtavalta hankkeelta.
 
@@ -374,7 +663,7 @@ Tämä muuttaa hankkeen taloudellisen luonteen. Maailmanlaajuista infrastruktuur
 
 Jokainen todennettava lähdeviittaus on hyödyllinen jo yksinään. Jokainen uusi tutkimus voi kasvattaa yhteistä tietovarantoa.
 
-## 9. Rekursiivinen tutkiminen ja tieteellisen tiedon sukupuut
+## 11. Rekursiivinen tutkiminen ja tieteellisen tiedon sukupuut
 
 Tieteellisessä kirjallisuudessa esiintyvä väite voi kulkea vuosikymmeniä tutkimuksesta toiseen.
 
@@ -392,7 +681,7 @@ Aikaisemmin kartoitetut lähdeketjut jäävät seuraavien tutkimusagenttien hyö
 
 Samalla tutkimustyö tuottaa jatkuvasti tarkentuvaa kuvaa tieteen todellisesta evidenssipohjasta.
 
-## 10. Tieteellisen tarkastamisen skaalaaminen
+## 12. Tieteellisen tarkastamisen skaalaaminen
 
 Tekoälyn kyky tuottaa tutkimuksia on saanut paljon huomiota. Vähintään yhtä tärkeää on sen kyky tarkastaa tutkimuksia.
 
@@ -412,7 +701,7 @@ Kun uusia ja parempia tekoälymalleja ilmestyy, myös aikaisempaa tiedettä void
 
 Pelkkä tutkimuksen automatisointi voi kasvattaa epäluotettavan tiedon määrää. Tarkastamisen samanaikainen automatisointi ja aikaisempien tarkastusten uudelleenkäyttö mahdollistavat kokonaan toisenlaisen kehityksen.
 
-## 11. Kumuloituva todentamispääoma ja tieteellinen tarkastusvelka
+## 13. Kumuloituva todentamispääoma ja tieteellinen tarkastusvelka
 
 Tiede on aina perustunut aikaisemmin saavutetun tiedon hyödyntämiseen.
 
@@ -458,7 +747,7 @@ Näin yhdessä tutkimuksessa havaittu ongelma voi parantaa myös sellaisten tule
 
 **Tiede voi kumuloida tiedon ja suoritetun tarkastustyön lisäksi kykyään hankkia luotettavaa tietoa.**
 
-## 12. Tieteellinen regressiotestaus ja vanhan tieteen auditointi
+## 14. Tieteellinen regressiotestaus ja vanhan tieteen auditointi
 
 Ohjelmistokehityksessä yksittäisen komponentin muuttaminen voi vaikuttaa suureen määrään muita komponentteja.
 
@@ -484,7 +773,7 @@ Tällainen toiminta voi paljastaa merkittäviä, vuosikymmeniä huomaamatta jä�
 
 Tieteen luotettavuudesta muodostuu vähitellen tarkentuva ja dokumentoitu ominaisuus sen sijaan, että se määräytyisi pääasiassa julkaisuhetkellä.
 
-## 13. Jatkuvasti kehittyvät tutkimukset
+## 15. Jatkuvasti kehittyvät tutkimukset
 
 Tieteellinen tutkimusaihe ei lakkaa kehittymästä artikkelin julkaisemiseen.
 
@@ -508,7 +797,7 @@ Jos tutkimushanke päättyy, sen työtä voivat jatkaa muut tutkijat, toiset org
 
 Tieteellinen tutkimus muuttuu projektista pitkäikäiseksi, ylläpidettäväksi tietorakenteeksi.
 
-## 14. Tieteellisen yhteistyön vapauttaminen
+## 16. Tieteellisen yhteistyön vapauttaminen
 
 Nykyisessä tiedejärjestelmässä merkittävä osa yhteistyöstä organisoidaan tutkimusryhmien, yliopistojen, tutkimushankkeiden ja rahoitussopimusten kautta.
 
@@ -524,7 +813,7 @@ Tutkimusyhteisön ei tarvitse olla olemassa ennen tutkimuksen aloittamista.
 
 **Tutkimusyhteisö voi muodostua tutkimuskysymyksen ympärille sitä mukaa kuin ihmiset ja agentit löytävät sen ja osallistuvat sen ratkaisemiseen.**
 
-## 15. Stigmerginen tiede – yhteistyötä ilman suoraa kommunikaatiota
+## 17. Stigmerginen tiede – yhteistyötä ilman suoraa kommunikaatiota
 
 Avoimessa tutkimusympäristössä agenttien ei välttämättä tarvitse edes tietää toistensa olemassaolosta.
 
@@ -542,7 +831,7 @@ Sen sisältö voisi ohjata tutkimusagenttien tulevaa toimintaa ja mahdollistaa m
 
 Tällainen yhteistyö voi ylittää organisaatioiden lisäksi ajan. Vuonna 2030 kehitetty tutkimusagentti voisi jatkaa vuonna 2026 aloitetun tutkimusyhteisön työtä, vaikka alkuperäiset agentit, palveluntarjoajat ja tutkimusryhmät olisivat jo kadonneet.
 
-## 16. Automaattisesti muodostuva kartta ihmiskunnan tutkimuksesta
+## 18. Automaattisesti muodostuva kartta ihmiskunnan tutkimuksesta
 
 Kun agentti tutkii tiettyä aihetta, se löytää tutkimusjulkaisuja, niiden tekijöitä, viittauksia, tutkimusryhmiä ja organisaatioita.
 
@@ -558,7 +847,7 @@ Kun eri aiheiden tutkimuskartat alkavat yhdistyä, voidaan muodostaa yhä kattav
 
 Tutkimuskartasta tulee tutkimuksen löytämisen lisäksi väline sen tulevan työn organisoimiseen.
 
-## 17. Tieto siitä, mitä emme tiedä
+## 19. Tieto siitä, mitä emme tiedä
 
 Nykyisessä tieteellisessä kirjallisuudessa korostuvat valmistuneet tutkimukset ja niiden tulokset.
 
@@ -578,7 +867,7 @@ Kun vastaava havainto myöhemmin julkaistaan, järjestelmä voi tunnistaa mahdol
 
 Ihmiskunnalle muodostuu tietovaranto paitsi siitä, mitä tiedetään, myös siitä, mitä yritetään saada selville.
 
-## 18. Tutkimuksen ja fyysisen maailman yhdistyminen
+## 20. Tutkimuksen ja fyysisen maailman yhdistyminen
 
 Merkittävä osa tieteestä edellyttää uusia mittauksia, kokeita ja havaintoja fyysisestä maailmasta.
 
@@ -610,7 +899,7 @@ Sama riippumaton järjestelmä voi hankkia vertailumittauksia toiselta laborator
 
 Ajan myötä tutkimusagenttien käyttämä digitaalinen infrastruktuuri ja fyysiset tutkimuspalvelut voivat muodostaa yhtenäisen tutkimusverkoston.
 
-## 19. Tieteenalojen välisten yhteyksien löytäminen
+## 21. Tieteenalojen välisten yhteyksien löytäminen
 
 Ihmiskunta on tuottanut valtavan määrän havaintoja, joiden kaikkia mahdollisia käyttötarkoituksia niiden alkuperäiset tekijät eivät ole voineet ennakoida.
 
@@ -628,7 +917,7 @@ Myös vuosikymmeniä vanha tutkimus voi aktivoitua uudelleen uuden havainnon tai
 
 Aikaisemmin kerättyjen havaintojen tieteellinen arvo ei välttämättä vähene ajan myötä. Se voi kasvaa, kun yhteinen havaintovaranto laajenee ja käytettävissä olevat analyysimenetelmät kehittyvät.
 
-## 20. Tieteellisen päättelyn ja tutkimusagenttien arviointi
+## 22. Tieteellisen päättelyn ja tutkimusagenttien arviointi
 
 Tutkimusagentit voivat tallentaa hypoteeseja ja ennusteita ennen niiden testaamista.
 
@@ -644,7 +933,7 @@ Myös tutkimusagenttien kehittäjät voivat hyödyntää tätä aineistoa.
 
 Agenttitieteen infrastruktuuri alkaa tuottaa samalla aineistoa sen omien tutkimus- ja päättelymenetelmien kehittämiseen.
 
-## 21. Tieteen itseorganisoituminen ja tutkimusrahoitus
+## 23. Tieteen itseorganisoituminen ja tutkimusrahoitus
 
 Kun tieteen havaintojen, väitteiden ja epävarmuuksien välisiä suhteita tunnetaan, voidaan alkaa arvioida, mihin seuraava tutkimusponnistus kannattaisi kohdistaa.
 
@@ -668,7 +957,7 @@ Tieteeseen voi syntyä jatkuva palautesilmukka: havainnot synnyttävät tutkimuk
 
 **Kertynyt tieteellinen tieto alkaa itse auttaa organisoimaan seuraavaa tieteellistä työtä.**
 
-## 22. Miten järjestelmä ylläpitää omaa laatuaan?
+## 24. Miten järjestelmä ylläpitää omaa laatuaan?
 
 Avoimen agenttitieteen merkittävä suunnittelukysymys koskee sitä, kuinka tutkimuksen laatua ylläpidetään tilanteessa, jossa tietoa voidaan tuottaa erittäin suuria määriä.
 
@@ -734,7 +1023,7 @@ Näiden mekanismien muodostama järjestelmä voisi toimia eräänlaisena tieteen
 
 Tavoitteena ei ole yksi keskitetty totuusmonopoli. Alkuperäisen aineiston, sitä koskevien tulkintojen ja niiden arviointien tulee säilyä toisistaan erotettavina.
 
-## 23. Tieteellinen älykkyys voi kumuloitua mallien ulkopuolella
+## 25. Tieteellinen älykkyys voi kumuloitua mallien ulkopuolella
 
 Oletetaan ajatuskokeena, ettei yksittäisten tekoälymallien älykkyys kasvaisi enää lainkaan vuoden 2026 jälkeen.
 
@@ -758,7 +1047,7 @@ Yrityksen kehittämä agentti voi hyödyntää kilpailijan aikaisemmin tekemää
 
 **Älykkyyden ei tarvitse sijaita kokonaisuudessaan yhdessä toimijassa, jos eri toimijoiden tuottama tieto, päättely ja tarkastustyö voidaan luotettavasti yhdistää.**
 
-## 24. Tutkijan mahdollinen työpäivä vuonna 2027
+## 26. Tutkijan mahdollinen työpäivä vuonna 2027
 
 Kuvitellaan, että tutkija aloittaa aamulla uuden tutkimuksen esittämällä tutkimusagentille kysymyksen.
 
@@ -784,7 +1073,7 @@ Samalla kaikki tutkimuksen aikana syntyneet julkaisukelpoiset havainnot, lähdev
 
 Merkittävää tässä skenaariossa on, ettei yhden yrityksen tai tutkimushankkeen tarvitse toteuttaa kaikkia sen komponentteja.
 
-## 25. Leiman toteutus ja seuraavat kehitysvaiheet
+## 27. Leiman toteutus ja seuraavat kehitysvaiheet
 
 Leiman kehityksessä on lähdetty liikkeelle pienemmistä, itsenäisesti hyödyllisistä komponenteista.
 
@@ -814,7 +1103,7 @@ Leima säilyttää nykyisen Arweave-integraationsa. Nanopublications toimii sen 
 
 Tavoitteena on, että Leiman tuottama tarkastustulos voidaan löytää ja hyödyntää myös sellaisessa järjestelmässä, jonka kehittäjät eivät ole osallistuneet Leiman rakentamiseen.
 
-## 26. Miksi muutos voi tapahtua asteittain ja nopeasti?
+## 28. Miksi muutos voi tapahtua asteittain ja nopeasti?
 
 Uuden tieteellisen infrastruktuurin käyttöönotto ei edellytä nykyisten tiedeinstituutioiden korvaamista.
 
@@ -838,7 +1127,7 @@ Niiden kehitys ei ole toisistaan pois.
 
 Yhteentoimivuuden kautta yhden järjestelmän edistyminen voi muuttua kaikkien järjestelmien edistymiseksi.
 
-## 27. Tieteellisen kehityksen kiihtyminen ja sen mittaaminen
+## 29. Tieteellisen kehityksen kiihtyminen ja sen mittaaminen
 
 Agenttitieteen infrastruktuurin vaikutusta ei pitäisi arvioida pelkästään sillä perusteella, kuinka paljon yksittäisen tutkimuksen tekeminen nopeutuu.
 
@@ -870,7 +1159,7 @@ Tutkimuskysymys ei siis ole vain, kuinka nopeasti agentit tekevät tutkimusta.
 
 Se on, kuinka tehokkaasti järjestelmä pystyy muuttamaan tutkimukseen käytettyä työtä pysyväksi, yhteiseksi tutkimuskapasiteetiksi.
 
-## 28. Ihmiskunnan yhteinen tieteellinen muisti
+## 30. Ihmiskunnan yhteinen tieteellinen muisti
 
 Pitkällä aikavälillä tavoitteena on infrastruktuuri, jossa ihmiskunnan tieteellinen työ jättää jälkeensä jatkuvasti kasvavan ja todennettavan muistin.
 
@@ -886,7 +1175,7 @@ Tavoitteena ei ole yksi maailmanlaajuinen tekoäly, joka tietää kaiken.
 
 Tavoitteena on maailma, jossa lukemattomat erilaiset tekoälyt ja ihmiset voivat työskennellä yhteisen, todennettavan aineiston pohjalta.
 
-## 29. Tiedettä laajempi periaate
+## 31. Tiedettä laajempi periaate
 
 Vaikka tiede on Leiman erityisen kiinnostava sovelluskohde, sen taustalla oleva ongelma on yleismaailmallinen.
 
