@@ -1704,6 +1704,88 @@ Yrityksen kehittämä agentti voi hyödyntää kilpailijan aikaisemmin tekemää
 
 ## 26. Tutkijan mahdollinen työpäivä vuonna 2027
 
+### Ihmisen rooli agenttitieteessä
+
+Agenttitiedettä käsiteltäessä esitetään usein kysymys siitä, mitä ihmiselle jää tehtäväksi, kun tekoäly kykenee suorittamaan yhä suuremman osan tieteellisestä työstä.
+
+Kysymyksen voi myös kääntää toisin päin. Mitä ihminen voi tekoälyn avulla tutkia sellaista, mihin hänen mahdollisuutensa eivät aikaisemmin riittäneet?
+
+On mahdollista, että tekoäly kykenee tulevaisuudessa toimimaan kaikilla tieteellisen tutkimuksen osa-alueilla. Ihmiset voivat silti osallistua tieteelliseen työhön hyödyllisellä ja merkittävällä tavalla.
+
+**Ihmisen tieteellisen kontribuution arvo ei edellytä sitä, että hänellä olisi sellaisia kykyjä, joita tekoälyllä ei ole.**
+
+Samalla tekoäly ja riippumaton todentamisinfrastruktuuri voivat laajentaa yksittäisen ihmisen mahdollisuuksia tutkia maailmaa ennennäkemättömällä tavalla.
+
+#### Tieteellisen toimintakyvyn demokratisoituminen
+
+Yksittäinen ihminen voi tulevaisuudessa käynnistää tutkimuksen, joka olisi aikaisemmin edellyttänyt kokonaista tutkimusorganisaatiota.
+
+Kuvitellaan maanviljelijä, joka on vuosien aikana tehnyt kiinnostavan havainnon kasvien käyttäytymisestä. Tekoäly voi auttaa häntä perehtymään aikaisempaan tutkimukseen, muodostamaan hypoteeseja, suunnittelemaan kokeita ja hankkimaan todennettavaa havaintoaineistoa. Suuri joukko tutkimusagentteja voi osallistua hänen havaintonsa tutkimiseen.
+
+Maanviljelijän ei välttämättä tarvitse ensin vakuuttaa tutkimusorganisaatiota kysymyksensä merkityksestä voidakseen ryhtyä tutkimaan sitä.
+
+Miljardeilla ihmisillä on erilaisia kokemuksia, kiinnostuksen kohteita, erityisosaamista ja näkökulmia todellisuuteen. Kun yhä useampi voi tehdä tutkimusta, myös tutkimuskysymykset ja tavat lähestyä niitä voivat monipuolistua huomattavasti.
+
+#### Ihmisen ja tekoälyn älyllinen yhteistyö
+
+Ihmisten ja tekoälyjen erilaiset tavat hahmottaa ongelmia voivat muodostaa itsenäisen tieteellisen voimavaran.
+
+Kahdessa luovuustutkimuksessa parhaiten suoriutuneet ihmiset menestyivät tutkittuja kielimalleja paremmin eräissä luovaa ajattelua mittaavissa tehtävissä. \[14, 15\] Kolmannessa tutkimuksessa havaittiin, että ihmisten ideat, jotka poikkesivat selvästi tekoälyn tuottamista ideoista, arvioitiin vähintään yhtä hyviksi kuin tekoälyn ideoita läheisemmin muistuttavat ehdotukset. \[16\]
+
+Ihmisen ehdottama analogia voi myös auttaa kielimallia hyödyntämään toisen tieteenalan tietoa, jota se ei oma-aloitteisesti yhdistänyt käsiteltävään ongelmaan. \[17\]
+
+Ihminen voi tunnistaa yllättävän yhteyden kahden ilmiön välillä, kyseenalaistaa tutkimuksen lähtökohtana olevan oletuksen tai keksiä kokonaan uuden lähestymistavan. Tekoäly voi puolestaan selvittää tällaisen oivalluksen seurauksia, yhdistää sen aikaisempaan tutkimukseen ja saattaa sen laajamittaisen tutkimustyön kohteeksi.
+
+Yhteistyön kannalta keskeistä on, missä määrin ihmisen ja tekoälyn ajattelutavat täydentävät toisiaan.
+
+Yksittäinen, muutamassa sekunnissa syntynyt inhimillinen oivallus voi antaa suunnan miljoonien laskentatuntien tutkimustyölle. Vastaavasti agenttien suorittama tutkimustyö voi tarjota ihmiselle aineksia oivalluksiin, joita hän ei olisi muuten kyennyt tekemään.
+
+#### Ihmiset fyysisen maailman havaitsijoina
+
+Ihmiset tekevät havaintoja eri puolilla maailmaa työpaikoilla, arkistoissa, sairaaloissa, kodeissa ja luonnossa. Heillä on valtavasti paikallista tietoa ja kokemusta.
+
+Riippumaton todentaminen voi auttaa muuttamaan heidän havaintojaan muiden ihmisten ja tutkimusagenttien hyödynnettävissä olevaksi tieteelliseksi aineistoksi.
+
+Autonomiset laboratoriot, robotit ja automatisoidut havaintojärjestelmät voivat täydentää tätä inhimillistä havainnointikapasiteettia.
+
+#### Tutkimustulosten mielekkyys ja hyödyllisyys
+
+Tieteellisen johtopäätöksen paikkansapitävyys on eri asia kuin sen merkittävyys, mielekkyys tai hyödyllisyys.
+
+Agenttitiede voi tuottaa valtavan määrän perusteltuja havaintoja ja johtopäätöksiä. Yhtä tärkeäksi voi muodostua kyky tunnistaa, mitkä niistä ovat merkittäviä, millaisia mahdollisuuksia ne avaavat ja miten niitä voidaan hyödyntää.
+
+Ihminen voi tunnistaa tutkimustuloksesta merkityksen, jota alkuperäisessä tutkimuksessa ei ole osattu etsiä. Hän voi yhdistää sen omiin kokemuksiinsa, toisella tieteenalalla kohtaamaansa ongelmaan tai johonkin käytännölliseen tarpeeseen.
+
+Ihminen voi liittyä tutkimusprosessiin missä tahansa vaiheessa ja antaa sille uuden suunnan.
+
+#### Tutkimuksen tarkoitus, turvallisuus ja vastuu
+
+Mitä haluamme tietää, miksi haluamme tietää sen ja mihin rajalliset tutkimusresurssit pitäisi kohdentaa? Näihin kysymyksiin vastaaminen edellyttää myös inhimillisten tarpeiden, arvojen ja valintojen punnitsemista.
+
+Tieteellisen toimintakyvyn voimakas kasvu lisää samalla turvallisuuden, eettisyyden ja vastuullisuuden merkitystä.
+
+Ihmisten ja yhteiskuntien on voitava vaikuttaa siihen, millaista tutkimusta tehdään, millaisia riskejä voidaan hyväksyä ja millaisia eettisiä periaatteita tutkimuksessa noudatetaan.
+
+Myös turvallisuuden arvioinnissa ja sovittujen periaatteiden noudattamisen valvonnassa voidaan hyödyntää tekoälyä ja riippumatonta todentamista. **Valvontakapasiteetin tulee voida kasvaa tutkimuskapasiteetin mukana.**
+
+Ihmiskunnan on säilytettävä kykynsä vaikuttaa tieteellisen toimintansa suuntaan, reunaehtoihin ja seurauksiin ilman, että ihmisten tarvitsee henkilökohtaisesti valvoa jokaista tutkimustapahtumaa.
+
+#### Tiede merkityksellisenä inhimillisenä toimintana
+
+Tieteellisen tutkimuksen arvoa ihmiselle ei tarvitse perustella yksinomaan sen tuottamilla tuloksilla.
+
+Maailman ymmärtäminen, uuden löytäminen, keksiminen ja omien ajatusten koetteleminen voivat itsessään olla merkityksellistä inhimillistä toimintaa.
+
+Se, että tekoäly voisi ratkaista jonkin ongelman ihmistä nopeammin, ei tee ongelman tutkimisesta ihmiselle merkityksetöntä.
+
+Agenttitieteen kehittyminen voi antaa huomattavasti aikaisempaa useammille ihmisille mahdollisuuden harjoittaa tiedettä paitsi ammattina myös henkilökohtaisesta uteliaisuudesta, yhteisöllisenä toimintana tai keinona ymmärtää ympäröivää maailmaa.
+
+Samalla kun tieteellinen työ automatisoituu, tieteellisen tutkimuksen harjoittaminen voi demokratisoitua ennennäkemättömällä tavalla.
+
+**Tulevaisuuden tieteen keskeinen kysymys voi siten olla, kuinka paljon laajemmat mahdollisuudet ihmiset saavat tutkia maailmaa.**
+
+### Esimerkki tutkijan työpäivästä
+
 Kuvitellaan, että tutkija aloittaa aamulla uuden tutkimuksen esittämällä tutkimusagentille kysymyksen.
 
 Agentti kartoittaa aikaisemman kirjallisuuden, muodostaa tutkimusten ja tutkijoiden kartan sekä etsii avoimista tietovarannoista jo tarkastettuja havaintoja.
@@ -2585,6 +2667,14 @@ Se voi olla sellaisen yhteistyöinfrastruktuurin muodostuminen, jonka avulla kok
 12. Isager ym. [Deciding what to replicate: A decision model for replication study selection under resource and knowledge constraints](https://pubmed.ncbi.nlm.nih.gov/34928679/).
 
 13. Hickman, J. [Deployable Knowledge: Verification Capacity and the Diffusion of Technological Revolutions](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6632409), 2026.
+
+14. Bellemare-Pepin ym. [Divergent creativity in humans and large language models](https://doi.org/10.1038/s41598-025-25157-3). Scientific Reports 16, 1279 (2026).
+
+15. Wang ym. [A large-scale comparison of divergent creativity in humans and large language models](https://doi.org/10.1038/s41562-025-02331-1). Nature Human Behaviour 10, 531–540 (2026).
+
+16. Moon ym. [Thinking Outside the Bots: Human Ideas in AI's Semantic Blind Spots Are Not Inferior](https://arxiv.org/abs/2610.17324). Esipainos, arXiv:2610.17324 (2026).
+
+17. Larraz, R. & Corma, A. [Human analogical guidance amplifies LLM performance through cross-domain knowledge activation](https://doi.org/10.1038/s41467-026-70873-7). Nature Communications (2026).
 
 ## Leiman tekninen dokumentaatio
 
