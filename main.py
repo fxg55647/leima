@@ -1587,6 +1587,8 @@ def _usecases_intro() -> str:
     return _md_intro("USECASES.md", "usecases")
 
 _DOCS: dict[str, tuple[str, str]] = {
+    "trustless-science": ("research/SCIENCE_INFRASTRUCTURE.md", "Trustless Science — English"),
+    "trustless-science-fi": ("research/SCIENCE_INFRASTRUCTURE.fi.md", "Trustless Science — Suomi"),
     "readme":     ("README.md",        "How it works"),
     "usecases":   ("USECASES.md",      "Use cases"),
     "security":   ("SECURITY_MODEL.md","Data policy"),

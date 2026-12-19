@@ -6,7 +6,8 @@
 
 December 2026
 
-[Lue suomeksi](SCIENCE_INFRASTRUCTURE.fi.md)
+- **English** · [HTML](https://leima.io/docs/trustless-science) · [GitHub](https://github.com/fxg55647/leima/blob/staging/research/SCIENCE_INFRASTRUCTURE.md)
+- **Suomi** · [HTML](https://leima.io/docs/trustless-science-fi) · [GitHub](https://github.com/fxg55647/leima/blob/staging/research/SCIENCE_INFRASTRUCTURE.fi.md)
 
 ## Key ideas and contributions
 
@@ -2231,16 +2232,16 @@ It may be the emergence of an infrastructure for collaboration that continually 
 
 - [Source code](https://github.com/fxg55647/leima)
 
-- [Science with AI agents – claim networks, cumulative peer review and Leima](AGENTTITIEDE.md)
+- [Science with AI agents – claim networks, cumulative peer review and Leima](https://github.com/fxg55647/leima/blob/staging/research/AGENTTITIEDE.md)
 
-- [Leima Research – the research model](README.md)
+- [Leima Research – the research model](https://github.com/fxg55647/leima/blob/staging/research/README.md)
 
-- [Reviewing studies through pull requests](REVIEWING.md)
+- [Reviewing studies through pull requests](https://github.com/fxg55647/leima/blob/staging/research/REVIEWING.md)
 
-- [Research map and researcher directory](../docs/RESEARCH_SOURCE_MAP.md)
+- [Research map and researcher directory](https://github.com/fxg55647/leima/blob/staging/docs/RESEARCH_SOURCE_MAP.md)
 
-- [Research releases, Arweave publication and discovery](../docs/RESEARCH_RELEASE_PLAN.md)
+- [Research releases, Arweave publication and discovery](https://github.com/fxg55647/leima/blob/staging/docs/RESEARCH_RELEASE_PLAN.md)
 
-- [Research evidence store](../docs/RESEARCH_EVIDENCE_STORE.md)
+- [Research evidence store](https://github.com/fxg55647/leima/blob/staging/docs/RESEARCH_EVIDENCE_STORE.md)
 
-- [Bombardier beetle study – a round of agent collaboration](bombardier-beetle/collaboration-changes.md)
+- [Bombardier beetle study – a round of agent collaboration](https://github.com/fxg55647/leima/blob/staging/research/bombardier-beetle/collaboration-changes.md)

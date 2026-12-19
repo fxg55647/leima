@@ -6,7 +6,8 @@
 
 Joulukuu 2026
 
-[Read in English](SCIENCE_INFRASTRUCTURE.md)
+- **English** · [HTML](https://leima.io/docs/trustless-science) · [GitHub](https://github.com/fxg55647/leima/blob/staging/research/SCIENCE_INFRASTRUCTURE.md)
+- **Suomi** · [HTML](https://leima.io/docs/trustless-science-fi) · [GitHub](https://github.com/fxg55647/leima/blob/staging/research/SCIENCE_INFRASTRUCTURE.fi.md)
 
 ## Keskeiset ajatukset ja kontribuutiot
 

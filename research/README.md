@@ -3,6 +3,12 @@
 Ensimmäinen paikallinen prototyyppi. Tutkimuksen ensisijainen muoto on `research.json`,
 ei generoitu artikkeli. Pysyvät lähde- ja väitetunnisteet yhdistävät esitykset.
 
+**Trustless Science** explores how a source check in one study could inform
+later studies and when researchers would need to repeat it.
+
+- **English** · [HTML](https://leima.io/docs/trustless-science) · [GitHub](https://github.com/fxg55647/leima/blob/staging/research/SCIENCE_INFRASTRUCTURE.md)
+- **Finnish** · [HTML](https://leima.io/docs/trustless-science-fi) · [GitHub](https://github.com/fxg55647/leima/blob/staging/research/SCIENCE_INFRASTRUCTURE.fi.md)
+
 **Uusi osallistuja:** [aloita tästä](START_HERE.md).
 
 **Lähdekartta ja tutkijahakemisto:** [käyttö- ja päivitysohje](../docs/RESEARCH_SOURCE_MAP.md).
