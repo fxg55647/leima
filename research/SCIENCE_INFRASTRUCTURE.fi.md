@@ -78,11 +78,21 @@ Hän tietää, ettei kyseessä ole seinälle ripustettu taulu. Hän voi liikkua,
 
 Tavallinen valokuva siirtää osan tästä informaatiosta mutta menettää suuren osan havainnon luotettavuuden muodostaneista tekijöistä.
 
+Sama pätee tieteelliseen havainnointiin. Kun esimerkiksi kenttätutkija dokumentoi kasvilajin esiintymisen tietyllä pellolla, toisen tutkijan on voitava arvioida sekä lajin tunnistusta että sitä, millä perusteella havainto voidaan paikantaa juuri kyseiselle pellolle.
+
 Havainnon digitalisoinnin lähtökohtana pitäisi siksi olla kysymys:
 
 **Mitkä tekijät saivat alkuperäisen havaitsijan itse luottamaan havaintoonsa, ja miten nämä tekijät voidaan tallentaa ja siirtää toiselle havaitsijalle?**
 
 Valokuvaan voidaan liittää kuvasarja, paikkatietoa, liikedataa, syvyystietoa, aikaleimoja ja yhteyksiä aikaisemmin varmennettuihin havaintoihin. Paikka voidaan tunnistaa esimerkiksi vertaamalla ympäristöä kartta- ja satelliittiaineistoon.
+
+Samalla tavalla voidaan arvioida, onko koeasetelma kuvattu juuri siinä laboratoriossa, jossa koe ilmoitetaan tehdyksi. Lyhyen ajan kuluessa otettu, osittain päällekkäisistä kuvista koostuva sarja voi alkaa näytteestä ja edetä mittalaitteen ja työpisteen kautta koko tutkimustilaan. Kuvia ja niiden yhteydessä LiDAR- tai ToF-anturilla mitattuja etäisyyksiä voidaan verrata laboratorion pohjapiirrokseen ja aiemmin varmennettuihin kuviin. Näin toinen tutkija voi arvioida, vastaavatko esimerkiksi ovien, ikkunoiden ja kiinteiden työpöytien keskinäiset sijainnit ilmoitettua laboratoriota.
+
+Tilan tunnistaminen tukee arviota kuvauspaikasta. Sen todentaminen, että juuri kyseinen näyte mitattiin kuvatulla laitteella, vaatii lisäksi näyttöä itse mittaustapahtumasta.
+
+Jatkossa myös videotallenteita voidaan hyödyntää kuvasarjojen tapaan. Katkeamaton video voi antaa vahvaa näyttöä tapahtumien kulusta, jos näyte pysyy seurattavissa tunnisteen lukemisesta aina mittalaitteeseen asettamiseen asti ja tallenne jatkuu mittauksen valmistumiseen saakka. Toinen tutkija voi tällöin tarkastella myös sitä, mitä yksittäisten valokuvien väliin olisi jäänyt.
+
+Tallennuksen aikana muodostetut, toisiinsa ketjutetut ja digitaalisesti allekirjoitetut videojaksot voivat auttaa havaitsemaan, jos joku myöhemmin poistaa jakson tallenteen keskeltä tai muuttaa jaksojen järjestystä.
 
 Havaintoa voidaan täydentää, kunnes sen arvioimiseen on riittävästi aineistoa.
 
@@ -583,6 +593,12 @@ Se voi määritellä tarvittavan mittauksen, koeolosuhteet, tarkkuuden ja odotet
 Leiman yleiskäyttöiselle havaintoteknologialle tämä muodostaa erityisen kiinnostavan sovelluskohteen.
 
 Aineiston eheyden lisäksi voidaan dokumentoida mittauslaitteen identiteetti, kalibrointi, näytteen alkuperä, kokeen ajankohta ja mittausolosuhteet. Havainnon yhteys sitä koskevaan tutkimuskysymykseen säilytetään.
+
+Myös tieteellinen mittalaite voi itse tuottaa näyttöä siitä, onko sen kotelo avattu tai onko laitteeseen muuten puututtu esimerkiksi viimeisimmän kalibroinnin jälkeen. Tätä varten varustettu laite voi kirjata suojattuun tapahtumalokiin kotelon avaamisen, ohjelmiston muutokset ja kalibrointiasetusten muuttamisen.
+
+Laite voi allekirjoittaa omalla laitekohtaisella avaimellaan mittaustuloksen yhdessä näytteen tunnisteen, mittausajan ja laitteen valvontatietojen kanssa. Kun sama näytetunniste näkyy katkeamattomalla videotallenteella, toinen tutkija voi yhdistää laitteen allekirjoittaman havainnon videolla näkyvään mittaustapahtumaan.
+
+Näytön vahvuus riippuu siitä, millaisia muutoksia laite pystyy havaitsemaan ja onko valvonta ollut toiminnassa koko tarkastelujakson ajan. Jos valvonta on ollut keskeytyksettä käytössä, hälytysten puuttuminen tukee päätelmää, ettei laitteeseen ole puututtu valvotuilla tavoilla.
 
 Riippumaton tutkimusagentti voi osallistua myös mittausprotokollan muodostamiseen ennen mittauksen suorittamista.
 
