@@ -2023,6 +2023,136 @@ Tässä mielessä uuden tieteellisen infrastruktuurin rakentaminen voi olla myö
 
 Älykkyyttä ei rakenneta ainoastaan yksittäisten toimijoiden sisälle, vaan myös niiden välille.
 
+## Mahdollisia seuraavia tutkimus- ja kehityssuuntia
+
+Tässä artikkelissa kuvattu tieteellinen infrastruktuuri avaa suuren määrän uusia tutkimus- ja kehityskysymyksiä.
+
+Kaikkia niitä ei tarvitse ratkaista yhden hankkeen piirissä. Monet niistä voivat muodostua itsenäisiksi tutkimushankkeiksi, teknologisiksi kokeiluiksi tai eri organisaatioiden välisen yhteistyön kohteiksi.
+
+Seuraavassa esitellään joitakin mahdollisia kehityssuuntia.
+
+### Todentamispääoman talous
+
+Kumuloituvaa todentamispääomaa voidaan tarkastella taloudellisena voimavarana.
+
+Miten sen arvo muodostuu? Kuinka paljon tulevaa tutkimustyötä yhdellä riippumattomalla tarkastuksella voidaan säästää? Milloin aikaisemmin suoritetun tarkastuksen arvo alenee ja milloin se kasvaa uusien tutkimusten seurauksena?
+
+Voidaanko arvioida, millaisiin tarkastuksiin investoiminen tuottaisi suurimman pitkän aikavälin tieteellisen hyödyn?
+
+Todentamispääoman muodostumisesta, ylläpitämisestä ja hyödyntämisestä voisi syntyä oma taloustieteellinen tutkimusalueensa.
+
+### Riippumattoman todentamisen markkinat
+
+Eri toimijat voivat kehittää erilaisia havainto- ja tarkastusmenetelmiä sekä tarjota niitä muiden tutkimusjärjestelmien käyttöön.
+
+Tarkastuspalvelut voivat erikoistua tiettyihin tieteenaloihin, aineistotyyppeihin tai todentamisongelmiin. Ne voivat kilpailla kustannuksilla, luotettavuudella, kattavuudella ja käytettävyydellä.
+
+Avoimet standardit voivat mahdollistaa sen, ettei tutkimusjärjestelmän tarvitse sitoutua yhden todentamispalvelun käyttöön.
+
+Myös todentamispalveluiden aikaisempaa suorituskykyä voidaan arvioida niiden tuottamien tarkastusten ja myöhemmin havaittujen virheiden perusteella.
+
+### Tieteellisten kontribuutioiden taloudellinen palkitseminen
+
+Itsenäisesti yksilöitävät tutkimusobjektit voivat mahdollistaa uudenlaisia taloudellisia mekanismeja.
+
+Alkuperäisen havainnon tekijä, lähteen tarkastaja tai tutkimusmenetelmän kehittäjä voisi saada tunnustuksen lisäksi taloudellista hyötyä siitä, että hänen työtään hyödynnetään myöhemmissä tutkimuksissa.
+
+Mahdollisia mekanismeja ovat mikromaksut, tutkimuspalkkiot, joukkorahoitus ja useiden tutkimusryhmien yhdessä rahoittamat tutkimustehtävät.
+
+Tutkimuksen kohteena voisi olla myös se, millaiset kannustimet edistävät luotettavan ja aidosti hyödyllisen tiedon tuottamista pelkän kontribuutioiden määrän kasvattamisen sijaan.
+
+### Valikoiva tiedon jakaminen ja luottamuksellinen tutkimusyhteistyö
+
+Kaikkea tieteellisesti arvokasta aineistoa ei voida julkaista avoimesti.
+
+Aineisto voi sisältää henkilötietoja, liikesalaisuuksia, tekijänoikeudellisesti suojattua materiaalia tai muuta luottamuksellista informaatiota.
+
+Voidaanko tällaisesta aineistosta muodostaa riippumattomasti arvioitavia lausuntoja paljastamatta koko alkuperäisaineistoa?
+
+Kryptografiset sitoumukset, nollatietotodistukset, rajatut aineistonäkymät ja riippumattomat tarkastajat voivat tarjota tähän erilaisia ratkaisuja.
+
+Tällaisen teknologian kehittäminen voisi mahdollistaa huomattavasti nykyistä laajemman yhteistyön myös sellaisten tutkimusorganisaatioiden, yritysten ja valtioiden välillä, jotka eivät voi luovuttaa toisilleen kaikkea hallussaan olevaa aineistoa.
+
+### Tieteellisten erimielisyyksien järjestelmällinen tutkiminen
+
+Kaksi tutkijaa voi olla eri mieltä johtopäätöksestä, vaikka ne hyväksyisivät suuren osan toistensa käyttämästä aineistosta.
+
+Tutkimusagentit voisivat auttaa selvittämään, missä kohdassa osapuolten päättelyketjut eroavat toisistaan.
+
+Ero voi liittyä yksittäiseen havaintoon, mittausmenetelmään, käsitteen määritelmään, taustaoletukseen tai evidenssin tulkintaan.
+
+Kun erimielisyyden täsmällinen syy tunnetaan, voidaan pyrkiä tunnistamaan havainto tai koe, jonka avulla kilpailevien tulkintojen paikkansapitävyyttä voidaan arvioida.
+
+Tieteellinen erimielisyys voidaan tällä tavoin muuttaa uusien tutkimustehtävien lähteeksi.
+
+### Ihmiskunnan digitaalisten aistien kehittäminen
+
+Tekoälymallien suorituskyvyn kehittämisen rinnalle voisi muodostua kokonainen tutkimusalue, joka keskittyy niiden käytettävissä olevan havaintokyvyn kehittämiseen.
+
+Millaisia asioita nykyiset digitaaliset järjestelmät eivät kykene havaitsemaan riittävän luotettavasti? Millaisia uusia sensoreita, havaintoprotokollia ja todentamismenetelmiä tarvitaan?
+
+Kuinka suuri osa ihmisen alkuperäisestä havaintokokemuksesta voidaan välittää digitaalisesti toiselle ihmiselle tai tekoälylle?
+
+Erityisen kiinnostavaa olisi kehittää havaintomenetelmiä, jotka soveltuvat mahdollisimman monille tieteenaloille ja myös tieteen ulkopuoliseen käyttöön.
+
+### Yhteiskunnassa syntyvän havaintoaineiston tieteellinen hyödyntäminen
+
+Ihmiskunta tuottaa jatkuvasti havaintoja teollisuudessa, liikenteessä, maataloudessa, kaupankäynnissä ja muussa arkielämässä.
+
+Merkittävä osa tästä aineistosta syntyy kokonaan tieteellisen tutkimuksen ulkopuolella.
+
+Yleiskäyttöinen havainto- ja todentamisinfrastruktuuri voisi mahdollistaa tällaisen aineiston tieteellisen hyödyntämisen silloin, kun sen käyttöön on asianmukainen lupa.
+
+Tekoälyagentit voisivat auttaa tunnistamaan yhteyksiä olemassa olevan havaintoaineiston ja avoimien tutkimuskysymysten välillä.
+
+Uusia tutkimuksia varten ei tällöin aina tarvitsisi järjestää erillistä aineistonkeruuta. Tarvittava havainto on saatettu jo tehdä kokonaan toisessa tarkoituksessa.
+
+### Tieteellisen infrastruktuurin kokeellinen kehittäminen
+
+Tässä artikkelissa kuvattuja mekanismeja voidaan arvioida kokeellisesti.
+
+Erilaisia tutkimusjärjestelmiä, tarkastusmenetelmiä ja yhteistyömalleja voidaan verrata toisiinsa. Voidaan mitata, kuinka paljon ne vähentävät päällekkäistä työtä, lähdevirheitä, tarkastusvelkaa ja tutkimuksen kustannuksia.
+
+Erityisen kiinnostavaa olisi rakentaa tutkimusympäristöjä, joissa useat toisistaan riippumattomat tutkimusagentit työskentelevät yhteisen todennettavan tietovarannon pohjalta useiden peräkkäisten tutkimuskierrosten ajan.
+
+Näin voitaisiin tutkia paitsi yksittäisten agenttien suorituskykyä myös niiden muodostaman järjestelmän kykyä kumuloida tutkimuskapasiteettia.
+
+### Tieteellinen infrastruktuuri, joka tutkii itseään
+
+Tieteellistä infrastruktuuria voidaan kehittää sen itsensä mahdollistamilla menetelmillä.
+
+Tutkimusagentit voivat tutkia erilaisten tarkastusmenetelmien luotettavuutta, vertailla havaintoprotokollia, tunnistaa järjestelmän toiminnassa esiintyviä pullonkauloja ja muodostaa ehdotuksia niiden ratkaisemiseksi.
+
+Näitä ehdotuksia voidaan arvioida riippumattomasti, testata kokeellisesti ja saattaa muiden tutkimusjärjestelmien hyödynnettäviksi.
+
+Tiede ei tällöin ainoastaan kehitä uusia menetelmiä todellisuuden tutkimiseen. Se tutkii jatkuvasti myös sitä, miten sen omaa toimintaa voidaan organisoida aikaisempaa tehokkaammin.
+
+Tästä voi muodostua rekursiivinen kehitysmekanismi, jossa parempi tieteellinen infrastruktuuri mahdollistaa entistä tehokkaamman tieteellisen infrastruktuurin kehittämisen.
+
+### Kollektiivisen älykkyyden suunnittelu
+
+Yksittäisten tekoälymallien älykkyyden kehittämisen rinnalle voidaan nostaa kysymys siitä, miten toisistaan riippumattomien älykkäiden toimijoiden muodostaman järjestelmän kyvykkyyttä voidaan kasvattaa.
+
+Millaiset tietorakenteet, yhteistyöprotokollat, todentamismenetelmät ja taloudelliset kannustimet mahdollistavat tehokkaimman kollektiivisen tutkimustyön?
+
+Miten järjestelmä voi hyödyntää toimijoidensa erilaisuutta, erikoistumista ja keskinäisiä erimielisyyksiä?
+
+Kuinka älykäs järjestelmä voidaan muodostaa suhteellisen rajallisen suorituskyvyn omaavista yksittäisistä toimijoista?
+
+Tämä voisi muodostaa oman tutkimussuuntansa yksittäisten tekoälymallien kehittämisen rinnalle.
+
+### Avoin tutkimusohjelma
+
+Edellä kuvattujen kehityssuuntien tarkoituksena ei ole muodostaa Leimalle yksityiskohtaista ja muuttumatonta kehityssuunnitelmaa.
+
+Niiden tarkoituksena on tunnistaa tutkimuskysymyksiä, joiden ratkaisemiseen monet toisistaan riippumattomat toimijat voivat osallistua.
+
+Yksi tutkimusryhmä voi kehittää parempia digitaalisia aisteja, toinen todentamispääoman taloudellisia malleja, kolmas yhteentoimivia tutkimusobjekteja ja neljäs kollektiivisen älykkyyden uusia organisointitapoja.
+
+Jos niiden työn tulokset ovat avoimia, tarkastettavia ja yhteentoimivia, ne voivat samalla edistää toistensa työtä.
+
+**Myös tämän artikkelin kuvaamaa tutkimusohjelmaa voidaan toteuttaa niiden samojen hajautetun, kumuloituvan ja riippumattomasti tarkastettavan yhteistyön periaatteiden mukaisesti, joita artikkelissa esitetään.**
+
 ## Lopuksi
 
 Tekoälyavusteinen tutkimus on nopeasti muuttumassa yksittäisten tutkimustehtävien automatisoinnista kokonaisen uuden tieteellisen infrastruktuurin kehittämiseksi.
