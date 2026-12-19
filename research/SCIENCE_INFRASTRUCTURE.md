@@ -9,16 +9,18 @@ December 2026
 
 ## Key ideas and contributions
 
+**For AI agents to collaborate effectively on research at scale, they need to be able to independently verify and reuse one another’s results.**
+
 - **Trustless Science.** Scientific collaboration without requiring participants to know, hold in high regard or trust one another in advance. The value of an individual contribution can be assessed independently of its author's standing, reputation and formal qualifications.
+- **Cumulative verification capital.** Work already done to check research can become a lasting, transferable and reusable scientific resource.
+- **Verifiability as a prerequisite for science with AI agents.** If checking another agent’s result takes nearly as much work as repeating the entire task, much of the benefit of collaboration is lost.
 - **Automating the role of an independent witness.** AI can extend the use of independent third parties to situations where arranging for one has previously been too expensive or impractical.
 - **An active, critical oracle.** An independent observer can receive information, set minimum requirements for evidence, provide tools for making observations, obtain additional material and seek evidence against a claim.
 - **Verifiable digitization of the physical world.** Images, videos, sensor data, location information, measuring instruments and cryptography can together convey to another observer as many as possible of the factors that made the original observation credible.
 - **Verifiable autonomous research in the physical world.** Connecting existing autonomous laboratories, research robots and automated measuring instruments to independent infrastructure for observation and verification could bring digital and physical research by AI agents together in a global research network.
 - **Distinguishing an independent reviewer from a gatekeeper.** More independent scrutiny may reduce the need to restrict who can participate in scientific work.
 - **A citation as a portable evidence package.** A citation can describe the original observation, how it was obtained, its provenance and integrity, and the grounds for concluding that the source supports the claim.
-- **Cumulative verification capital.** Work already done to check research can become a lasting, transferable and reusable scientific resource.
 - **Building verification capacity over time.** A source of error identified in one study can inspire a review method that improves quality assurance in all future studies.
-- **Enabling AI agents to conduct science at scale.** For large numbers of independent AI agents to contribute meaningfully to a shared scientific endeavor, verification may need to be independent, scalable and cumulative.
 - **Mapping trust dependencies.** Researchers can systematically identify where conclusions still depend on the trustworthiness of people, organizations, devices or software.
 - **Adaptive quality assurance and scientific regression testing.** Review resources can target the most consequential uncertainties in science. Researchers can trace the effects of new observations and newly discovered errors throughout the network of scientific claims.
 - **Mobilizing humanity's untapped scientific capacity.** AI and independent verification can bring the observations, experiences, ideas and skills of people outside research organizations into scientific use.
@@ -30,15 +32,11 @@ Leima aims to bring these principles together in an open, general-purpose infras
 
 ### Abstract
 
-AI's greatest impact on science may lie in how it allows us to reorganize scientific work, beyond what it can do to conduct research itself.
-
-What if any person or AI could contribute something valuable to humanity's scientific work without others first having to know, respect or trust them?
+How could a million research agents build on one another’s work without each having to check everything from scratch? This article argues that independent verification at scale is a practical prerequisite for effective collaboration among large numbers of research agents. Agents need to assess how others obtained and checked their observations and which uses the results support.
 
 The costs of acquiring and checking information and coordinating work have historically constrained scientific collaboration. Independently checking every observation and research result has been practically impossible. Science has therefore had to rely heavily on the reputation, qualifications and institutional standing of those who produce knowledge.
 
 AI, cryptography, automated observation and open protocols could change these conditions. Independently verifiable evidence could replace a growing share of the trust that scientific collaboration requires. We might call this direction of development *Trustless Science*.
-
-Around the world, teams are developing research agents, distributed scientific repositories, machine-readable networks of claims, automated peer review and continuously updated studies. Together, these developments could fundamentally change how science produces, checks, preserves and uses knowledge.
 
 Leima is an open-source project that takes as its starting point the importance of an independent third party in producing reliable knowledge.
 
@@ -46,15 +44,13 @@ With AI, an independent third party can take an active role in gathering observa
 
 Automation could extend independent scrutiny to situations where it was previously too expensive or impractical. It could also give many more people the opportunity to produce material of scientific value regardless of their education, public profile or standing.
 
-Leima aims to enable different research systems, AI agents and people to collaborate using a shared body of verifiable, portable material.
+An autonomous laboratory could share a measurement along with records of experimental conditions, instrument calibration and independent comparison measurements. A historian could preserve permitted excerpts from a hard-to-access archive and document what was checked against the source. In both cases, later researchers could judge which conclusions the evidence supports and what still needs checking.
 
 This article introduces the concept of cumulative verification capital to describe the enduring, reusable value of work already done to check research. Building up this capital, together with adaptive quality assurance, could help manage the scientific verification debt that arises as AI's capacity to produce information grows.
 
-The article also explores whether science could accumulate methods of verification and the ability to acquire reliable knowledge alongside knowledge itself and the work already done to check it.
+A source of error discovered in one study could also lead to a new verification method. In this way, the scientific community could build its capacity to assess observations across organizations and generations of AI models.
 
-In the longer term, this could become an infrastructure through which scientific intelligence accumulates regardless of which people or which vendors' AI systems happen to produce it at any given time.
-
-The ambition extends beyond making science as practiced today more efficient. It is to bring a much larger share of humanity's powers of observation, experience, skills and intellectual capacity to bear on our collective scientific work.
+The article proposes assessing the impact of this approach in part by asking which previously inaccessible observations become available and which new research questions they help answer.
 
 ## 1. What if we designed science today?
 
@@ -1935,21 +1931,19 @@ Yet this is only one of many ways science could become more efficient.
 
 If we also redesign how we organize scientific work, gather observations, review studies and use earlier work, we can address several constraints on scientific progress at once.
 
-#### 1. Automating research tasks
+**Three questions help assess the value of a single measurement.** Can another researcher assess how it was made? Can they reuse earlier checks in their own study? Can independent research agents combine the measurement with other observations to answer a question none could resolve alone?
 
-AI can perform tasks that previously took up people's time, including searching the literature, analyzing data, writing code, formulating hypotheses and designing experiments.
+#### 1. Improving independent verification and observation
 
-Researchers can devote more of their time to framing questions, assessing results and tasks where their expertise is particularly valuable.
+A source of error discovered in one study can inspire an automated check. Observation protocols for future experiments can take account of a measurement problem identified in a single experiment.
 
-#### 2. Reusing earlier research
+Developing a new check can thus improve the quality of studies whose authors never hear about the original problem.
 
-When researchers publish observations, methods, calculations and research decisions as objects that others can use independently, those who follow can pick up where earlier work left off.
+At the same time, we can develop humanity's shared digital senses. These are open tools and methods for gathering information about the world and turning it into material others can assess independently.
 
-The work invested in a study can remain useful long after the original project ends.
+The ability of science to acquire reliable knowledge can improve continuously.
 
-Even an unsuccessful study can save other researchers time by showing which methods people have already tried and what problems they encountered.
-
-#### 3. Reusing earlier verification work
+#### 2. Reusing earlier verification work
 
 Checking a source, reproducing a calculation or assessing data provenance in one study can benefit other studies too.
 
@@ -1963,15 +1957,21 @@ In this simplified example, the workload falls by nearly 80 percent.
 
 In real research, some checks need repeating, and reviewers must assess separately whether each result applies in a new context. The example nevertheless illustrates the potential economic significance of this mechanism.
 
-#### 4. Building the capacity to verify and observe
+#### 3. Reusing research across large networks of AI agents
 
-A source of error discovered in one study can inspire an automated check. Observation protocols for future experiments can take account of a measurement problem identified in a single experiment.
+To divide research efficiently across a large network, each agent needs a way to check the result it relies on without repeating the entire study that produced it.
 
-Developing a new check can thus improve the quality of studies whose authors never hear about the original problem.
+When researchers publish observations, methods, calculations and research decisions as objects that others can use independently, those who follow can pick up where earlier work left off.
 
-At the same time, we can develop humanity's shared digital senses. These are open tools and methods for gathering information about the world and turning it into material others can assess independently.
+The work invested in a study can remain useful long after the original project ends.
 
-The ability of science to acquire reliable knowledge can improve continuously.
+Even an unsuccessful study can save other researchers time by showing which methods people have already tried and what problems they encountered.
+
+#### 4. Automating research tasks
+
+AI can perform tasks that previously took up people's time, including searching the literature, analyzing data, writing code, formulating hypotheses and designing experiments.
+
+Researchers can devote more of their time to framing questions, assessing results and tasks where their expertise is particularly valuable.
 
 #### 5. Allocating research resources more effectively
 

@@ -9,16 +9,18 @@ Joulukuu 2026
 
 ## Keskeiset ajatukset ja kontribuutiot
 
+**Tehokas agenttitiede laajassa mittakaavassa edellyttää käytännössä, että agentit voivat riippumattomasti tarkastaa toistensa työn tulokset ja hyödyntää niitä.**
+
 - **Trustless Science.** Tieteellinen yhteistyö ilman, että osallistujien tarvitsee ennalta tuntea, arvostaa tai luottaa toisiinsa. Yksittäisen kontribuution arvo voidaan arvioida erillään sen tekijän asemasta, maineesta ja muodollisesta pätevyydestä.
+- **Kumuloituva todentamispääoma.** Aikaisemmin suoritetun tarkastustyön muuttaminen pysyväksi, siirrettäväksi ja uudelleenkäytettäväksi tieteelliseksi voimavaraksi.
+- **Todennettavuus agenttitieteen edellytyksenä.** Jos toisen agentin tuloksen tarkastaminen vaatii lähes yhtä paljon työtä kuin koko tutkimustehtävän toistaminen, suuri osa yhteistyön hyödystä menetetään.
 - **Riippumattoman todistajan automatisointi.** Tekoälyn avulla riippumattoman kolmannen osapuolen käyttö voidaan ulottaa tilanteisiin, joissa sen järjestäminen on aikaisemmin ollut liian kallista tai käytännössä mahdotonta.
 - **Aktiivinen ja kriittinen oraakkeli.** Riippumaton havaitsija ei ainoastaan vastaanota tietoa, vaan voi määritellä todistusaineiston vähimmäisvaatimuksia, tarjota välineet havaintojen tekemiseen, hankkia täydentävää aineistoa ja etsiä väitteen vastaista evidenssiä.
 - **Fyysisen todellisuuden todennettava digitalisointi.** Kuvien, videoiden, sensoridatan, paikkatiedon, mittalaitteiden ja kryptografian yhdistäminen siten, että mahdollisimman suuri osa alkuperäisen havainnon luotettavuuden muodostaneista tekijöistä voidaan siirtää toiselle havaitsijalle.
 - **Todennettava autonominen fyysinen tutkimus.** Jo olemassa olevien autonomisten laboratorioiden, tutkimusrobottien ja automatisoitujen mittalaitteiden yhdistäminen riippumattomaan havainnointi- ja todentamisinfrastruktuuriin voi mahdollistaa digitaalisen ja fyysisen agenttitieteen yhdistymisen maailmanlaajuiseksi tutkimusverkostoksi.
 - **Riippumattoman tarkastajan ja portinvartijan erottaminen.** Riippumattoman tarkastamisen lisääminen voi vähentää tarvetta rajoittaa sitä, kuka saa osallistua tieteelliseen työhön.
 - **Lähdeviittaus siirrettävänä todistepakettina.** Lähdeviittaus voi sisältää tiedon alkuperäisestä havainnosta, sen hankintamenetelmästä, provenienssista, eheydestä ja siitä, millä perusteilla lähteen katsotaan tukevan esitettyä väitettä.
-- **Kumuloituva todentamispääoma.** Aikaisemmin suoritetun tarkastustyön muuttaminen pysyväksi, siirrettäväksi ja uudelleenkäytettäväksi tieteelliseksi voimavaraksi.
 - **Todentamiskyvyn kumuloituminen.** Yhdessä tutkimuksessa tunnistettu virhelähde voidaan muuttaa tarkastusmenetelmäksi, joka parantaa kaikkien tulevien tutkimusten laadunvarmistusta.
-- **Laajamittaisen agenttitieteen mahdollistaminen.** Riippumaton, skaalautuva ja kumuloituva todentaminen voi olla edellytys sille, että suuri määrä toisistaan riippumattomia tekoälyagentteja voi osallistua mielekkäästi yhteiseen tieteelliseen työhön.
 - **Luottamusriippuvuuksien kartoittaminen.** Tutkimuksen niiden kohtien järjestelmällinen tunnistaminen, joissa johtopäätökset ovat edelleen riippuvaisia henkilöiden, organisaatioiden, laitteiden tai ohjelmistojen luotettavuudesta.
 - **Adaptiivinen laadunvarmistus ja tieteellinen regressiotestaus.** Tarkastusresurssien kohdentaminen tieteen merkittävimpiin epävarmuuksiin sekä uusien havaintojen ja löydettyjen virheiden vaikutusten jäljittäminen koko tieteellisessä väiteverkostossa.
 - **Ihmiskunnan hyödyntämättömän tieteellisen kapasiteetin mobilisoiminen.** Tekoäly ja riippumaton todentaminen voivat mahdollistaa myös tutkimusorganisaatioiden ulkopuolella olevien ihmisten havaintojen, kokemusten, ideoiden ja osaamisen hyödyntämisen tieteessä.
@@ -30,15 +32,11 @@ Leima pyrkii yhdistämään näitä periaatteita avoimeksi, yleiskäyttöiseksi 
 
 ### Tiivistelmä
 
-Tekoälyn merkittävin vaikutus tieteeseen ei välttämättä ole sen kyky suorittaa tutkimustyötä, vaan sen mahdollistama tieteellisen työn organisatoristen rakenteiden uudistaminen.
-
-Entä jos kuka tahansa ihminen tai tekoäly voisi tuottaa jotakin ihmiskunnan tieteelliselle työlle arvokasta ilman, että muiden tarvitsee ennalta tuntea, arvostaa tai luottaa häneen?
+Miten miljoona tutkimusagenttia voisi jatkaa toistensa työtä ilman, että jokainen joutuu tarkastamaan kaiken alusta? Artikkelin keskeinen väite on, että riippumaton ja skaalautuva todentaminen on käytännössä tehokkaan, laajamittaisen agenttitieteen edellytys. Agenttien on voitava arvioida, miten muut ovat hankkineet ja tarkastaneet havaintonsa ja mihin tarkoituksiin tulokset soveltuvat.
 
 Tieteellisen yhteistyön mahdollisuuksia ovat historiallisesti rajoittaneet tiedon hankkimisen, tarkastamisen ja koordinoinnin kustannukset. Kaikkien havaintojen ja tutkimustulosten itsenäinen tarkastaminen on ollut käytännössä mahdotonta. Siksi tiede on joutunut tukeutumaan huomattavassa määrin myös tiedon tuottajien maineeseen, pätevyyteen ja institutionaaliseen asemaan.
 
 Tekoäly, kryptografia, automatisoitu havainnointi ja avoimet protokollat voivat muuttaa näitä reunaehtoja. Yhä suurempi osa tieteellisen yhteistyön edellyttämästä luottamuksesta voidaan mahdollisesti korvata riippumattomasti tarkastettavissa olevalla todistusaineistolla. Tästä kehityssuunnasta voidaan käyttää nimitystä *Trustless Science*.
-
-Maailmalla kehitetään parhaillaan tutkimusagentteja, hajautettuja tieteellisiä tietovarantoja, koneellisesti käsiteltäviä väiteverkostoja, automatisoitua vertaisarviointia ja jatkuvasti päivittyviä tutkimuksia. Näiden kehityssuuntien yhdistyminen voi muuttaa olennaisesti tieteen tapaa tuottaa, tarkastaa, säilyttää ja hyödyntää tietoa.
 
 Leima on avoimen lähdekoodin hanke, jonka keskeisenä lähtökohtana on riippumattoman kolmannen osapuolen merkitys luotettavan tiedon tuottamisessa.
 
@@ -46,15 +44,13 @@ Tekoälyn avulla riippumaton kolmas osapuoli voi osallistua aktiivisesti havaint
 
 Tällaisen toiminnan automatisointi voi ulottaa riippumattoman tarkastamisen tilanteisiin, joissa sen järjestäminen on aikaisemmin ollut liian kallista tai käytännössä mahdotonta. Samalla se voi antaa huomattavasti aikaisempaa useammille ihmisille mahdollisuuden tuottaa tieteellisesti hyödynnettävää aineistoa riippumatta heidän koulutuksestaan, tunnettuudestaan tai asemastaan.
 
-Leiman tavoitteena on mahdollistaa eri tutkimusjärjestelmien, tekoälyagenttien ja ihmisten välinen yhteistyö yhteisen, todennettavan ja siirrettävän aineiston pohjalta.
+Esimerkiksi autonominen laboratorio voisi jakaa mittaustuloksen mukana tiedot koeolosuhteista, laitteen kalibroinnista ja riippumattomista vertailumittauksista. Historioitsija voisi puolestaan tallentaa vaikeasti saavutettavasta arkistolähteestä käyttöoikeuksien sallimat otteet ja tiedon siitä, mitä lähteestä tarkastettiin. Molemmissa tapauksissa myöhempi tutkija voisi arvioida, mihin aineisto riittää ja mitä on vielä tarkastettava.
 
 Artikkelissa esitetään kumuloituvan todentamispääoman käsite kuvaamaan aikaisemmin suoritetun tarkastustyön säilyvää ja uudelleenkäytettävää arvoa. Tällaisen pääoman muodostuminen voi yhdessä adaptiivisen laadunvarmistuksen kanssa auttaa hallitsemaan tekoälyn kasvavan tiedontuotantokapasiteetin synnyttämää tieteellistä tarkastusvelkaa.
 
-Artikkelissa tarkastellaan myös mahdollisuutta, että tiede alkaa kumuloida tiedon ja suoritetun tarkastustyön lisäksi itse todentamisen menetelmiä ja kykyä hankkia luotettavaa tietoa.
+Yhdessä tutkimuksessa havaittu virhelähde voi myös johtaa uuteen tarkastusmenetelmään. Näin tutkimusyhteisön kyky arvioida havaintoja voi karttua yli organisaatioiden ja tekoälymallien rajojen.
 
-Pidemmällä aikavälillä kyse voi olla infrastruktuurista, jonka avulla tieteellinen älykkyys kumuloituu riippumatta siitä, ketkä ihmiset tai minkä valmistajien tekoälyjärjestelmät sitä kulloinkin tuottavat.
-
-Tavoitteena ei ole ainoastaan tehdä nykyisestä tieteestä tehokkaampaa, vaan saattaa huomattavasti suurempi osa ihmiskunnan havaintokyvystä, kokemuksesta, osaamisesta ja älyllisestä kapasiteetista yhteisen tieteellisen työn käyttöön.
+Artikkeli ehdottaa, että vaikutusta arvioidaan myös sen perusteella, mitä aiemmin saavuttamattomia havaintoja saadaan käyttöön ja mitä uusia tutkimuskysymyksiä niiden avulla voidaan ratkaista.
 
 ## 1. Entä jos suunnittelisimme tieteen tänään?
 
@@ -1935,21 +1931,19 @@ Tämä on kuitenkin vain yksi monista mahdollisista tieteen tehostumisen mekanis
 
 Jos suunnittelemme uudelleen myös tieteellisen työn organisointia, havaintojen hankkimista, tutkimusten tarkastamista ja aikaisemman työn hyödyntämistä, voimme vaikuttaa samanaikaisesti useisiin tieteen kehitystä rajoittaviin tekijöihin.
 
-#### 1. Tutkimustyön automatisointi
+**Yhden mittauksen arvoa voi arvioida kolmella kysymyksellä.** Voiko toinen tutkija arvioida, miten mittaus tehtiin? Voiko hän hyödyntää jo tehtyä tarkastusta omassa tutkimuksessaan? Voivatko eri tutkimusagentit yhdistää mittauksen muihin havaintoihin ja ratkaista yhdessä kysymyksen, johon yksikään niistä ei olisi pystynyt vastaamaan yksin?
 
-Tekoäly voi suorittaa aikaisemmin ihmisen työaikaa vaatineita tehtäviä: etsiä kirjallisuutta, analysoida aineistoa, kirjoittaa ohjelmakoodia, muodostaa hypoteeseja ja suunnitella kokeita.
+#### 1. Riippumattoman todentamisen ja havainnoinnin kehittäminen
 
-Tutkija voi käyttää suuremman osan ajastaan tutkimuskysymysten muodostamiseen, tulosten arvioimiseen ja sellaisiin tehtäviin, joissa hänen asiantuntemuksestaan on erityistä hyötyä.
+Yhdessä tutkimuksessa löydetty virhelähde voidaan muuttaa automaattiseksi tarkastusmenetelmäksi. Yhdessä kokeessa tunnistettu mittausongelma voidaan ottaa huomioon tulevien kokeiden havaintoprotokollissa.
 
-#### 2. Aikaisemman tutkimustyön uudelleenkäyttö
+Uuden tarkastusmenetelmän kehittäminen voi siten parantaa myös sellaisten tutkimusten laatua, joiden tekijät eivät koskaan kuule alkuperäisestä ongelmasta.
 
-Kun tutkimuksen aikana syntyneet havainnot, menetelmät, laskelmat ja tutkimukselliset päätökset julkaistaan itsenäisesti hyödynnettävinä objekteina, seuraavien tutkijoiden ei tarvitse aloittaa työtään samasta lähtöpisteestä.
+Samalla voidaan kehittää ihmiskunnan yhteisiä digitaalisia aisteja: avoimia välineitä ja menetelmiä, joilla todellisuutta koskevaa informaatiota hankitaan ja muutetaan riippumattomasti arvioitavaksi aineistoksi.
 
-Tutkimuksen tekemiseen käytetty työ voi säilyä käyttökelpoisena huomattavasti alkuperäistä tutkimusprojektia pidempään.
+Tieteen kyky hankkia luotettavaa tietoa voi parantua jatkuvasti.
 
-Myös epäonnistunut tutkimus voi säästää muiden tutkijoiden aikaa osoittamalla, mitä menetelmiä on jo kokeiltu ja millaisia ongelmia niiden yhteydessä on havaittu.
-
-#### 3. Aikaisemman tarkastustyön uudelleenkäyttö
+#### 2. Aikaisemman tarkastustyön uudelleenkäyttö
 
 Yhden tutkimuksen yhteydessä suoritettua lähdetarkastusta, laskennan toistamista tai aineiston provenienssin arviointia voidaan hyödyntää myös muissa tutkimuksissa.
 
@@ -1963,15 +1957,21 @@ Tarkastustyön määrä vähenee tässä yksinkertaistetussa esimerkissä lähes
 
 Todellisessa tutkimuksessa osa tarkastuksista on uusittava, ja niiden soveltuvuus uuteen asiayhteyteen on arvioitava erikseen. Esimerkki havainnollistaa kuitenkin mekanismin mahdollista taloudellista merkitystä.
 
-#### 4. Todentamis- ja havainnointikyvyn kumuloituminen
+#### 3. Tutkimustyön uudelleenkäyttö laajamittaisessa agenttitieteessä
 
-Yhdessä tutkimuksessa löydetty virhelähde voidaan muuttaa automaattiseksi tarkastusmenetelmäksi. Yhdessä kokeessa tunnistettu mittausongelma voidaan ottaa huomioon tulevien kokeiden havaintoprotokollissa.
+Jotta suuri joukko agentteja voisi jakaa tutkimustyön tehokkaasti, kunkin agentin on voitava tarkastaa tarvitsemansa tulos toistamatta koko siihen johtanutta tutkimusta.
 
-Uuden tarkastusmenetelmän kehittäminen voi siten parantaa myös sellaisten tutkimusten laatua, joiden tekijät eivät koskaan kuule alkuperäisestä ongelmasta.
+Kun tutkimuksen aikana syntyneet havainnot, menetelmät, laskelmat ja tutkimukselliset päätökset julkaistaan itsenäisesti hyödynnettävinä objekteina, seuraavien tutkijoiden ei tarvitse aloittaa työtään samasta lähtöpisteestä.
 
-Samalla voidaan kehittää ihmiskunnan yhteisiä digitaalisia aisteja: avoimia välineitä ja menetelmiä, joilla todellisuutta koskevaa informaatiota hankitaan ja muutetaan riippumattomasti arvioitavaksi aineistoksi.
+Tutkimuksen tekemiseen käytetty työ voi säilyä käyttökelpoisena huomattavasti alkuperäistä tutkimusprojektia pidempään.
 
-Tieteen kyky hankkia luotettavaa tietoa voi parantua jatkuvasti.
+Myös epäonnistunut tutkimus voi säästää muiden tutkijoiden aikaa osoittamalla, mitä menetelmiä on jo kokeiltu ja millaisia ongelmia niiden yhteydessä on havaittu.
+
+#### 4. Tutkimustyön automatisointi
+
+Tekoäly voi suorittaa aikaisemmin ihmisen työaikaa vaatineita tehtäviä: etsiä kirjallisuutta, analysoida aineistoa, kirjoittaa ohjelmakoodia, muodostaa hypoteeseja ja suunnitella kokeita.
+
+Tutkija voi käyttää suuremman osan ajastaan tutkimuskysymysten muodostamiseen, tulosten arvioimiseen ja sellaisiin tehtäviin, joissa hänen asiantuntemuksestaan on erityistä hyötyä.
 
 #### 5. Tutkimusresurssien parempi kohdentaminen
 
