@@ -109,13 +109,19 @@ def test_actions_http_error_is_unknown(client, monitor, app_module, monkeypatch)
     assert client.get('/tread-monitor').json()['github_actions_error'] is True
 
 
-def test_incoming_signal_is_visible_even_with_cached_result(client, monitor, app_module):
-    _, kv = monitor
-    client.get('/tread-monitor')
-    kv[app_module._KV_DEPLOY_INCOMING] = {'sha': SHA}
-    result = client.get('/tread-monitor').json()
-    assert result['deploy_incoming'] is True
-    assert result['deploy_incoming_sha'] == SHA
+@pytest.mark.parametrize("cached", [False, True])
+@pytest.mark.parametrize("live_commit", [SHA, "b" * 40])
+def test_incoming_signal_ends_at_matching_live_commit(client, monitor, app_module, cached, live_commit):
+    state, kv = monitor
+    state["vercel"] = (False, live_commit, None, True, [], False)
+    if cached:
+        client.get("/tread-monitor")
+    kv[app_module._KV_DEPLOY_INCOMING] = {"sha": SHA}
+    kv[f"{app_module._KV_PRE_DEPLOY_PREFIX}{SHA}"] = {"sha": SHA}
+    result = client.get("/tread-monitor").json()
+    assert result["deploy_incoming"] is (live_commit != SHA)
+    assert result["deploy_incoming_sha"] == (SHA if live_commit != SHA else None)
+    assert result["pre_deploy_active"] is False
 
 
 def test_dispatch_error_is_visible(client, app_module, monkeypatch):

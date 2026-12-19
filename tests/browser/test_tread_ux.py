@@ -118,7 +118,14 @@ def test_replacement_server_cannot_clear_incoming_signal(page, live_url, status)
     status['tread'].update(expected_commit='b'*40, vercel_deployed_commit='b'*40)
     refresh(page)
     expect(page.locator('#tread-text')).to_contain_text('deployment observed')
+    expect(page.locator('#tread-text')).not_to_contain_text('deploy incoming')
+    page.reload()
     expect(page.locator('#tread-modal-overlay')).to_be_visible()
+    page.locator('#tread-modal-close').click()
+    expect(page.locator('#tread-text')).to_contain_text('deployment observed')
+    refresh(page)
+    page.locator('#tread-modal-accept').click()
+    expect(page.locator('#tread-text')).to_contain_text('deploy matches git')
 
 
 def test_userscript_baseline_requires_menu_acceptance(page):

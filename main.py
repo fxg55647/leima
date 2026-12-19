@@ -1385,12 +1385,11 @@ async def _tread_monitor_inner():
     # Return cached result if fresh, but always inject live deploy_incoming
     cached = _kv_get(_KV_MONITOR_CACHE)
     if cached and now - cached.get("cached_at", 0) < 10:
-        incoming = _kv_get(_KV_DEPLOY_INCOMING)
-        if incoming:
-            cached = dict(cached)
-            cached["deploy_incoming"] = True
-            cached["deploy_incoming_sha"] = incoming.get("sha")
-        return cached
+        incoming = _kv_get(_KV_DEPLOY_INCOMING) or {}
+        sha = incoming.get("sha")
+        pending = bool(sha and sha != cached.get("live_commit"))
+        return {**cached, "deploy_incoming": pending,
+                "deploy_incoming_sha": sha if pending else None}
 
     def _fetch_last_review_sha():
         if not token:
@@ -1459,8 +1458,9 @@ async def _tread_monitor_inner():
         review_completed_sha = f_last_review.result()
         github_actions_error |= not review_completed_sha
         incoming_data = f_incoming.result()
-        deploy_incoming = bool(incoming_data)
-        deploy_incoming_sha = incoming_data.get("sha") if incoming_data else None
+        incoming_sha = (incoming_data or {}).get("sha")
+        deploy_incoming = bool(incoming_sha and incoming_sha != vercel_live_commit)
+        deploy_incoming_sha = incoming_sha if deploy_incoming else None
 
     # Tarkista deploymentin lähde ja code review
     unauthorized_deploy = False
@@ -1493,7 +1493,7 @@ async def _tread_monitor_inner():
                           if actual != expected}
 
     if not hashes:
-        result = {"ok": None, "error": "github_unreachable", "deploying": vercel_deploying, "unauthorized_deploy": unauthorized_deploy, "review_in_progress": review_in_progress, "review_completed_sha": review_completed_sha, "deploy_incoming": deploy_incoming, "deploy_incoming_sha": deploy_incoming_sha, "deployment_source_warning": deployment_source_warning, "sys_env_mismatches": sys_env_mismatches, "vercel_api_error": vercel_api_error, "github_actions_error": github_actions_error, "cached_at": now}
+        result = {"ok": None, "error": "github_unreachable", "live_commit": vercel_live_commit, "deploying": vercel_deploying, "unauthorized_deploy": unauthorized_deploy, "review_in_progress": review_in_progress, "review_completed_sha": review_completed_sha, "deploy_incoming": deploy_incoming, "deploy_incoming_sha": deploy_incoming_sha, "deployment_source_warning": deployment_source_warning, "sys_env_mismatches": sys_env_mismatches, "vercel_api_error": vercel_api_error, "github_actions_error": github_actions_error, "cached_at": now}
         _kv_set(result, _KV_MONITOR_CACHE, ttl=10)
         return result
 
@@ -1506,14 +1506,11 @@ async def _tread_monitor_inner():
         changed = [p for p, sha in hashes.items() if baseline.get(p) != sha]
         result = {"ok": len(changed) == 0, "changed": changed, "hashes": hashes, "deploying": vercel_deploying, "unauthorized_deploy": unauthorized_deploy, "review_in_progress": review_in_progress, "review_completed_sha": review_completed_sha, "deploy_incoming": deploy_incoming, "deploy_incoming_sha": deploy_incoming_sha, "deployment_source_warning": deployment_source_warning, "sys_env_mismatches": sys_env_mismatches, "vercel_api_error": vercel_api_error, "github_actions_error": github_actions_error, "cached_at": now}
 
-    # Suppress mismatch alarm if a pre-deploy signal exists for the current/deploying commit
-    pre_deploy_active = False
-    if not result.get("ok"):
-        for candidate in filter(None, [deploying_commit, vercel_live_commit]):
-            if _kv_get(f"{_KV_PRE_DEPLOY_PREFIX}{candidate}"):
-                pre_deploy_active = True
-                break
-    result["pre_deploy_active"] = pre_deploy_active
+    # A pre-deploy marker applies only while its commit is being built.
+    result["pre_deploy_active"] = bool(
+        deploying_commit and deploying_commit != vercel_live_commit
+        and _kv_get(f"{_KV_PRE_DEPLOY_PREFIX}{deploying_commit}")
+    )
     result["deploying_commit"] = deploying_commit
     result["live_commit"] = vercel_live_commit
 
