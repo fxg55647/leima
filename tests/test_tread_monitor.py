@@ -4,6 +4,40 @@ import pytest
 SHA = 'a' * 40
 
 
+def test_monitor_public_tree_fallback(app_module, monkeypatch):
+    monkeypatch.setenv("TREAD_PUBLIC_TREE_FALLBACK", "1")
+    calls = []
+    tree = [dict(path=p, sha=SHA, type='blob') for p in app_module._MONITOR_PATHS]
+
+    def get(url, headers, timeout):
+        calls.append((url, headers.copy()))
+        if len(calls) == 1:
+            return SimpleNamespace(status_code=403, headers={}, text='Resource not accessible')
+        return SimpleNamespace(status_code=200, json=lambda: {'tree': tree})
+
+    monkeypatch.setattr(app_module.http_requests, 'get', get)
+    assert app_module._fetch_monitor_hashes('test') == dict.fromkeys(app_module._MONITOR_PATHS, SHA)
+    assert calls[0][0] == calls[1][0]
+    assert calls[0][1]['Authorization'] == 'Bearer test'
+    assert 'Authorization' not in calls[1][1]
+
+
+@pytest.mark.parametrize('status', [200, 403, 429])
+def test_monitor_rejects_partial_tree_and_respects_limits(app_module, monkeypatch, status):
+    monkeypatch.setenv("TREAD_PUBLIC_TREE_FALLBACK", "1")
+    calls = []
+
+    def get(url, **kwargs):
+        calls.append(url)
+        return SimpleNamespace(status_code=status, headers={'X-RateLimit-Remaining': '0'},
+                               json=lambda: {'tree': [dict(path='main.py', sha=SHA, type='blob'),
+                                                     dict(path='tread_check.py', sha=SHA, type='blob')]})
+
+    monkeypatch.setattr(app_module.http_requests, 'get', get)
+    assert app_module._fetch_monitor_hashes('test') is None
+    assert len(calls) == 1
+
+
 @pytest.fixture
 def monitor(app_module, monkeypatch):
     app = app_module
@@ -24,9 +58,9 @@ def monitor(app_module, monkeypatch):
             raise TimeoutError('GitHub unavailable')
         if 'head_sha' in params:
             assert params['head_sha'] == SHA
-            runs = [{'head_sha': SHA}] if state['authorized'] else []
+            runs = [{'head_sha': SHA, 'conclusion': 'success'}] if state['authorized'] else []
         else:
-            runs = [] if params['status'] == 'in_progress' else [{'head_sha': SHA}]
+            runs = [] if params['status'] == 'in_progress' else [{'head_sha': SHA, 'conclusion': 'success'}]
         return SimpleNamespace(status_code=200, json=lambda: {'workflow_runs': runs})
     monkeypatch.setattr(app.http_requests, 'get', get)
     return state, kv
@@ -69,6 +103,12 @@ def test_api_failure_is_explicit(client, monitor):
     assert result['github_actions_error'] is True
 
 
+def test_actions_http_error_is_unknown(client, monitor, app_module, monkeypatch):
+    monkeypatch.setattr(app_module.http_requests, 'get',
+                        lambda *a, **k: SimpleNamespace(status_code=403))
+    assert client.get('/tread-monitor').json()['github_actions_error'] is True
+
+
 def test_incoming_signal_is_visible_even_with_cached_result(client, monitor, app_module):
     _, kv = monitor
     client.get('/tread-monitor')
@@ -76,3 +116,27 @@ def test_incoming_signal_is_visible_even_with_cached_result(client, monitor, app
     result = client.get('/tread-monitor').json()
     assert result['deploy_incoming'] is True
     assert result['deploy_incoming_sha'] == SHA
+
+
+def test_dispatch_error_is_visible(client, app_module, monkeypatch):
+    monkeypatch.setenv('CRON_SECRET', 'test')
+    monkeypatch.setenv('GITHUB_DISPATCH_TOKEN', 'test')
+    monkeypatch.setenv('VERCEL_ENV', 'production')
+    monkeypatch.setattr(app_module, '_kv_get', lambda key: None)
+    monkeypatch.setattr(app_module.http_requests, 'post', lambda *a, **k: SimpleNamespace(status_code=403))
+    response = client.get('/tread-cron', headers={'Authorization': 'Bearer test'})
+    assert response.status_code == 502
+    assert response.json() == {'dispatched': False, 'github_status': 403}
+
+
+def test_public_retry_requires_opt_in(app_module, monkeypatch):
+    monkeypatch.delenv('TREAD_PUBLIC_TREE_FALLBACK', raising=False)
+    calls = []
+
+    def denied(url, **kwargs):
+        calls.append(url)
+        return SimpleNamespace(status_code=403)
+
+    monkeypatch.setattr(app_module.http_requests, 'get', denied)
+    assert app_module._fetch_monitor_hashes('test') is None
+    assert len(calls) == 1

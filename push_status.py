@@ -37,7 +37,17 @@ def push_all(files: list[tuple[str, Path]]) -> bool:
 
     tree = []
     for name, path in existing:
-        content = base64.b64encode(path.read_bytes()).decode()
+        payload = path.read_bytes()
+        if name == "status-log.jsonl":
+            # Never replace history with an empty or CDN-cached copy on read failure.
+            previous = requests.get(
+                f"{BASE}/contents/{name}?ref={base_sha}",
+                headers={**HDR, "Accept": "application/vnd.github.raw+json"}, timeout=10,
+            )
+            previous.raise_for_status()
+            lines = previous.content.splitlines()
+            payload = b"\n".join(lines[-499:] + [payload.strip()]) + b"\n"
+        content = base64.b64encode(payload).decode()
         blob = api("POST", "/git/blobs", json={"content": content, "encoding": "base64"})
         tree.append({"path": name, "mode": "100644", "type": "blob", "sha": blob["sha"]})
 

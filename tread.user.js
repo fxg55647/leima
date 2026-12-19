@@ -1,25 +1,21 @@
 // ==UserScript==
 // @name         TREAD — Leima deployment check
 // @namespace    https://github.com/fxg55647/leima
-// @version      3.0
+// @version      3.1
 // @description  Shows a modal warning when Leima deployment integrity is compromised
 // @match        https://leima.io/*
 // @match        https://leima.onrender.com/*
 // @grant        GM_xmlhttpRequest
 // @grant        GM_getValue
 // @grant        GM_setValue
+// @grant        GM_registerMenuCommand
 // ==/UserScript==
 
 const REPO   = "fxg55647/leima";
 const BRANCH = "main";
 
 const MONITOR_PATHS = [
-    ".github/workflows/tread-a.yml",
-    ".github/workflows/tread-b.yml",
-    ".github/workflows/tread-c.yml",
-    ".github/workflows/tread-d.yml",
-    ".github/workflows/tread-e.yml",
-    ".github/workflows/tread-run.yml",
+    ".github/workflows/tread.yml",
     ".github/workflows/monthly-audit.yml",
     ".github/workflows/code_review.yml",
     "tread_check.py",
@@ -36,10 +32,10 @@ const COOLDOWN_MS = 5 * 60 * 1000;
 
 
 function modal(title, lines) {
-    document.getElementById("tread-modal")?.remove();
+    document.getElementById("tread-userscript-modal")?.remove();
 
     const overlay = document.createElement("div");
-    overlay.id = "tread-modal";
+    overlay.id = "tread-userscript-modal";
     overlay.style.cssText = [
         "all:initial", "display:flex", "position:fixed", "inset:0",
         "z-index:2147483647", "background:rgba(0,0,0,0.75)",
@@ -98,14 +94,21 @@ function isCooledDown(key) {
 }
 
 
+// A page click cannot approve a baseline. Use the userscript manager menu.
+let pendingHashes = null;
+GM_registerMenuCommand("TREAD: accept independently verified monitor files", () => {
+    if (pendingHashes) GM_setValue("tread_file_hashes_v3", JSON.stringify(pendingHashes));
+});
+
 function checkFileHashes(current) {
     const stored = GM_getValue("tread_file_hashes_v3", null);
-    GM_setValue("tread_file_hashes_v3", JSON.stringify(current));
-    if (!stored) return null;
-    let prev;
-    try { prev = JSON.parse(stored); } catch { return null; }
-    const changed = Object.keys(current).filter(k => current[k] !== prev[k]);
-    return changed.length ? changed : null;
+    pendingHashes = current;
+    if (!stored) {
+        GM_setValue("tread_file_hashes_v3", JSON.stringify(current));
+        return [];
+    }
+    const prev = JSON.parse(stored);
+    return Object.keys(current).filter(k => current[k] !== prev[k]);
 }
 
 
@@ -115,7 +118,9 @@ function gmFetch(url, headers) {
             method: "GET",
             url,
             headers: headers || {},
-            onload: r => resolve(r),
+            timeout: 15000,
+            ontimeout: reject,
+            onload: r => r.status === 200 ? resolve(r) : reject(),
             onerror: reject,
         });
     });
@@ -123,47 +128,44 @@ function gmFetch(url, headers) {
 
 
 async function main() {
-    // 1. Hae git tree ja laske hashit itse — ei luoteta status.json:iin
+    const reasons = [];
     try {
         const r = await gmFetch(TREE_URL, {"Accept": "application/vnd.github+json"});
-        const tree = JSON.parse(r.responseText).tree || [];
+        const data = JSON.parse(r.responseText);
         const hashes = {};
-        for (const item of tree) {
-            if (MONITOR_PATHS.includes(item.path)) hashes[item.path] = item.sha;
+        for (const item of data.tree) {
+            if (item.type === "blob" && MONITOR_PATHS.includes(item.path) && item.sha)
+                hashes[item.path] = item.sha;
         }
+        if (data.truncated || Object.keys(hashes).length !== MONITOR_PATHS.length)
+            throw new Error("Incomplete tree");
         const changed = checkFileHashes(hashes);
-        if (changed && isCooledDown("files_changed")) {
-            modal("TREAD — Surveillance files modified", [
-                "The following files have changed:",
-                changed.join(", "),
-                "These files control how Leima is monitored and deployed.",
-                "Do not submit sensitive documents until you have verified the changes on GitHub.",
-            ]);
-            return;
-        }
-    } catch { /* silent on network error */ }
+        if (changed.length) reasons.push("Monitor files changed: " + changed.join(", ") +
+            ". Check GitHub independently before accepting in the userscript menu.");
+    } catch {
+        pendingHashes = null;
+        reasons.push("Monitor files unavailable");
+    }
 
-    // 2. Hae status.json GitHub API:lla (1 min cache) — tarkista deploy-status
     try {
-        const r = await gmFetch(STATUS_URL, {"Accept": "application/vnd.github.raw"});
+        const r = await gmFetch(STATUS_URL, {"Accept": "application/vnd.github.raw+json"});
         const d = JSON.parse(r.responseText);
-
-        const dangerousDeploy = d.deploying && d.deploying_commit_ok === false && d.deploying_commit;
-        if (dangerousDeploy && isCooledDown("danger_" + (d.deploying_commit || "").slice(0, 7))) {
-            modal("TREAD — Unauthorized deploy detected", [
-                "A commit is being deployed that does NOT match the GitHub repository.",
-                (d.deploying_commit || "?").slice(0, 7) + " ≠ " + (d.expected_commit || "?").slice(0, 7),
-                "Do not submit sensitive documents until this is resolved.",
-                "Check GitHub Actions and the Render dashboard.",
-            ]);
-        } else if (!d.ok && !d.deploying && isCooledDown("mismatch")) {
-            modal("TREAD — Deployment mismatch", [
-                "The running code does not match the verified GitHub commit.",
-                "This may indicate a deployment issue or unauthorized change.",
-                "Do not submit sensitive documents until this is resolved.",
-            ]);
-        }
-    } catch { /* silent on network error */ }
+        const age = Date.now() - Date.parse(d.checked_at.replace(" ", "T").replace(" UTC", "Z"));
+        if (!Number.isFinite(age) || age < -60000 || age > 600000) reasons.push("Verification stale");
+        if (d.vercel_deploying) reasons.push("Deployment in progress");
+        else if (d.deployment_ok === false && d.expected_commit && d.vercel_deployed_commit &&
+                 d.expected_commit !== d.vercel_deployed_commit) reasons.push("Production commit mismatch");
+        if (d.cron_fresh === false) reasons.push("Monitoring interrupted");
+        if (d.review_ok !== true) reasons.push("Review unsuccessful or unavailable");
+        if (d.ok !== true || d.cron_fresh !== true || d.deployment_ok !== true)
+            reasons.push("Verification incomplete");
+    } catch {
+        reasons.push("Published status unavailable");
+    }
+    if (reasons.length) {
+        if (isCooledDown(reasons.join("|"))) modal("TREAD — Pause sensitive uploads", reasons);
+        return;
+    }
 
     // 3. Tarkista security_model — hälytä jos muuttunut
     try {

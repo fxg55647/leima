@@ -42,6 +42,9 @@ jobs:
           path: test-results/
           retention-days: 7
 
+      - name: Identify tested staging commit
+        run: echo "TESTED_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
       - name: Signal deploy incoming
         continue-on-error: true
         env:
@@ -51,7 +54,7 @@ jobs:
           curl -s --max-time 10 -X POST \
             -H "Authorization: Bearer $PRE_DEPLOY_TOKEN" \
             -H "Content-Type: application/json" \
-            -d "{\"sha\":\"$GITHUB_SHA\"}" \
+            -d "{\"sha\":\"$TESTED_SHA\"}" \
             "$LEIMA_URL/api/deploy-incoming" || true
 
       - name: Send pre-deploy signal
@@ -63,24 +66,25 @@ jobs:
           curl -s --max-time 10 -X POST \
             -H "Authorization: Bearer $PRE_DEPLOY_TOKEN" \
             -H "Content-Type: application/json" \
-            -d "{\"sha\":\"$GITHUB_SHA\"}" \
+            -d "{\"sha\":\"$TESTED_SHA\"}" \
             "$LEIMA_URL/api/pre-deploy" || true
 
       - name: Code review
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh workflow run code_review.yml \
+          REQUEST_ID="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          gh workflow run code_review.yml -f request_id="$REQUEST_ID" \
             --repo "$GITHUB_REPOSITORY" \
             --ref staging
-          sleep 15
-          RUN_ID=$(gh run list \
-            --workflow code_review.yml \
-            --repo "$GITHUB_REPOSITORY" \
-            --branch staging \
-            --limit 1 \
-            --json databaseId \
-            --jq '.[0].databaseId')
+          for i in $(seq 1 12); do
+            sleep 5
+            RUN_ID=$(gh run list --workflow code_review.yml --repo "$GITHUB_REPOSITORY" \
+              --branch staging --commit "$TESTED_SHA" --json databaseId,displayTitle \
+              --jq ".[] | select(.displayTitle == \"Review $REQUEST_ID\") | .databaseId")
+            if [[ "$RUN_ID" =~ ^[0-9]+$ ]]; then break; fi
+          done
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]] || exit 1
           echo "Code review run: $RUN_ID"
           for i in $(seq 1 20); do
             sleep 30
@@ -102,15 +106,15 @@ jobs:
           echo "Code review timed out after 10 minutes"
           exit 1
 
-      - name: Merge to main
+      - name: Publish reviewed commit to main
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git fetch origin
-          git merge origin/main --no-edit || true
-          git push origin HEAD:main
+          git merge-base --is-ancestor origin/main "$TESTED_SHA"
+          git push origin "$TESTED_SHA:refs/heads/main"
 
       - name: Wake up TREAD
         continue-on-error: true

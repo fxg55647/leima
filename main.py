@@ -306,9 +306,9 @@ def _validate_deployment_source(source: str, meta: dict) -> tuple[bool, list[str
 def _fetch_vercel_state() -> tuple[bool | None, str | None, str | None, bool | None, list, bool]:
     """Returns (deploying, live_commit, deploying_commit, source_ok, source_mismatches, api_error)."""
     if not _VERCEL_TOKEN or not _VERCEL_PROJECT_ID:
-        return None, None, None, None, [], False
+        return None, None, None, None, [], True
     try:
-        params = f"projectId={_VERCEL_PROJECT_ID}&limit=10"
+        params = f"projectId={_VERCEL_PROJECT_ID}&target=production&limit=10"
         if _VERCEL_TEAM_ID:
             params += f"&teamId={_VERCEL_TEAM_ID}"
         r = http_requests.get(
@@ -320,7 +320,7 @@ def _fetch_vercel_state() -> tuple[bool | None, str | None, str | None, bool | N
             return None, None, None, None, [], True
         deployments = r.json().get("deployments", [])
         if not deployments:
-            return None, None, None, None, [], False
+            return None, None, None, None, [], True
         # Only monitor production-target deployments; staging previews are ignored
         prod = next((d for d in deployments if d.get("target") == "production"), None)
         deploying = False
@@ -337,7 +337,7 @@ def _fetch_vercel_state() -> tuple[bool | None, str | None, str | None, bool | N
             if d.get("state") == "READY" and d.get("target") == "production":
                 live_commit = (d.get("meta") or {}).get("githubCommitSha")
                 break
-        return deploying, live_commit, deploying_commit, source_ok, source_mismatches, False
+        return deploying, live_commit, deploying_commit, source_ok, source_mismatches, not live_commit
     except Exception:
         return None, None, None, None, [], True
 
@@ -357,22 +357,36 @@ def _fetch_github_head(token: str) -> str | None:
 
 
 def _fetch_monitor_hashes(token: str) -> dict | None:
+    url = f"https://api.github.com/repos/{_GITHUB_REPO}/git/trees/{_GITHUB_BRANCH}?recursive=1"
     hdrs = {"Accept": "application/vnd.github+json"}
     if token:
         hdrs["Authorization"] = f"Bearer {token}"
     try:
-        r = http_requests.get(
-            f"https://api.github.com/repos/{_GITHUB_REPO}/git/trees/{_GITHUB_BRANCH}?recursive=1",
-            headers=hdrs, timeout=10,
-        )
+        r = http_requests.get(url, headers=hdrs, timeout=10)
+        # A dispatch token may have Actions access but no Contents permission.
+        # Only retry this public tree for access errors, never for rate limits.
+        if os.getenv("TREAD_PUBLIC_TREE_FALLBACK") == "1" and token and r.status_code in (401, 403, 404) and (
+            r.headers.get("X-RateLimit-Remaining") != "0"
+            and "Retry-After" not in r.headers
+            and "rate limit" not in r.text.lower()
+        ):
+            _log.warning("TREAD tree access returned HTTP %s, checking public tree", r.status_code)
+            r = http_requests.get(url, headers={"Accept": hdrs["Accept"]}, timeout=10)
         if r.status_code != 200:
+            _log.warning("TREAD tree lookup failed: HTTP %s", r.status_code)
             return None
-        return {
+        data = r.json()
+        hashes = {
             item["path"]: item["sha"]
-            for item in r.json().get("tree", [])
-            if item["path"] in _MONITOR_PATHS
+            for item in data["tree"]
+            if item["path"] in _MONITOR_PATHS and item.get("type") == "blob"
         }
-    except Exception:
+        if data.get("truncated") or hashes.keys() != _MONITOR_PATHS or not all(hashes.values()):
+            _log.warning("Incomplete TREAD tree: %d monitored files", len(hashes))
+            return None
+        return hashes
+    except Exception as exc:
+        _log.warning("TREAD tree lookup failed: %s", type(exc).__name__)
         return None
 
 
@@ -1299,6 +1313,10 @@ async def version():
         "security_model": "1.0",
         "github_authed": bool(github_token),
         "tread": {
+            **{key: cache.get(key) for key in (
+                "deployment_ok", "cron_fresh", "disabled_workflows", "review_conclusion",
+                "vercel_deploying", "expected_commit", "vercel_deployed_commit",
+            )},
             "ok":                          cache.get("ok"),
             "checked_at":                  cache.get("checked_at") or cache.get("ts"),
             "tx":                          cache.get("tx"),
@@ -1344,7 +1362,9 @@ async def tread_cron(request: Request):
         )
         if r.status_code == 204:
             _kv_set({"ts": time.time()}, _KV_TREAD_CRON_LAST, ttl=_TREAD_CRON_COOLDOWN + 10)
-        return {"dispatched": r.status_code == 204}
+            return {"dispatched": True}
+        _log.warning("TREAD dispatch failed: HTTP %s", r.status_code)
+        return JSONResponse({"dispatched": False, "github_status": r.status_code}, status_code=502)
     except Exception as e:
         return JSONResponse({"dispatched": False, "error": str(e)}, status_code=500)
 
@@ -1378,20 +1398,20 @@ async def _tread_monitor_inner():
         try:
             r = http_requests.get(
                 f"https://api.github.com/repos/{_GITHUB_REPO}/actions/workflows/code_review.yml/runs",
-                params={"status": "completed", "conclusion": "success", "per_page": 1},
+                params={"status": "success", "per_page": 1},
                 headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
                 timeout=8,
             )
             if r.status_code == 200:
                 runs = r.json().get("workflow_runs", [])
-                return runs[0].get("head_sha") if runs else None
+                return runs[0].get("head_sha") if runs and runs[0].get("conclusion") == "success" else None
         except Exception:
             pass
         return None
 
     def _fetch_review_in_progress():
         if not token:
-            return False
+            return None
         try:
             r = http_requests.get(
                 f"https://api.github.com/repos/{_GITHUB_REPO}/actions/workflows/code_review.yml/runs",
@@ -1399,7 +1419,10 @@ async def _tread_monitor_inner():
                 headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
                 timeout=8,
             )
-            return bool(r.status_code == 200 and r.json().get("workflow_runs"))
+            if r.status_code != 200:
+                _log.warning("TREAD Actions lookup failed: HTTP %s", r.status_code)
+                return None
+            return bool(r.json()["workflow_runs"])
         except Exception:
             return None  # API error — distinguishable from False (no runs)
 
@@ -1409,12 +1432,13 @@ async def _tread_monitor_inner():
         try:
             r = http_requests.get(
                 f"https://api.github.com/repos/{_GITHUB_REPO}/actions/workflows/code_review.yml/runs",
-                params={"head_sha": sha, "status": "completed", "conclusion": "success", "per_page": 1},
+                params={"head_sha": sha, "status": "success", "per_page": 1},
                 headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
                 timeout=8,
             )
             if r.status_code == 200:
-                return bool(r.json().get("workflow_runs"))
+                return any(run.get("head_sha") == sha and run.get("conclusion") == "success"
+                           for run in r.json()["workflow_runs"])
         except Exception:
             pass
         return None
@@ -1433,6 +1457,7 @@ async def _tread_monitor_inner():
         github_actions_error = review_in_progress_raw is None
         review_in_progress = bool(review_in_progress_raw)
         review_completed_sha = f_last_review.result()
+        github_actions_error |= not review_completed_sha
         incoming_data = f_incoming.result()
         deploy_incoming = bool(incoming_data)
         deploy_incoming_sha = incoming_data.get("sha") if incoming_data else None
@@ -1449,7 +1474,9 @@ async def _tread_monitor_inner():
             unauthorized_deploy = True
         else:
             authorized = _check_deploy_authorized(deploying_commit)
-            if authorized is False:
+            if authorized is None:
+                github_actions_error = True
+            elif authorized is False:
                 unauthorized_deploy = True
 
     # Tarkista server-side Vercel system env -muuttujat (ei operaattorin asetettavissa)
@@ -1487,6 +1514,8 @@ async def _tread_monitor_inner():
                 pre_deploy_active = True
                 break
     result["pre_deploy_active"] = pre_deploy_active
+    result["deploying_commit"] = deploying_commit
+    result["live_commit"] = vercel_live_commit
 
     _kv_set(result, _KV_MONITOR_CACHE, ttl=10)
     return result

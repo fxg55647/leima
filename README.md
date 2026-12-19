@@ -181,7 +181,7 @@ The ethical questions behind these design choices — when it is right to deploy
 
 The protocol is open source and can be self-hosted — but self-hosting is not the intended path for most adopters. The value of a neutral witness depends on it being a known, consistently operated entity: a single service whose code is publicly audited, whose deployment is continuously monitored, and whose track record is long enough to establish trust. A proliferation of independent instances — each running its own version of the code, each with its own deployment history — makes it impossible to distinguish legitimate instances from compromised ones. Fragmentation defeats the purpose. The open source licence is there to enable auditability and community contribution, not to encourage everyone to run their own witness.
 
-A related risk: anyone can fork the codebase and run a version that does not respect user privacy. TREAD does not prevent this — it only proves that the running code matches the stated policy. A fork with a permissive policy that explicitly allows data collection or logging would pass its own code review. Users should verify they are using the official Leima instance, not an independently operated fork. The canonical instance is identified by its GitHub repository and its publicly auditable deployment record — the same record that cannot be retroactively altered. A fork cannot inherit this history — Arweave records are signed with the official instance's private key, and a fork operating under a different key produces records under a different on-chain identity. The audit trail is cryptographically bound to a specific key, not just to the codebase.
+Anyone can fork Leima and adopt a different privacy policy. Check the repository, policy and deployment history of the instance you use. TREAD cannot establish compliance by itself.
 
 ---
 
@@ -363,13 +363,7 @@ The blockchain record proves that a specific analysis of a specific document exi
 Leima is open source. You can read the code, verify that the prompts and logic match what is described here, and run your own instance. Trust in the software does not require trust in the people who wrote it.
 
 **Deployment integrity monitoring (TREAD)**
-Open source code is auditable — but only if the running code is the same as the published code. Leima implements TREAD (Transparent Record of Evaluation, Attestation and Deployment): every push to `main` triggers an automated code review against `POLICY.example.md`; deployment is disabled unless the review passes. Five GitHub Actions workflows then run on a staggered schedule, together achieving one-minute polling resolution, querying the Vercel API for the deployed commit and the GitHub API for the repository HEAD, and publishing the result publicly. Code that fails the review never reaches production. Anyone can verify deployment integrity without credentials, at any time.
-
-`POLICY.example.md` is permanently stored on Arweave ([`6Fviz2M3kx6BTkkn2fHrdJ7qtX9hRxV476f31WvUDqvR`](https://gateway.irys.xyz/6Fviz2M3kx6BTkkn2fHrdJ7qtX9hRxV476f31WvUDqvR)). Every code review is measured against this immutable copy — not the file in the repository, which could in principle be edited. The policy the AI uses cannot be quietly changed after the fact.
-
-See [TREAD.md](TREAD.md) for a full description of the protocol, the current implementation, the longer-term vision, real-world incidents where deployment transparency would have helped (PHP git compromise, Picreel), and how TREAD relates to existing approaches such as Sigstore and Meta Code Verify. TREAD.md also discusses the relationship between statistical AI evaluation and deterministic zero-knowledge proofs, the limits of the approach including prompt injection risk, and mitigations. For a detailed component-level threat model and vulnerability analysis, see [SECURITY_MODEL.md](SECURITY_MODEL.md).
-
-One residual trust assumption remains: Render, as the hosting provider, could in principle report a false commit hash while running different code. This is a different category of risk than ordinary vulnerabilities — it requires the hosting provider to actively conspire against users. See TREAD.md for a discussion of how this could be mitigated.
+A maintainer can replace both Leima and its safety bar. A tab opened before deployment may warn you while the old code still runs. Pause sensitive uploads, keep the tab open and [check the public evidence](TREAD.md#checking-deployment-status). See the [design decision](docs/TREAD_DESIGN.md) for limits and regression tests.
 
 **Planned: privacy-committed AI providers**
 A future option will allow switching to AI providers that operate under strict, publicly auditable privacy commitments — where documents are contractually guaranteed not to be used for training or retained after the request. The stamping and verification layer remains identical; only the AI backend changes. This preserves the trust model while reducing reliance on Google's standard API terms.
@@ -383,11 +377,10 @@ A future option will allow switching to AI providers that operate under strict, 
 | Verdict modified after creation | Yes | Hash mismatch detected on validation |
 | Source file modified after creation | Yes | Hash mismatch detected on validation |
 | Manifest altered locally | Yes | Compared against immutable Arweave copy |
-| Code violates stated data policy | Yes | AI audits all source files against POLICY.example.md on every commit; workflow fails and TREAD turns red if a violation is found |
-| Malicious code change slipped in unnoticed | Partly | Every commit triggers a code review; deployment fires only on review success; TREAD polls every minute; Vercel returns full deploy history so no deploy can be hidden retroactively. An external attacker who controls the code being reviewed could embed prompt injection to bypass the AI reviewer — see TREAD.md |
-| Maintainer credential theft or deliberate rug pull | Partly | TREAD offers meaningful protection against a maintainer who drifts toward policy violations or acts carelessly — every push is reviewed and every deployment is monitored. Protection is weaker if the maintainer loses repository credentials to an attacker, or decides to actively subvert the system: in either case, the threat actor has legitimate push access and can embed prompt injection to manipulate the AI reviewer's verdict. A careful user who notices an unexpected deployment in progress can pause usage until the record stabilises. Prompt injection hardening is under consideration as a mitigation; simultaneous review by multiple independent models requiring consensus is also planned, which would require a successful attack to fool several architectures at once. Even without full coverage of this scenario, users are significantly worse off without TREAD — any suspicious change is immediately visible in the permanent deployment record rather than going unnoticed entirely. |
-| Deployed commit not present in git repository | Yes | History check verifies every recent Render deploy commit exists in GitHub; mismatch is recorded in status.json and shown in Tampermonkey userscript |
-| Hosting provider (Render) swaps running code silently | Partly | TREAD detects mismatches within ~1 minute; Render API reporting the actual running commit honestly is a residual trust assumption |
+| Code violates stated data policy | Partly | Automated review can miss violations or be misled. |
+| Malicious or unauthorized release | Partly | An existing tab may warn before rollout. Polling can miss changes. |
+| Maintainer account compromised | Partly | Check earlier evidence outside the affected service. Repository control also affects workflows and published results. |
+| Provider reports a different commit from the code it executes | No | Deployment metadata depends on honest provider reporting. |
 | Leima lies during original run | Partly | Full prompt logic is isolated in `neutral_witness.py` and audited on every commit |
 | AI verdict is wrong | Partly | The hash commitment stands regardless — document tampering is still provable. The AI analysis is a first opinion, not a legal authority |
 | Document is fake before upload | No | Leima timestamps existence, does not authenticate origin |
@@ -402,27 +395,7 @@ A future option will allow switching to AI providers that operate under strict, 
 
 Deployment transparency has historically required either expensive infrastructure or accepting "trust us" as the answer. This has had a real cost.
 
-**A provable record of intent.** Every TREAD check is written permanently to Arweave. This means a small company can at any point in time prove — to a customer, a regulator, an auditor, or a court — exactly what source code they were asking their hosting provider to run, and when. They cannot prove that the hosting provider executed it exactly as instructed; that residual assumption is documented openly. But the record of intent is permanent, tamper-proof, and independently verifiable without asking the company for anything. For regulated industries or contractual disputes, this is a meaningful guarantee that previously required expensive third-party auditing infrastructure.
-
-**Lost opportunity.** Small operators have had no mechanism to demonstrate that the code they claim to run is the code actually running. Large players substitute brand reputation for technical transparency. This locks small operators out of trust-sensitive markets — legal, financial, medical, research — not because their code is worse, but because they lack the tools to prove it. Use cases that could be automated have stayed manual. Services that could exist have not been built.
-
-**Why not TEE?** Hardware-level trusted execution environments (Intel SGX, AMD SEV) provide the strongest possible guarantee: cryptographic proof of what code is executing in memory. They also cost orders of magnitude more to implement and require hosting provider cooperation. The question is whether that cost is justified by the risk it covers.
-
-The realistic threat hierarchy is not symmetrical. Maintainer credential theft — phishing, SIM-swapping, malware, insider action — is a routine occurrence across the software industry. For a small project, the realistic annual probability is 1–5%. A hosting provider infrastructure breach deep enough to silently swap running code is a different category of event: it has not been publicly documented at major managed hosting providers, and would require capabilities well beyond opportunistic attacks. The realistic annual probability is orders of magnitude lower — and deliberate collusion by a company with investors, legal obligations, and hundreds of other customers is lower still.
-
-TREAD covers the large realistic risk. TEE would additionally cover the small theoretical one — at roughly 1000x the cost, to address a threat that is roughly 100–1000x less likely. The marginal cost per covered risk unit is prohibitive.
-
-**Comparison.**
-
-| Approach | Cost | What it proves |
-|---|---|---|
-| Fully on-chain (Ethereum) | Very high per operation | Execution is public and deterministic — but LLMs cannot run on-chain |
-| TEE (SGX/SEV) | 50k–500k+ to implement | Code executing in memory matches the published source |
-| Formal audit | 20k–100k+, one-time snapshot | Code complies with stated policy at a point in time |
-| TREAD | Near zero | Hosting provider was instructed to run the audited commit; continuous, permanent record |
-| Nothing | Zero | "Trust us" |
-
-For AI applications specifically, fully on-chain execution is not a realistic option: language models cannot run in the EVM, and document processing at this scale is impossible on-chain. Given that off-chain computation is unavoidable, TREAD represents the practical optimum — meaningful attestation with existing building blocks, deployable over a weekend, with a permanent audit trail that no retroactive action can alter.
+**A record of intent.** Successfully archived TREAD samples let an observer compare reported deployment metadata with earlier records. A missing interval remains unknown. Execution attestation would require additional evidence about the running environment.
 
 ---
 
@@ -513,56 +486,21 @@ To enable the email notary, add a **Cron Job** service pointing at `POST /notary
 
 ## 17. Deployment integrity (TREAD)
 
-The full trust chain on every commit:
+[TREAD](TREAD.md) compares Vercel production metadata with GitHub and alerts users to changes. The deployment workflow requests a review of staging. A separate polling workflow publishes samples to `gh-pages`. Check the time, commit and review together. A successful job alone cannot establish that the check ran or the sample was published.
 
-```
-push → code_review.yml → AI audits code vs POLICY.example.md
-                                   ↓ pass only
-                             deploy hook → new commit live on Vercel
-                                   ↓
-cron (every minute) → deployment match? → review passed? → no deploy in progress?
-                                                        → status.json → gh-pages (public)
-```
-
-Five GitHub Actions workflows run on a staggered schedule and together poll deployment status every minute. Each run checks three conditions: the live Vercel commit matches the GitHub repository HEAD, the latest automated code review passed, and the deploy history contains no commits absent from git. Results are published to the `gh-pages` branch as `status.json`.
-
-Because Render auto-deploy is disabled, a commit that fails the code review is never deployed — the server continues running the previous commit until a passing commit is pushed.
-
-Before submitting sensitive documents, verify that the TREAD Code Review and the five TREAD A–E workflows show green on the [Actions tab](../../actions). See [TREAD.md](TREAD.md) for the full protocol description.
+Read the [security invariants and test scenarios](docs/TREAD_DESIGN.md) before changing this path.
 
 ---
 
 ## 18. Independent verification (verify.py)
 
-`verify.py` is a standalone script you can run from anywhere — on your own machine, without contacting the Leima service at all — to confirm that the monitoring infrastructure has not been tampered with.
-
-```bash
-pip install requests
-python verify.py
-```
-
-It checks two independent sources for each monitored file:
-
-1. **Git history (GitHub API)** — confirms when each file was last changed. This record is maintained by GitHub, not by Leima, and cannot be altered by the service operator.
-2. **Arweave record** — fetches the latest TREAD check result from Arweave (permanent, immutable) and compares the stored file hashes to what is currently on GitHub.
-
-If both sources agree and the files are unchanged, this provides a meaningful guarantee: the monitoring code has been auditable and consistent, any commit mismatch since the last change would have been detected and recorded, and the monitoring code itself has passed automated AI code review on every push.
-
-The output also shows the last commit mismatch — when it occurred, which commit was involved, and when it resolved — so you can assess at a glance whether anything unexpected happened while you were away.
-
-**Pinning to a specific trusted moment.** If you note down the Arweave TX from a run you personally verified, you can compare the current state against that exact historical snapshot:
-
-```bash
-python verify.py <tx_id>
-```
-
-Arweave records cannot be altered retroactively. A TX you trusted six months ago is still exactly what it was then — and if the current files match it, nothing has changed in between.
+Run a trusted copy of `python verify.py` with requests installed to compare monitored files with archived evidence. Use `python verify.py <tx_id>` for a previously trusted snapshot. Matching snapshots cannot establish uninterrupted monitoring.
 
 ---
 
 ## 19. Browser userscript (TREAD client-side monitor)
 
-`tread.user.js` is a Tampermonkey userscript that runs silently in your browser when you visit leima.io. It checks the TREAD status on each page load and shows a centred modal warning if a deployment mismatch or unauthorised deploy is detected. Under normal conditions it does nothing visible.
+A previously trusted copy of `tread.user.js` checks GitHub directly on load and every minute. It keeps monitored file IDs in userscript storage. Inspect changes independently before accepting them in the userscript manager menu. Its in-page dialog can still be hidden by hostile page code. Silence provides no assurance.
 
 **Installation**
 
@@ -580,9 +518,7 @@ Arweave records cannot be altered retroactively. A TX you trusted six months ago
 
 **What it does**
 
-- **Silent by default** — no banner, no indicator when everything is fine.
-- **Modal warning** if the deployed commit does not match the verified GitHub commit, or if an unauthorised commit is being deployed. The modal blocks the page until dismissed and includes a 5-minute cooldown so it does not repeat on every reload.
-- Clicking outside the modal or the Dismiss button closes it.
+The script warns on changes, missing evidence and interrupted checks. Repeated identical warnings have a five-minute cooldown. Dismissing the dialog leaves the stored baseline intact.
 
 ---
 

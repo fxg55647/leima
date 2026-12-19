@@ -1,13 +1,15 @@
 # Leima — ohjeet Claude Codelle
 
+Read [the TREAD design decision](docs/TREAD_DESIGN.md) before changing deployment or monitoring. The operator may be the threat.
+
 ## TREAD-workflowt (KRIITTINEN)
 
-**ÄLÄ KOSKAAN** lisää `concurrency`-ryhmää `tread-run.yml`:ään.
+**ÄLÄ KOSKAAN** lisää `concurrency`-ryhmää `tread.yml`:ään.
 Concurrency-ryhmä jonottaa ajot → jonoburstit → GitHub:n abuse-suojaus aktivoituu → kaikki scheduled cron-ajot pysähtyvät tunniksi.
 
-**ÄLÄ KOSKAAN** muuta `tread-run.yml`:ää useita kertoja samassa sessiossa ilman että odotat että cron pyörii kunnolla välissä.
+**ÄLÄ KOSKAAN** muuta `tread.yml`:ää useita kertoja samassa sessiossa ilman että odotat että cron pyörii kunnolla välissä.
 
-**ÄLÄ KOSKAAN** palauta `sys.exit(1)` `tread_check.py`:hyn tai "Fail if check failed" -steppiä `tread-run.yml`:ään.
+**ÄLÄ KOSKAAN** palauta `sys.exit(1)` `tread_check.py`:hyn tai "Fail if check failed" -steppiä `tread.yml`:ään.
 Workflow täytyy aina exitata 0:lla — muuten GitHub passivoi scheduled-ajot.
 
 ## SHA-eheys (KRIITTINEN)

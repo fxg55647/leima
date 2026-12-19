@@ -63,9 +63,9 @@ def vercel_state():
     if VERCEL_TEAM_ID:
         params += f"&teamId={VERCEL_TEAM_ID}"
 
-    # Newest deployments of any target: is a build in progress right now?
+    # Keep previews out of the production build signal.
     resp = requests.get(
-        f"https://api.vercel.com/v6/deployments?{params}&limit=10",
+        f"https://api.vercel.com/v6/deployments?{params}&limit=10&target=production",
         headers=headers,
         timeout=10,
     )
@@ -107,7 +107,8 @@ def github_commit():
     if resp.status_code != 200:
         print(f"github_commit: HTTP {resp.status_code} — {resp.text[:200]}", file=sys.stderr)
         return None, resp.status_code
-    return resp.text.strip(), 200
+    sha = resp.text.strip()
+    return (sha if len(sha) == 40 and all(c in "0123456789abcdef" for c in sha) else None), 200
 
 
 def check_workflow_states() -> dict[str, str]:
@@ -130,32 +131,22 @@ def check_workflow_states() -> dict[str, str]:
 
 
 def check_cron_freshness() -> bool | None:
-    """True = at least one cron ran within window; False = all stale or API unreachable; None = no runs exist yet."""
-    cutoff = datetime.now(timezone.utc).timestamp() - MAX_CRON_AGE_MIN * 60
-    found_any = False
-    any_api_success = False
-    for workflow in TREAD_WORKFLOWS:
-        resp = requests.get(
-            f"https://api.github.com/repos/{GITHUB_REPO}/actions/workflows/{workflow}/runs"
-            f"?per_page=1&branch={GITHUB_BRANCH}",
-            headers={"Accept": "application/vnd.github+json"},
-            timeout=10,
-        )
-        if resp.status_code != 200:
-            continue
-        any_api_success = True
-        runs = resp.json().get("workflow_runs", [])
-        if not runs:
-            continue
-        found_any = True
-        updated = runs[0].get("updated_at", "")
-        if updated:
-            ts = datetime.fromisoformat(updated.replace("Z", "+00:00")).timestamp()
-            if ts > cutoff:
-                return True
-    if not any_api_success:
-        return False  # all requests failed (rate limit / network) — assume stale
-    return False if found_any else None
+    """Compare with the previous published sample, never the active workflow."""
+    headers = {"Accept": "application/vnd.github.raw+json"}
+    if GITHUB_TOKEN:
+        headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
+    resp = requests.get(
+        f"https://api.github.com/repos/{GITHUB_REPO}/contents/status.json?ref=gh-pages",
+        headers=headers, timeout=10,
+    )
+    if resp.status_code != 200:
+        return None
+    prior = resp.json()
+    if os.getenv("GITHUB_RUN_ID") and str(prior.get("actions_run_id")) == os.getenv("GITHUB_RUN_ID"):
+        return None
+    stamp = datetime.strptime(prior["checked_at"], "%Y-%m-%d %H:%M:%S UTC").replace(tzinfo=timezone.utc)
+    age = (datetime.now(timezone.utc) - stamp).total_seconds()
+    return age <= MAX_CRON_AGE_MIN * 60 if age >= 0 else None
 
 
 RAPID_DEPLOY_WINDOW_MIN = 60   # sliding window for burst detection
@@ -236,11 +227,16 @@ def check_deploy_history() -> dict:
     }
 
 
-def github_review_status():
+def github_review_status(expected):
+    if not expected:
+        return None, 0
+    headers = {"Accept": "application/vnd.github+json"}
+    if GITHUB_TOKEN:
+        headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
     resp = requests.get(
         f"https://api.github.com/repos/{GITHUB_REPO}/actions/workflows/code_review.yml/runs"
-        f"?per_page=10&branch={GITHUB_BRANCH}",
-        headers={"Accept": "application/vnd.github+json"},
+        f"?per_page=10&head_sha={expected}",
+        headers=headers,
         timeout=10,
     )
     if resp.status_code != 200:
@@ -249,6 +245,8 @@ def github_review_status():
     if not runs:
         return None, 0
     latest = runs[0]
+    if latest.get("head_sha") != expected:
+        return None, 0
     if latest.get("status") != "completed":
         conclusion = "in_progress"
     else:
@@ -282,7 +280,7 @@ except Exception as e:
     error = (error + "; " if error else "") + str(e)
 
 try:
-    review_conclusion, review_consecutive_failures = github_review_status()
+    review_conclusion, review_consecutive_failures = github_review_status(expected)
 except Exception as e:
     review_conclusion, review_consecutive_failures = None, 0
     error = (error + "; " if error else "") + str(e)
@@ -307,28 +305,19 @@ except Exception as e:
     history = {"scanned_deploys": 0, "last_mismatch_at": None, "clean_since": None}
     error = (error + "; " if error else "") + str(e)
 
-deployment_ok = bool(vercel_deployed and expected and (
-    vercel_deployed.startswith(expected[:7]) or expected.startswith(vercel_deployed[:7])
-))
-deploying_commit_ok = bool(
-    vercel_deploying and vercel_deploying_commit and expected and
-    vercel_deploying_commit.startswith(expected[:7])
-)
+deployment_ok = (vercel_deployed == expected) if vercel_deployed and expected else None
+deploying_commit_ok = bool(vercel_deploying and expected and vercel_deploying_commit == expected)
 review_ok = review_conclusion == "success"
 github_commit_unknown = expected is None
-# deployment_safe: running code is the expected code, or the mismatch is explained
-# by the normal deploy gate (review running or failed → old safe code still live)
-deployment_safe = deployment_ok or deploying_commit_ok or review_conclusion in ("in_progress", "failure")
-# review_stuck: code review has failed repeatedly — commits are not deploying
 REVIEW_STUCK_THRESHOLD = 3
 review_stuck = (review_consecutive_failures or 0) >= REVIEW_STUCK_THRESHOLD
 rapid_deploy_warning = history.get("deploys_last_hour", 0) >= RAPID_DEPLOY_THRESHOLD
-# When GitHub API fails to return expected commit, the result is indeterminate (null),
-# not a mismatch (false). Returning false would be a false positive danger alarm.
-if github_commit_unknown:
+if deployment_ok is None or cron_fresh is None or not review_conclusion or any(
+    workflow_states.get(w, "unknown") == "unknown" for w in TREAD_WORKFLOWS
+):
     ok = None
 else:
-    ok = deployment_safe and (cron_fresh is not False) and not disabled_workflows
+    ok = deployment_ok and not vercel_deploying and review_ok and cron_fresh and not disabled_workflows
 
 result = {
     "ok": ok,
@@ -338,6 +327,7 @@ result = {
     "github_commit_http_status": github_commit_status,
     "vercel_deployed_commit": vercel_deployed,
     "vercel_deploying": vercel_deploying,
+    "deploying_commit": vercel_deploying_commit,
     "vercel_service_url": vercel_service_url or "",
     "vercel_source_ok": vercel_source_ok,
     "vercel_source_mismatches": vercel_source_mismatches,

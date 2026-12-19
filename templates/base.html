@@ -359,16 +359,17 @@
     let _deployTicker = null;
     const _DEPLOY_LS_KEY = 'leima_deploy_start';
     let _pendingHashes = null;
-    let _gitTreeDanger = false;
-    const _LS_TTL = 24 * 60 * 60 * 1000;
-    function _lsGet(key) { try { const v = localStorage.getItem(key); if (!v) return false; const t = parseInt(v, 10); if (Date.now() - t > _LS_TTL) { localStorage.removeItem(key); return false; } return true; } catch(e) { return false; } }
+    let _gitTreeDanger = _lsGet('leima_monitor_changed');
+    function _lsGet(key) { try { return !!localStorage.getItem(key); } catch { return false; } }
+    let environmentChanged = _lsGet('leima_environment_changed');
+    let observedDeploy = _lsGet('leima_observed_deploy');
+    let expectedBuild = null;
+    let gapSeen = _lsGet('leima_tread_gap');
     function _lsSet(key) { try { localStorage.setItem(key, Date.now().toString()); } catch(e) {} }
     function _lsDel(key) { try { localStorage.removeItem(key); } catch(e) {} }
     let _unauthorizedDeploy = _lsGet('leima_unauthorized_deploy');
     let _treadMismatch = _lsGet('leima_tread_mismatch');
     let _treadMismatchAcceptedAt = (() => { try { return localStorage.getItem('leima_tread_mismatch_accepted') || null; } catch(e) { return null; } })();
-    let _sysEnvAcceptedSig = (() => { try { return localStorage.getItem('leima_sysenv_accepted') || ''; } catch(e) { return ''; } })();
-    let _wasDeploying = false;
     let _lastMonitor = null;
     let _lastLocalChanged = null;
 
@@ -391,17 +392,14 @@
     function isSuppressed(key) {
       try { const v = localStorage.getItem('tread_suppress_' + key); if (!v) return false; return Date.now() - parseInt(v, 10) < SUPPRESS_DURATION_MS; } catch(e) { return false; }
     }
-    // Detects sudden takeovers only: a baseline older than GIT_TREE_MAX_AGE_MS is
-    // silently replaced, so a visitor returning after weeks is not warned about
-    // long-since-reviewed changes.
+    // Keep the last accepted baseline across quiet periods.
     const GIT_TREE_LS_KEY = 'leima_git_tree_v4';
-    const GIT_TREE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
     function acceptGitTreeBaseline(hashes) { try { localStorage.setItem(GIT_TREE_LS_KEY, JSON.stringify({ ts: Date.now(), hashes })); } catch {} }
     function checkGitTree(hashes) {
       let prev = null;
       try { const s = localStorage.getItem(GIT_TREE_LS_KEY); if (s) prev = JSON.parse(s); } catch {}
-      if (!prev || !prev.hashes || !(Date.now() - prev.ts < GIT_TREE_MAX_AGE_MS) || !Object.keys(hashes).length) { acceptGitTreeBaseline(hashes); return null; }
-      const changed = Object.keys(hashes).filter(k => hashes[k] !== prev.hashes[k]);
+      if (!prev || !prev.hashes) { acceptGitTreeBaseline(hashes); return null; }
+      const changed = [...new Set([...Object.keys(prev.hashes), ...Object.keys(hashes)])].filter(k => hashes[k] !== prev.hashes[k]);
       if (changed.length === 0) acceptGitTreeBaseline(hashes);
       return changed.length ? changed : null;
     }
@@ -454,112 +452,134 @@
         if (th && bar) { const scrollable = bar.scrollWidth > bar.clientWidth + 4; const atEnd = bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 4; th.style.opacity = (scrollable && !atEnd) ? '1' : '0'; }
       }, 280);
     }
+    async function readSignal(path) {
+      try {
+        const response = await fetch(path + '?_=' + Date.now(), {
+          cache: 'no-store', signal: AbortSignal.timeout(9000)
+        });
+        return response.ok ? await response.json() : null;
+      } catch { return null; }
+    }
     function update() {
-      Promise.all([
-        fetch('/version?_=' + Date.now(), {cache: 'no-store'}).then(r => r.json()),
-        fetch('/tread-monitor?_=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).catch(() => null),
-      ]).then(([d, monitor]) => {
+      Promise.all([readSignal('/version'), readSignal('/tread-monitor')]).then(([d, monitor]) => {
         _lastMonitor = monitor;
-        const p = d.tread || {};
+        const p = d?.tread || {};
         lastPollAt = Date.now();
-        lastCheckedAt = p.checked_at ? new Date(p.checked_at.replace(' ', 'T').replace(' UTC', 'Z')).getTime() : null;
+        lastCheckedAt = typeof p.checked_at === 'string' ? new Date(p.checked_at.replace(' ', 'T').replace(' UTC', 'Z')).getTime() : null;
 
-        if (monitor && monitor.deploy_incoming_sha) { try { localStorage.setItem('leima_expected_sha', monitor.deploy_incoming_sha); } catch(e) {} }
-        if (monitor && monitor.review_completed_sha) {
-          const rsha = monitor.review_completed_sha;
-          if (!localStorage.getItem('leima_reviewed_sha')) { try { localStorage.setItem('leima_reviewed_sha', rsha); } catch(e) {} }
-          const expectedSha = localStorage.getItem('leima_expected_sha') || '';
-          if (expectedSha && (rsha.startsWith(expectedSha.slice(0,7)) || expectedSha.startsWith(rsha.slice(0,7)))) { try { localStorage.setItem('leima_reviewed_sha', rsha); } catch(e) {} }
+        if (monitor?.deploy_incoming && monitor.deploy_incoming_sha && !expectedBuild)
+          expectedBuild = monitor.deploy_incoming_sha;
+        if (monitor?.deploying && expectedBuild && monitor.deploying_commit &&
+            expectedBuild !== monitor.deploying_commit) {
+          _unauthorizedDeploy = true;
+          _lsSet('leima_unauthorized_deploy');
         }
-
+        const changing = monitor?.deploy_incoming || monitor?.pre_deploy_active ||
+                         monitor?.deploying || p.vercel_deploying;
+        if (changing) {
+          observedDeploy = true;
+          _lsSet('leima_observed_deploy');
+        }
         const localChanged = monitor && monitor.hashes ? checkGitTree(monitor.hashes) : null;
         _lastLocalChanged = localChanged;
         const kvChanged = monitor && monitor.ok === false && monitor.changed && monitor.changed.length > 0;
-        if (localChanged || kvChanged) _gitTreeDanger = true;
-        if (monitor && monitor.unauthorized_deploy) { _unauthorizedDeploy = true; _lsSet('leima_unauthorized_deploy'); }
-        if (monitor && monitor.sys_env_mismatches && Object.keys(monitor.sys_env_mismatches).length > 0) {
-          const sig = JSON.stringify(Object.keys(monitor.sys_env_mismatches).sort());
-          if (sig !== _sysEnvAcceptedSig) _gitTreeDanger = true;
+        if (localChanged || kvChanged) {
+          _gitTreeDanger = true;
+          _lsSet('leima_monitor_changed');
         }
-        if (p.ok === false && !(monitor && monitor.ok === true) && !_wasDeploying && !(monitor && monitor.pre_deploy_active)) {
+        if (monitor && monitor.unauthorized_deploy) { _unauthorizedDeploy = true; _lsSet('leima_unauthorized_deploy'); }
+        // A later poll can come from the very deployment we warned about.
+        const stale = !Number.isFinite(lastCheckedAt) || Date.now() - lastCheckedAt > 600000 ||
+                      lastCheckedAt > Date.now() + 60000;
+        if (p.cron_fresh === false || (lastCheckedAt && Date.now() - lastCheckedAt > 600000)) {
+          gapSeen = true;
+          _lsSet('leima_tread_gap');
+        }
+        if (p.deployment_ok === false && p.expected_commit && p.vercel_deployed_commit &&
+            p.expected_commit !== p.vercel_deployed_commit && !p.vercel_deploying) {
           const checkedAt = p.checked_at || '';
-          if (!_treadMismatchAcceptedAt || checkedAt !== _treadMismatchAcceptedAt) { _treadMismatch = true; _lsSet('leima_tread_mismatch'); }
-        } else if (p.ok === true && _treadMismatch) {
-          _treadMismatch = false; _treadMismatchAcceptedAt = p.checked_at || '';
-          _lsDel('leima_tread_mismatch'); try { localStorage.setItem('leima_tread_mismatch_accepted', p.checked_at || ''); } catch(e) {}
+          if (!_treadMismatchAcceptedAt || checkedAt !== _treadMismatchAcceptedAt) {
+            _treadMismatch = true;
+            _lsSet('leima_tread_mismatch');
+          }
         }
 
+        const environmentMismatch = Object.keys(monitor?.sys_env_mismatches || {}).length > 0;
+        if (environmentMismatch) {
+          environmentChanged = true;
+          _lsSet('leima_environment_changed');
+        }
         if (_gitTreeDanger) {
           const files = localChanged || (monitor && monitor.changed) || [];
           showWarning('github_monitor_changed', 'GitHub surveillance files have changed:\n' + files.join('\n') + '\n\nDo not submit sensitive documents until you have verified these changes on GitHub.', { instructions: 'Open the repository on GitHub and check the git log for the files listed above. Confirm no unauthorized changes were made. If you have verified the changes are legitimate, accept below.', hashes: monitor && monitor.hashes, onAccept: () => {
-            if (!kvChanged) _gitTreeDanger = false;
-            if (kvChanged) { try { localStorage.setItem('tread_suppress_github_monitor_changed', Date.now().toString()); } catch(e) {} }
-            if (monitor && monitor.sys_env_mismatches && !localChanged && !kvChanged) {
-              _sysEnvAcceptedSig = JSON.stringify(Object.keys(monitor.sys_env_mismatches).sort());
-              try { localStorage.setItem('leima_sysenv_accepted', _sysEnvAcceptedSig); } catch(e) {}
-            }
+            _gitTreeDanger = false;
+            _lsDel('leima_monitor_changed');
           } });
           fadeSet(row('Danger', '#ff6b6b', 'github files changed'), 'danger'); return;
         }
         if (_unauthorizedDeploy) {
-          showWarning('unauthorized_deploy', 'A Vercel deployment is in progress with no code review on record for this commit.\n\nDo not submit sensitive documents until this is resolved. Check GitHub Actions and the Vercel dashboard.', { instructions: 'Open GitHub Actions and confirm that code_review.yml ran successfully for this commit. Open the Vercel dashboard and confirm who triggered the deployment and why. If you have verified the deployment is legitimate, accept below.', onAccept: () => { _unauthorizedDeploy = false; _lsDel('leima_unauthorized_deploy'); } });
+          showWarning('unauthorized_deploy', 'A deployment failed a source, commit or review check.\n\nDo not submit sensitive documents until this is resolved. Check GitHub Actions and the Vercel dashboard.', { instructions: 'Open GitHub Actions and confirm that code_review.yml ran successfully for this commit. Open the Vercel dashboard and confirm who triggered the deployment and why. If you have verified the deployment is legitimate, accept below.', onAccept: () => { _unauthorizedDeploy = false; _lsDel('leima_unauthorized_deploy'); } });
           fadeSet(row('Danger', '#ff6b6b', 'unauthorized deploy detected'), 'danger'); return;
         }
         if (_treadMismatch) {
           stopDeployTicker();
-          showWarning('tread_mismatch', 'TREAD reports a mismatch: the deployed code does not match the last verified commit.\n\nDo not submit sensitive documents until this is resolved. Check the TREAD audit log for details.', { instructions: 'Open the TREAD audit log on GitHub Pages and verify the deployed commit matches GitHub HEAD. Check that no workflow files have been disabled or modified. If you have verified the code is legitimate, accept below.', onAccept: () => { _treadMismatch = false; _treadMismatchAcceptedAt = p.checked_at || ''; _lsDel('leima_tread_mismatch'); try { localStorage.setItem('leima_tread_mismatch_accepted', p.checked_at || ''); } catch(e) {} } });
+          showWarning('tread_mismatch', 'TREAD observed different commit IDs for production and GitHub main.\n\nDo not submit sensitive documents until this is resolved. Check the TREAD audit log for details.', { instructions: 'Open the TREAD audit log on GitHub Pages and verify the deployed commit matches GitHub HEAD. Check that no workflow files have been disabled or modified. If you have verified the code is legitimate, accept below.', onAccept: () => { _treadMismatch = false; _treadMismatchAcceptedAt = p.checked_at || ''; _lsDel('leima_tread_mismatch'); try { localStorage.setItem('leima_tread_mismatch_accepted', p.checked_at || ''); } catch(e) {} } });
           fadeSet(row('Danger', '#ff6b6b', 'mismatch'), 'danger'); return;
         }
 
-        if (monitor && monitor.deploy_incoming && !p.ok) {
-          fadeSet(row('Notice!', '#f0a030', 'deploy incoming — production update in ~2 min'), 'warning');
-        } else if (monitor && monitor.review_in_progress && monitor.deploy_incoming) {
-          fadeSet(row('Notice!', '#f0a030', 'code review in progress — deploy imminent'), 'warning');
-        } else if (monitor && monitor.deploying) {
-          const reviewedSha = (() => { try { return localStorage.getItem('leima_reviewed_sha') || ''; } catch(e) { return ''; } })();
-          const dc = monitor.deploying_commit || '';
-          const chainOk = !dc || !reviewedSha || dc.startsWith(reviewedSha.slice(0,7)) || reviewedSha.startsWith(dc.slice(0,7));
-          if (!chainOk) { _unauthorizedDeploy = true; _lsSet('leima_unauthorized_deploy'); }
-          _wasDeploying = true; startDeployTicker();
-          const s = _deployStart ? Math.round((Date.now() - _deployStart) / 1000) : 0;
-          fadeSet(row('Notice!', '#f0a030', 'Deploying <span id="tread-deploy-elapsed">(' + s + 's)</span>'), 'warning');
-        } else if (p.review_stuck) {
-          stopDeployTicker();
-          fadeSet(row('Notice!', '#f0a030', 'code review failing — ' + (p.review_consecutive_failures || '') + ' commits blocked'), 'warning');
-        } else if (p.ok) {
-          stopDeployTicker(); _wasDeploying = false;
-          const apiWarnings = [];
-          // Match the scheduled monitor's ten-minute freshness window.
-          if (!Number.isFinite(lastCheckedAt) || lastCheckedAt === null ||
-              Date.now() - lastCheckedAt > 10 * 60 * 1000 || lastCheckedAt > Date.now() + 60000) {
-            apiWarnings.push('verification stale or timestamp unavailable');
+        if (environmentChanged) {
+          const preview = monitor?.sys_env_mismatches?.VERCEL_ENV?.actual === 'preview';
+          const reason = preview ? 'preview reported — production unverified' : 'production environment mismatch';
+          if (!environmentMismatch && monitor?.ok === true) {
+            showWarning('environment_changed', 'This tab observed unexpected production settings.', {
+              instructions: 'Verify the production domain, repository and branch independently.',
+              onAccept: () => { environmentChanged = false; _lsDel('leima_environment_changed'); }
+            });
           }
-          if (!monitor) apiWarnings.push('tread-monitor unreachable');
-          else if (monitor.error === 'monitor_exception') apiWarnings.push('tread-monitor error: ' + (monitor.detail || '?'));
-          else if (monitor.error === 'github_unreachable') apiWarnings.push('GitHub API unreachable — monitor status unknown');
-          else {
-            if (monitor.vercel_api_error) apiWarnings.push('Vercel API unavailable');
-            if (monitor.github_actions_error) apiWarnings.push('GitHub Actions API unavailable');
-          }
-          if (apiWarnings.length) {
-            fadeSet(row('Notice!', '#f0a030', apiWarnings.join(' — ') + ' — deploy status unknown'), 'warning');
-          } else {
-            fadeSet(row('deploy matches git', '#fff', ''), 'ok');
-          }
-        } else if (!monitor) {
-          fadeSet(row('Notice!', '#f0a030', 'tread-monitor unreachable'), 'warning');
-        } else if (monitor.error === 'monitor_exception') {
-          fadeSet(row('Notice!', '#f0a030', 'tread-monitor error: ' + (monitor.detail || '?')), 'warning');
-        } else if (monitor.vercel_api_error || monitor.github_actions_error) {
-          const parts = [];
-          if (monitor.vercel_api_error) parts.push('Vercel API');
-          if (monitor.github_actions_error) parts.push('GitHub Actions API');
-          fadeSet(row('Notice!', '#f0a030', parts.join(' & ') + ' unavailable'), 'warning');
-        } else if (p.ok === null) {
-          fadeSet(row('Notice!', '#f0a030', 'GitHub API unavailable — verification incomplete'), 'warning');
-        } else {
-          fadeSet(row('Checking…', '#aaa', ''), 'loading');
+          fadeSet(row('Danger', '#ff6b6b', reason), 'danger');
+          return;
         }
+        const warnings = [];
+        if (!d) warnings.push('/version unreachable');
+        if (monitor?.deploy_incoming || monitor?.pre_deploy_active)
+          warnings.push(monitor.review_in_progress ? 'code review in progress — deploy imminent' : 'deploy incoming');
+        if (monitor?.deploying || p.vercel_deploying) {
+          startDeployTicker();
+          warnings.push('Deploying <span id="tread-deploy-elapsed">(' + Math.round((Date.now() - _deployStart) / 1000) + 's)</span>');
+        } else stopDeployTicker();
+        if (stale) warnings.push('verification stale or timestamp unavailable');
+        if (observedDeploy && !changing) {
+          warnings.push('deployment observed — verify before continuing');
+          if (!gapSeen) showWarning('deployment_observed', 'This tab observed a deployment signal. Check the release outside Leima before continuing.', {
+            instructions: 'Compare the production commit with the reviewed commit and inspect the deployment timeline.',
+            onAccept: () => { observedDeploy = false; expectedBuild = null; _lsDel('leima_observed_deploy'); }
+          });
+        }
+        if (gapSeen) {
+          warnings.push('monitoring interrupted');
+          showWarning('monitoring_gap', 'Monitoring was interrupted. A later check cannot account for the missing interval.', {
+            instructions: 'Inspect the gap in the public audit log and compare deployment history before accepting.',
+            onAccept: () => { gapSeen = false; _lsDel('leima_tread_gap'); }
+          });
+        }
+        if (p.disabled_workflows?.length) warnings.push('workflow disabled or unavailable');
+        if (p.review_stuck || p.review_conclusion === 'failure') warnings.push('code review failing');
+        else if (p.review_ok !== true) warnings.push('review unavailable or pending');
+        if (!monitor) warnings.push('tread-monitor unreachable');
+        else {
+          if (monitor.error === 'github_unreachable') warnings.push('GitHub API unreachable — monitor status unknown');
+          else if (monitor.error || monitor.ok !== true || !monitor.hashes || !Object.keys(monitor.hashes).length)
+            warnings.push('monitor verification unavailable');
+          if (monitor.vercel_api_error !== false) warnings.push('Vercel API unavailable');
+          if (monitor.github_actions_error !== false) warnings.push('GitHub Actions API unavailable');
+        }
+        if (!/^[0-9a-f]{40}$/.test(p.expected_commit) || p.expected_commit !== p.vercel_deployed_commit ||
+            monitor?.live_commit !== p.expected_commit || monitor?.deploying !== false ||
+            p.ok !== true || p.deployment_ok !== true || p.cron_fresh !== true ||
+            !Array.isArray(p.disabled_workflows) || p.vercel_deploying !== false)
+          warnings.push('verification incomplete');
+        if (warnings.length) fadeSet(row('Notice!', '#f0a030', warnings.join(' — ')), 'warning');
+        else fadeSet(row('deploy matches git', '#fff', ''), 'ok');
       }).catch(() => { lastCheckedAt = null; fadeSet(row('Notice!', '#f0a030', 'Server or network error — /version unreachable'), 'warning'); });
     }
     update();

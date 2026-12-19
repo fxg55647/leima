@@ -1,7 +1,13 @@
 name: POIDE Code Review
 on:
   workflow_dispatch:
+    inputs:
+      request_id:
+        type: string
+        required: false
   workflow_call:
+
+run-name: Review ${{ inputs.request_id || github.sha }}
 
 permissions:
   actions: write
@@ -19,13 +25,13 @@ jobs:
             with open('/tmp/cr_result.json') as f:
                 try:
                     d = json.load(f)
-                except Exception as e:
-                    print(f'::warning title=Code review error::Invalid response from Leima: {e}')
-                    sys.exit(0)
-            if 'error' in d:
-                print(f'::warning title=Code review error::{d["error"]}')
-                sys.exit(0)
-            compliant = d.get('compliant', False)
+                except ValueError:
+                    sys.exit('::error::Review unavailable (invalid JSON)')
+            if (not isinstance(d, dict) or 'error' in d or type(d.get('compliant')) is not bool
+                    or d.get('commit') != os.environ['GITHUB_SHA']
+                    or d.get('rules_url') != os.environ['RULES_URL']):
+                sys.exit('::error::Review unavailable or commit/rules mismatch')
+            compliant = d['compliant']
             tx_url = d.get('stamp', {}).get('url', '')
             status = 'COMPLIANT' if compliant else 'VIOLATION'
             summary_file = os.environ.get('GITHUB_STEP_SUMMARY', '')
@@ -39,10 +45,8 @@ jobs:
                 print(f'::error title=Policy violation::{d.get("verdict","")[:300]}')
             sys.exit(0 if compliant else 1)
         run: |
-          RESULT=$(curl -s --max-time 300 -X POST \
+          curl -fsS -o /tmp/cr_result.json --max-time 300 -X POST \
             -H "Content-Type: application/json" \
             -d "{\"repo\":\"$GITHUB_REPOSITORY\",\"ref\":\"$GITHUB_SHA\",\"rules_url\":\"$RULES_URL\"}" \
-            "$LEIMA_URL/api/code-review")
-          echo "$RESULT"
-          echo "$RESULT" > /tmp/cr_result.json
+            "$LEIMA_URL/api/code-review"
           python3 <<< "$CR_CHECK"

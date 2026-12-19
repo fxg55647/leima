@@ -1,3 +1,5 @@
+> **Historical architecture.** For current TREAD behavior and trust boundaries, read [TREAD](TREAD.md) and the [design decision](docs/TREAD_DESIGN.md). The Render and five-workflow descriptions below are obsolete.
+
 # Leiman tietoturvamalli
 
 Tämä dokumentti kuvaa Leiman valvonta-arkkitehtuurin, kunkin komponentin suojausominaisuudet ja tunnistetut haavoittuvuudet. Yleiskuvaus protokollasta: [TREAD.md](TREAD.md).
