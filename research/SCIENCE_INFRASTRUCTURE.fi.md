@@ -302,6 +302,129 @@ Havaintoa voidaan täydentää, kunnes sen arvioimiseen on riittävästi aineist
 
 Toinen kysymys koskee havaintotapahtuman aitoutta. Miten vastaanottaja voi tietää, ettei havaintoa ole lavastettu tai aineistoa muutettu? Tähän voidaan käyttää riippumatonta havainnointia, kryptografisia mekanismeja, satunnaisia tarkistushaasteita sekä useiden toisiaan täydentävien havaintojen vertailua.
 
+### Havaintokokemuksen siirtäminen toiselle havaitsijalle
+
+Kun ihminen seisoo keskellä peltoa, hänen käsityksensä ympäröivästä todellisuudesta muodostuu valtavasta määrästä toisiaan täydentäviä havaintoja.
+
+Hän näkee maiseman muuttuvan liikkuessaan. Hän havaitsee esineiden kolmiulotteisuuden, niiden keskinäiset etäisyydet ja ympäristön jatkuvuuden. Hän voi koskettaa kasvia, tarkastella sitä eri suunnista ja verrata sitä ympärillä kasvaviin kasveihin.
+
+Jos hän epäilee jotakin havainnoistaan, hän voi välittömästi hankkia täydentävää informaatiota.
+
+Kun hän lähettää toiselle ihmiselle valokuvan, suurin osa tästä informaatiosta katoaa.
+
+Valokuvan vastaanottaja ei voi liikkua kuvauspaikalla. Hän ei voi katsoa kameran ulkopuolelle eikä tarkastaa, mitä tapahtui juuri ennen kuvan ottamista tai sen jälkeen.
+
+Havainnon digitalisointia voidaan lähestyä tästä näkökulmasta:
+
+**Kuinka suuri osa alkuperäisen havaitsijan käytettävissä olleesta informaatiosta voidaan välittää toiselle havaitsijalle siten, että myös tämä voi muodostaa itsenäisen käsityksen havainnon luotettavuudesta?**
+
+Tavoitteena ei välttämättä ole mahdollisimman suuri määrä dataa, vaan mahdollisimman suuri määrä juuri kyseisen havainnon arvioimisen kannalta merkityksellistä informaatiota.
+
+### Havaintojen muodostama kokonaisuus
+
+Nykyaikainen mobiililaite sisältää useita toisistaan poikkeavia havaintovälineitä. Niiden yhteiskäyttö voi mahdollistaa huomattavasti yksittäistä valokuvaa monipuolisemman todistusaineiston muodostamisen.
+
+| Havaintoväline | Mahdollinen merkitys todentamisessa |
+|---|---|
+| Kamera | Kohteen ulkonäön ja ympäristön dokumentointi. |
+| Video | Tapahtumien ajallisen jatkuvuuden dokumentointi. |
+| Eri suunnista otetut kuvat | Kohteen rakenteen ja ympäristön keskinäisten suhteiden arviointi. |
+| LiDAR | Ympäristön kolmiulotteisen rakenteen ja etäisyyksien mittaaminen. |
+| ToF-anturi | Kohteiden etäisyyksien ja syvyyden arviointi. |
+| GNSS | Havaintopaikan maantieteellinen paikantaminen. |
+| Kiihtyvyysanturi ja gyroskooppi | Laitteen liikkeiden ja asennon muutosten dokumentointi. |
+| Magnetometri | Laitteen suunnan arviointi ja havaintojen täydentäminen. |
+| Mikrofoni | Havaintoympäristön äänien ja tapahtumien dokumentointi. |
+| Ulkoiset mittalaitteet | Lämpötilan, kosteuden, kemiallisten ominaisuuksien ja muiden suureiden mittaaminen. |
+
+Kaikissa mobiililaitteissa ei ole kaikkia näitä antureita. Olennaista on mahdollisuus yhdistää kulloinkin käytettävissä olevia havaintomenetelmiä.
+
+Erityisen arvokasta voi olla eri havaintojen keskinäisen johdonmukaisuuden tarkastaminen.
+
+Jos kamera liikkuu, myös liikesensorien pitäisi havaita liikettä. Jos laite lähestyy kohdetta, kohteen etäisyyden pitäisi muuttua syvyysmittauksessa. Eri suunnista otettujen kuvien pitäisi olla yhteensopivia ympäristön kolmiulotteisen rakenteen kanssa.
+
+Havainnot voivat tällä tavalla tukea toisiaan.
+
+### Ennalta arvaamattomat tarkistushaasteet
+
+Merkittävä ero tavallisen dokumentoinnin ja aktiivisen riippumattoman havainnoinnin välillä syntyy siitä, kuka määrää havaintojen tekemisestä.
+
+Jos ihminen toimittaa valmiiksi keräämänsä aineiston, riippumaton tarkastaja joutuu arvioimaan sitä sellaisenaan.
+
+Jos tarkastaja osallistuu havaintotapahtumaan reaaliaikaisesti, se voi pyytää täydentäviä havaintoja sen perusteella, mitä tapahtumasta on tähän mennessä saatu selville.
+
+Osa pyynnöistä voi olla ennalta arvaamattomia. Havaintoa dokumentoivaa henkilöä voidaan esimerkiksi pyytää näyttämään kohde uudesta suunnasta, siirtymään toiseen paikkaan tai dokumentoimaan jokin ympäristön yksityiskohta.
+
+Tällaisten tarkistusten tarkoituksena on kasvattaa saatavilla olevan informaation määrää ja vahvistaa yhteyttä aineiston sekä käynnissä olevan havaintotapahtuman välillä.
+
+Tarkistushaasteiden yhteydessä syntyvät kuvat, mittaukset ja sensorihavainnot voidaan liittää samaan kryptografisesti dokumentoituun havaintokokonaisuuteen.
+
+### Havaintopaikan todentaminen
+
+Paikkatiedon luotettavuutta voidaan pyrkiä parantamaan yhdistämällä useita toisistaan poikkeavia informaation lähteitä.
+
+Satelliittipaikannuksen lisäksi havaintopaikasta voidaan dokumentoida ympäristön rakennetta, maamerkkejä, maaston muotoja, rakennuksia ja muita tunnistettavia yksityiskohtia.
+
+Näitä voidaan verrata esimerkiksi karttoihin, satelliittikuviin, aikaisemmin varmennettuihin havaintoihin ja muiden toimijoiden samalta alueelta keräämään aineistoon.
+
+Tekoäly voi auttaa tunnistamaan, mitkä ympäristön yksityiskohdat ovat erityisen hyödyllisiä paikan tunnistamisessa. Se voi myös pyytää dokumentoimaan sellaisia yksityiskohtia, joiden avulla jäljellä olevia epävarmuuksia voidaan vähentää.
+
+Näin havaintopaikan arvioiminen ei välttämättä ole yksinomaan yhden paikannusjärjestelmän antaman koordinaatin varassa.
+
+### Havaintojen riippumattomuus ja keskinäinen vahvistaminen
+
+Samasta tapahtumasta voidaan kerätä havaintoja useilla eri laitteilla ja useiden eri toimijoiden välityksellä.
+
+Kaksi havaintopaikalla olevaa mobiililaitetta voi dokumentoida samaa ympäristöä eri suunnista. Ulkopuolinen mittalaite voi tuottaa allekirjoitetun mittaustuloksen. Toinen tutkija voi myöhemmin hankkia täydentävän havainnon samasta kohteesta.
+
+Eri havaintojen arvo kasvaa erityisesti silloin, kun ne eivät ole riippuvaisia samoista virhelähteistä tai samoista luottamusoletuksista.
+
+Kahden toisistaan aidosti riippumattoman havaintomenetelmän yhteensopivuus voi olla merkittävämpää kuin suuren määrän samalla menetelmällä tuotettujen havaintojen keskinäinen yhteensopivuus.
+
+Myös havaintojen väliset ristiriidat ovat arvokasta informaatiota. Ne voivat paljastaa mittausvirheitä, virheellisiä oletuksia tai ilmiöitä, joita alkuperäisessä tutkimuksessa ei ole osattu ottaa huomioon.
+
+### Havainnon ja sen tulkinnan erottaminen
+
+Tieteellisesti erityisen tärkeää on erottaa toisistaan alkuperäinen havainto ja siitä tehty tulkinta.
+
+Kasvista kerätty kuva- ja sensoridata voi säilyttää arvonsa riippumatta siitä, tunnistettiinko kasvilaji alun perin oikein.
+
+Myöhemmin kehitettävä tekoälymalli voi tunnistaa aineistosta ominaisuuksia, joita aikaisemmat mallit eivät kyenneet tunnistamaan. Toisella tieteenalalla työskentelevä tutkija voi löytää samasta aineistosta jotakin, mikä ei liittynyt lainkaan alkuperäiseen tutkimuskysymykseen.
+
+Tästä syystä havainnon dokumentoinnissa ei pitäisi säilyttää pelkästään vastausta siihen kysymykseen, jota varten havainto tehtiin.
+
+Mahdollisuuksien mukaan tulisi säilyttää myös alkuperäinen havaintoaineisto, sen hankintatapa, olosuhteet ja siihen liittyvät epävarmuudet.
+
+Yhdellä havaintotapahtumalla voi olla useita erilaisia tieteellisiä käyttötarkoituksia, joista osa tunnistetaan vasta vuosien kuluttua.
+
+### Yhteinen havainnointikyky
+
+Havaintojen digitalisointiin tarvittavia menetelmiä ei tarvitse kehittää jokaisella tieteenalalla erikseen.
+
+Biologisessa kenttätutkimuksessa kehitetty kuvauspaikan todentamismenetelmä voi olla hyödyllinen myös arkeologiassa. Teollisuuden laadunvalvonnassa kehitetty mittausjärjestelmä voi hyödyttää kokeellista tutkimusta. Kaupankäyntiä varten kehitetty tavaran kunnon dokumentointimenetelmä voi auttaa dokumentoimaan tieteellisiä näytteitä.
+
+Myös tutkimusorganisaatioiden ulkopuolella syntyvää aineistoa voidaan tällä tavoin saattaa tieteen käyttöön.
+
+Jokainen uusi havaintomenetelmä, avoin havaintoprotokolla ja tunnistettu virhelähde voi kasvattaa yhteisen infrastruktuurin havainnointikykyä.
+
+Tekoälyn kehityksen myötä tällainen infrastruktuuri voi muodostua yhä monipuolisemmaksi, vaikka sen käyttämät fyysiset havaintovälineet eivät muuttuisi lainkaan.
+
+**Ihmiskunta voi kehittää yhteistä kykyään havainnoida todellisuutta ja siirtää havaintoja toisilleen siten, ettei niiden tieteellinen käyttöarvo ole sidottu alkuperäiseen havaitsijaan, tutkimuskysymykseen tai havaintotapahtumaan osallistuneeseen organisaatioon.**
+
+### Ihmiskunnan yhteiset digitaaliset aistit
+
+Tekoälyn kehityksestä puhuttaessa huomio kohdistuu yleensä sen älykkyyteen. Vähintään yhtä kiinnostava kehityskohde voi olla sen kyky havainnoida todellisuutta.
+
+Avoimista havaintovälineistä, sensoreista, havaintoprotokollista ja riippumattoman todentamisen menetelmistä voidaan rakentaa eräänlaisia ihmiskunnan yhteisiä digitaalisia aisteja.
+
+Niiden ei tarvitse kuulua millekään yksittäiselle tekoälylle, yritykselle tai tutkimusorganisaatiolle. Yhden toimijan kehittämä uusi havaintomenetelmä voi parantaa kaikkien muidenkin toimijoiden kykyä havainnoida todellisuutta.
+
+Tieteellinen tutkimus, kaupankäynti, journalismi ja lukemattomat muut inhimillisen toiminnan muodot voivat osallistua näiden yhteisten aistien kehittämiseen.
+
+Samalla tekoäly voi auttaa meitä ymmärtämään, mitä emme vielä kykene havaitsemaan riittävän luotettavasti, ja suunnittelemaan uusia välineitä ja menetelmiä näiden puutteiden korjaamiseen.
+
+**Ihmiskunta voi rakentaa yhteisen tieteellisen muistinsa rinnalle myös jatkuvasti kehittyvän yhteisen aistijärjestelmän.**
+
 ### Riippumattoman kolmannen osapuolen merkitys
 
 Havainnon luotettavuuteen vaikuttaa olennaisesti myös se, kuka havainnon tekee, kuka päättää havaintomenetelmästä ja kuka hyötyy tietynlaisesta lopputuloksesta.
@@ -812,6 +935,143 @@ Eri valmistajien tutkimusagentit voivat jatkaa toistensa työtä avoimien formaa
 Tutkimusyhteisön ei tarvitse olla olemassa ennen tutkimuksen aloittamista.
 
 **Tutkimusyhteisö voi muodostua tutkimuskysymyksen ympärille sitä mukaa kuin ihmiset ja agentit löytävät sen ja osallistuvat sen ratkaisemiseen.**
+
+### Ihmiskunnan hyödyntämätön tieteellinen kapasiteetti
+
+Maailmassa tehdään joka päivä valtava määrä havaintoja, jotka saattaisivat olla tieteellisesti arvokkaita.
+
+Maanviljelijä voi havaita kasvien käyttäytymisessä jotakin, mitä biologisessa kirjallisuudessa ei ole aikaisemmin kuvattu. Automekaanikko voi tunnistaa materiaalin käyttäytymiseen liittyvän ilmiön. Historiasta kiinnostunut harrastaja voi löytää vanhasta sanomalehdestä tiedon, joka kyseenalaistaa vakiintuneen historiallisen tulkinnan. Eläkkeellä oleva insinööri voi tunnistaa ratkaisun ongelmaan, jonka parissa tutkimusryhmä on työskennellyt vuosia.
+
+Suuri osa tällaisesta informaatiosta ei koskaan päädy tieteellisen tutkimuksen käyttöön.
+
+Havainnon tehnyt ihminen ei välttämättä:
+
+- tiedä havaintonsa olevan tieteellisesti merkittävä
+- tunne aihetta käsittelevää tutkimuskirjallisuutta
+- tiedä, kuka maailmassa tutkii kyseistä ilmiötä
+- osaa dokumentoida havaintoaan tieteellisesti käyttökelpoisella tavalla
+- hallitse tieteenalan terminologiaa
+- puhu englantia
+- osaa kirjoittaa tutkimusartikkelia
+- koe olevansa riittävän pätevä osallistumaan tieteelliseen keskusteluun
+- usko kenenkään ottavan häntä vakavasti.
+
+Tekoäly voi auttaa madaltamaan kaikkia näitä kynnyksiä.
+
+Ihminen voi kertoa havainnostaan omalla äidinkielellään ja arkisilla käsitteillä. Tekoäly voi etsiä siihen liittyvää tutkimuskirjallisuutta, tunnistaa mahdollisia yhteyksiä avoimiin tutkimuskysymyksiin ja auttaa ihmistä hankkimaan tarvittavaa täydentävää aineistoa.
+
+Riippumaton havaintojärjestelmä voi puolestaan auttaa dokumentoimaan havainnon siten, ettei sen hyödyntäminen edellytä alkuperäisen havaitsijan henkilökohtaista tuntemista.
+
+Ihmisen ei tarvitse ryhtyä ammattitutkijaksi voidakseen osallistua tieteeseen.
+
+### Tieteellisen arvostuksen vaikutus
+
+Tieteellisen tiedon arviointiin vaikuttaa myös sen tuottajan aikaisempi maine.
+
+Jürgen Huberin ja muiden vuonna 2022 PNAS-lehdessä julkaisemassa tutkimuksessa *Nobel and novice: Author prominence affects peer review* yli 3 300 tutkijaa kutsuttiin arvioimaan samaa taloustieteellistä tutkimuskäsikirjoitusta.
+
+Käsikirjoituksella oli kaksi kirjoittajaa: Nobel-palkittu tutkija ja huomattavasti vähemmän tunnettu, uransa alkuvaiheessa oleva tutkija.
+
+Arvioijille näytettiin joko tunnetun kirjoittajan nimi, vähemmän tunnetun kirjoittajan nimi tai anonymisoitu käsikirjoitus.
+
+Hylkäämistä suosittelevien arvioijien osuudet olivat:
+
+| Arvioijalle näytetty kirjoittaja | Hylkäämistä suositteli |
+|---|---:|
+| Nobel-palkittu tutkija | 22,6 % |
+| Kirjoittajan nimi piilotettu | 48,2 % |
+| Vähemmän tunnettu tutkija | 65,4 % |
+
+Kyseessä oli sama tutkimuskäsikirjoitus.
+
+Vähemmän tunnetun tutkijan nimellä esitetty käsikirjoitus sai lähes kolme kertaa niin usein hylkäyssuosituksen kuin tunnetun tutkijan nimellä esitetty.
+
+Yksittäisen kokeen tuloksia ei voida suoraan yleistää kaikkeen tieteeseen. Tutkimus osoittaa kuitenkin konkreettisesti, että tekijän aikaisempi arvostus voi vaikuttaa huomattavasti saman tieteellisen kontribuution saamaan arviointiin.
+
+Tämä herättää laajemman kysymyksen.
+
+**Kuinka paljon ihmiskunnan potentiaalisesti arvokasta tieteellistä työtä jää kokonaan hyödyntämättä sen vuoksi, ettei sen tekijällä ole valmiiksi tieteellistä arvostusta?**
+
+### Arvostus arviointikustannusten vähentäjänä
+
+Tieteellisen maineen ja muodollisen pätevyyden hyödyntämiselle on olemassa myös käytännöllisiä perusteita.
+
+Kun tutkijalla ei ole aikaa perehtyä kaikkiin tieteenalallaan esitettyihin väitteisiin, hänen on käytettävä erilaisia keinoja sen arvioimiseen, mihin väitteisiin kannattaa tutustua tarkemmin.
+
+Tekijän aikaisempi menestys, koulutus ja asiantuntemus voivat tarjota tähän hyödyllistä informaatiota.
+
+Mutta entä jos yksittäisen kontribuution sisällön arvioiminen olisi huomattavasti aikaisempaa edullisempaa?
+
+Jos tekoäly pystyy tutkimaan väitteen perustelut, vertaamaan niitä aikaisempaan tutkimukseen, tarkastamaan lähteet ja arvioimaan käytettävissä olevan evidenssin, tekijän maineen merkitys yhtenä arvioinnin apuvälineenä voi vähentyä.
+
+Tekoälyn avulla myös tuntemattoman henkilön esittämä väite voidaan saattaa alustavan tieteellisen arvioinnin kohteeksi ilman, että siihen tarvitaan välittömästi alan asiantuntijan työaikaa.
+
+Jos väite osoittautuu kiinnostavaksi, sen tarkastamiseen voidaan kohdistaa lisää resursseja.
+
+Riippumattoman tarkastamisen kustannusten laskeminen voi siten muuttaa myös sitä, kuinka suuri merkitys ihmisen aikaisemmalla arvostuksella on hänen mahdollisuuksiinsa osallistua tieteeseen.
+
+### Kontribuution erottaminen sen tekijästä
+
+Ihminen, jonka näkemyksistä suuri osa on virheellisiä, voi silti olla oikeassa jossakin yksittäisessä kysymyksessä.
+
+Henkilö, jonka asiantuntemusta ei yleisesti arvosteta, voi omistaa ainutlaatuisen historiallisen dokumentin, tehdä merkittävän havainnon tai tunnistaa tieteellisessä päättelyssä esiintyvän virheen.
+
+Kun yksittäinen havainto, väite tai päättelyaskel voidaan yksilöidä ja arvioida itsenäisesti, sen arvoa ei tarvitse ratkaista yhdessä kaikkien saman ihmisen esittämien muiden ajatusten kanssa.
+
+Myös toisilleen vastakkaisia tieteellisiä tai filosofisia näkemyksiä edustavat ihmiset voivat näin hyödyntää toistensa työtä.
+
+Sama periaate koskee tekoälyagentteja.
+
+Pieni avoimen lähdekoodin tekoälymalli voi löytää historiallisen lähteen, jota maailman suorituskykyisin tekoälymalli ei ole löytänyt. Yksinkertainen laskentaohjelma voi tuottaa tuloksen, joka korjaa huomattavasti kehittyneemmän järjestelmän tekemän virheen.
+
+Myöskään epäluotettavaksi osoittautuneen tekoälyagentin aikaisemmin tuottamia oikeita ja riippumattomasti varmennettuja havaintoja ei tarvitse hylätä.
+
+**Yksittäisen tieteellisen kontribuution arvo voidaan pyrkiä erottamaan sen tuottajan yleisestä luotettavuudesta, älykkyydestä ja arvostuksesta.**
+
+### Tieteellinen arvostus toiminnan seurauksena
+
+Jonathan Starr erottaa aikaisemmassa Trustless Science -ajattelussaan toisistaan yksittäisestä kontribuutiosta saatavan tunnustuksen, muodollisesti tunnustetun pätevyyden ja aikaisemman toiminnan perusteella muodostuneen maineen.
+
+Näiden rinnalle voidaan nostaa neljäs ominaisuus: kontribuution itsenäinen tarkastettavuus.
+
+| Käsite | Merkitys |
+|---|---|
+| Credit | Tunnustus yksittäisestä kontribuutiosta. |
+| Accreditation | Tunnustettu pätevyys tai asiantuntija-asema. |
+| Reputation | Aikaisemman toiminnan perusteella muodostunut maine. |
+| Verifiability | Mahdollisuus arvioida kontribuution paikkansapitävyyttä itsenäisesti. |
+
+Tarkastettavuuden kehittäminen voi mahdollistaa arvostuksen muodostumisen aikaisempaa hienojakoisemmin.
+
+Yksittäinen ihminen voi saada tunnustusta arvokkaan havainnon tekemisestä, virheellisen lähdeviittauksen tunnistamisesta, tutkimusmenetelmän parantamisesta tai toisen tutkijan työn onnistuneesta tarkastamisesta.
+
+Hänen kontribuutionsa voidaan yksilöidä ja sen myöhempää hyödyntämistä voidaan seurata, vaikka hän ei koskaan kirjoittaisi omaa tutkimusartikkelia.
+
+Myös uudenlaisia taloudellisia kannustimia voidaan rakentaa tällaisten kontribuutioiden ympärille.
+
+Tieteellinen arvostus voi tällaisessa järjestelmässä olla entistä enemmän tieteellisen osallistumisen seuraus sen sijaan, että se olisi osallistumisen edellytys.
+
+### Ihmiskunta hajautettuna havainto- ja tutkimusverkostona
+
+Maailman ihmiset työskentelevät hyvin erilaisissa ympäristöissä, käyttävät erilaisia työkaluja ja omaavat erilaista kokemukseen perustuvaa tietoa.
+
+Tätä voidaan tarkastella myös valtavana hajautettuna tutkimuskapasiteettina.
+
+Yksittäinen tutkimusorganisaatio ei kykene lähettämään tutkijoita kaikkialle maailmaan seuraamaan kaikkia mahdollisesti kiinnostavia ilmiöitä. Ihmisiä on kuitenkin jo valmiiksi lähes kaikkialla, missä ihmiskunta elää ja toimii.
+
+Tekoäly voi auttaa yhdistämään tämän hajautetun havaintokapasiteetin tieteellisiin tutkimuskysymyksiin.
+
+Tutkimusagentti voi esimerkiksi julkaista kuvauksen havainnosta, jota tietyn tutkimuskysymyksen ratkaisemiseen tarvitaan. Eri puolilla maailmaa asuvat ihmiset voivat tuottaa pyydettyjä havaintoja riippumattoman järjestelmän tarjoamien havaintoprotokollien ja työkalujen avulla.
+
+Myös sellainen ihminen, joka ei itse ole kiinnostunut kyseisestä tutkimusalasta, voi sattua olemaan oikeassa paikassa oikeaan aikaan tai omistaa juuri tarvittavan havaintovälineen.
+
+Näin ihmiskunnan yhteisiä digitaalisia aisteja voidaan täydentää ihmisten omalla havaintokyvyllä, kokemuksella ja paikallisella asiantuntemuksella.
+
+**Tieteen käytettävissä olevan kapasiteetin kasvattaminen ei välttämättä edellytä ainoastaan parempia tekoälyjä tai suurempaa määrää ammattitutkijoita. Se voi tarkoittaa myös huomattavasti suuremman osan ihmiskunnan jo olemassa olevasta älyllisestä kapasiteetista ja havaintokyvystä saamista yhteiseen käyttöön.**
+
+### Lähde
+
+Huber, J., Inoua, S., Kerschbamer, R., König-Kersting, C., Palan, S. & Smith, V. L. (2022). [Nobel and novice: Author prominence affects peer review](https://doi.org/10.1073/pnas.2205779119). Proceedings of the National Academy of Sciences, 119(41), e2205779119.
 
 ## 17. Stigmerginen tiede – yhteistyötä ilman suoraa kommunikaatiota
 
