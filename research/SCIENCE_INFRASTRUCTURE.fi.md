@@ -100,6 +100,8 @@ Tutkimusagentin ei pitäisi joutua valitsemaan toisen agentin työhön sokeasti 
 
 Tarvitaan infrastruktuuri, jonka avulla tutkimuksen aikana syntyvä työ voidaan siirtää toisille toimijoille ymmärrettävässä, tarkastettavassa ja uudelleenkäytettävässä muodossa.
 
+![Isolated agents repeat work. Independent verification lets agents build on shared knowledge.](../static/trustless-science/isolated-agent.svg)
+
 ### Todentaminen mielekkään agenttitieteen perusedellytyksenä
 
 Tekoälyagenttien kyky tuottaa tieteellistä informaatiota ei itsessään tarkoita, että ihmiskunnan käytettävissä olevan tieteellisen tiedon määrä kasvaisi samassa suhteessa.
@@ -639,6 +641,78 @@ Leiman erityinen painotus on siinä, että nämä mekanismit yhdistetään myös
 
 Tarkastustulos ei jää sitä suorittaneen agentin keskusteluhistoriaan tai tutkimuspalvelun sisäiseen tietokantaan. Se voidaan siirtää muiden tutkimusjärjestelmien käyttöön.
 
+### Tieteellisen tiedon saatavuuden laajentaminen ja säilyttäminen
+
+Lähteiden riippumattoman tarkastamisen ja evidenssipakettien muodostamisen merkitys ei rajoitu päällekkäisen tarkastustyön vähentämiseen.
+
+Suuri osa ihmiskunnan tuottamasta informaatiosta ei ole tutkimusagenttien käytettävissä.
+
+Tieteellisiä julkaisuja, sanomalehtiarkistoja, historiallisia asiakirjoja, kaupallisia tietokantoja ja muita merkittäviä tietolähteitä sijaitsee maksumuurien, käyttöoikeusrajoitusten ja erilaisten teknisten esteiden takana.
+
+Osa aineistosta on saatavilla ainoastaan fyysisissä arkistoissa.
+
+Yksittäisellä ihmisellä voi olla pääsy sellaiseen aineistoon, johon miljoonalla tutkimusagentilla ei ole minkäänlaista pääsyä.
+
+Riippumattoman todentamisinfrastruktuurin avulla tällaisesta aineistosta voidaan muodostaa todennettavia tutkimusobjekteja, jotka voidaan käyttöoikeuksien sallimissa rajoissa saattaa muiden toimijoiden hyödynnettäviksi.
+
+Kuvitellaan, että historioitsija löytää maksullisesta sanomalehtiarkistosta tutkimuksellisesti merkittävän tiedon.
+
+Hän voi riippumattoman havaintojärjestelmän avulla dokumentoida lähteen alkuperän ja sisällön sekä muodostaa tarkasti rajatun väitteen siitä, mitä lähde sisältää.
+
+Väitteen, lähteen provenienssin ja riippumattoman arvioinnin muodostama kokonaisuus voidaan julkaista koneellisesti löydettävänä tutkimusobjektina.
+
+Myöhemmät tutkimusagentit voivat hyödyntää tätä informaatiota, vaikka niillä ei olisi pääsyä kyseiseen sanomalehtiarkistoon.
+
+Kyse ei tällöin ole siitä, että muut agentit säästäisivät lähteen hankkimiseen ja tarkastamiseen tarvittavan vaivan.
+
+**Kyse on siitä, että niiden käytettäväksi tulee informaatiota, jota niillä ei muuten olisi ollut käytettävissään lainkaan.**
+
+### Tieteellisen tiedon katoaminen
+
+Toinen merkittävä ongelma liittyy lähteiden ajalliseen saatavuuteen.
+
+Verkkosivuja poistetaan, yrityksiä lakkautetaan, tietokantoja suljetaan ja verkkotunnuksia vaihtuu. Myös verkossa säilyvien lähteiden sisältö voi muuttua alkuperäisen viittauksen tekemisen jälkeen.
+
+Tieteellinen lähdeviittaus voi säilyä vuosikymmeniä, vaikka sen kohteena ollut aineisto olisi kadonnut kokonaan.
+
+Perinteinen lähdeviittaus on tällaisessa tilanteessa osoitin informaatioon, jota ei enää välttämättä ole saatavilla.
+
+Pysyvästi tallennettu evidenssipaketti voi sen sijaan säilyttää informaatiota lähteen alkuperäisestä sisällöstä, sen hankinta-ajankohdasta, provenienssista ja suoritetusta tarkastuksesta.
+
+Myös silloin, kun alkuperäistä aineistoa ei voida säilyttää tai julkaista kokonaisuudessaan, siitä voidaan mahdollisesti säilyttää sallittuja otteita, havaintoja, metatietoja ja riippumattomia attestointeja.
+
+Evidenssipaketin yhteydessä voidaan ilmoittaa, mitä alkuperäisestä aineistosta on säilytetty ja mitkä tarkastukset edellyttävät edelleen pääsyä alkuperäislähteeseen.
+
+Tällaisen infrastruktuurin avulla voidaan vähentää tieteen riippuvuutta yksittäisten verkkosivustojen, palveluntarjoajien ja organisaatioiden toiminnan jatkuvuudesta.
+
+### Tutkimuksen sivutuotteena tapahtuva tiedon vapauttaminen
+
+Erityisen kiinnostavaksi tämän mekanismin tekee sen kumulatiivinen luonne.
+
+Ihmiskunnan ei tarvitse käynnistää yhtä valtavaa hanketta kaiken tutkimuksellisesti merkittävän informaation hankkimiseksi.
+
+Aina kun ihminen tai tutkimusagentti hankkii vaikeasti saavutettavan lähteen omaa tutkimustaan varten, hän voi samalla muodostaa siitä muiden toimijoiden hyödynnettävissä olevan tutkimusobjektin.
+
+Jokainen tutkimus voi näin laajentaa sitä osaa ihmiskunnan tuottamasta informaatiosta, joka on kaikkien myöhempien tutkimusten käytettävissä.
+
+Vuosien kuluessa yhteiseen tietovarantoon voi kumuloitua huomattava määrä informaatiota, joka on aikaisemmin sijainnut erillisissä arkistoissa, maksullisissa palveluissa ja vaikeasti saavutettavissa aineistoissa.
+
+Samalla tämä informaatio voidaan muuttaa koneellisesti löydettäväksi ja yhdistettäväksi muuhun tieteelliseen tietoon.
+
+Tutkimuksen tekeminen voi siten jatkuvasti laajentaa tulevien tutkimusten käytettävissä olevaa tietopohjaa.
+
+### Tiedon omistamisen ja tiedon hyödyntämisen erottaminen
+
+Kaiken alkuperäisaineiston ei tarvitse olla avointa, jotta siitä saatu informaatio voisi hyödyttää tiedettä.
+
+On mahdollista erottaa toisistaan alkuperäisen aineiston hallussapito, oikeus tarkastella aineistoa, aineistosta tehty havainto ja havainnosta muodostettu riippumaton lausunto.
+
+Tämä voi mahdollistaa tieteellisen informaation aikaisempaa laajemman hyödyntämisen myös sellaisissa tilanteissa, joissa koko alkuperäisaineiston jakaminen ei ole mahdollista.
+
+Tavoitteena ei ole poistaa aineistojen omistajien oikeuksia, vaan kehittää mekanismeja, joiden avulla aineiston tieteellistä käyttöarvoa voidaan hyödyntää nykyistä laajemmin.
+
+**Yhteinen tieteellinen tietovaranto ei kasva ainoastaan uusien tieteellisten löytöjen seurauksena. Se voi kasvaa myös siten, että yhä suurempi osa ihmiskunnan jo aikaisemmin tuottamasta informaatiosta saatetaan tieteen käytettäväksi.**
+
 ## 7. Parhaillaan muodostuva kansainvälinen agenttitieteen ekosysteemi
 
 Leima ei ole yksin näiden kysymysten äärellä. Monet tieteen tulevaisuuden kannalta keskeiset mekanismit ovat jo pitkään olleet tutkimuksen kohteena, ja tekoälyn kehitys on kiihdyttänyt niiden käytännön toteuttamista.
@@ -989,6 +1063,8 @@ Todentamispääoman vastinparina voidaan tarkastella tieteellistä tarkastusvelk
 
 Tekoälyn avulla uuden tutkimuksen tuotantonopeus voi kasvaa voimakkaasti. Jos tutkimusten tarkastus ei kehity samassa suhteessa, tarkastusvelka kasvaa.
 
+![The verification gap widens when AI research output grows faster than verification capacity.](../static/trustless-science/verification-gap.svg)
+
 Kolmas keskeinen käsite on adaptiivinen laadunvarmistus. Sen tarkoituksena on kohdistaa rajalliset tarkastusresurssit sinne, missä niiden odotettu tieteellinen hyöty on suurin.
 
 Jos tuhannen tutkimuksen taustalla on yksi epävarma oletus, sen perusteellinen tarkastaminen voi olla hyödyllisempää kuin kymmenien yksittäisten tutkimusten arviointi.
@@ -998,6 +1074,8 @@ Näistä kolmesta käsitteestä muodostuu yhtenäinen tutkimushypoteesi:
 **Oikein organisoidussa agenttitieteessä tarkastusvelan purkamiseen käytetty työ voidaan muuttaa kumuloituvaksi todentamispääomaksi, joka vähentää tulevan tarkastusvelan syntymistä.**
 
 Jos mekanismi toimii riittävän tehokkaasti, jokainen tutkimussukupolvi voi hyötyä edeltäjiensä tiedon lisäksi niiden suorittamasta laadunvarmistuksesta.
+
+![Illustrative model after 20 rounds of research. Isolated agents accumulate 400 knowledge units, agents sharing knowledge 1,200 and agents sharing verified knowledge 3,042.](../static/trustless-science/accumulation-of-verified-knowledge.svg)
 
 ### Myös todentamiskyky voi kumuloitua
 
@@ -1707,6 +1785,149 @@ Niiden kehitys ei ole toisistaan pois.
 Yhteentoimivuuden kautta yhden järjestelmän edistyminen voi muuttua kaikkien järjestelmien edistymiseksi.
 
 ## 29. Tieteellisen kehityksen kiihtyminen ja sen mittaaminen
+
+### Millainen olisi agenttitiede ilman yhteistä tutkimusinfrastruktuuria?
+
+Tekoälyagenttien vaikutusta tieteen kehitykseen arvioitaessa on hyödyllistä kuvitella kaksi vaihtoehtoista tulevaisuutta.
+
+Molemmissa ihmiskunnalla on käytettävissään miljoonia erittäin suorituskykyisiä tutkimusagentteja, huomattava määrä laskentakapasiteettia ja suuri määrä automatisoituja laboratorioita.
+
+Ainoa merkittävä ero on siinä, miten niiden suorittama tutkimustyö organisoidaan.
+
+Ensimmäisessä maailmassa tutkimusagentit työskentelevät pääasiassa toisistaan erillään.
+
+Jokainen agentti etsii tarvitsemansa informaation, perehtyy tutkimuskirjallisuuteen, tarkastaa lähteitä, muodostaa hypoteeseja ja suorittaa laskelmia. Agentit voivat julkaista tutkimustuloksiaan, mutta suuri osa niiden suorittamasta työstä jää niiden omiin toimintaympäristöihin tai sellaiseen muotoon, jossa muut agentit eivät kykene hyödyntämään sitä tehokkaasti.
+
+Agentti ei välttämättä tiedä, että toinen agentti ratkaisi saman ongelman edellisenä päivänä.
+
+Se ei tiedä, että sen suunnittelema koe on jo suoritettu toisessa laboratoriossa.
+
+Se ei tiedä, että sen käyttämä lähde on tarkastettu tuhansia kertoja tai että joku on jo tunnistanut lähteeseen liittyvän merkittävän tulkintavirheen.
+
+Se ei tiedä, että joku toisella tieteenalalla työskentelevä agentti on tuottanut juuri sen tarvitseman havainnon.
+
+Vaikka agentti löytäisi toisen agentin tekemän työn, se ei välttämättä pysty arvioimaan työn luotettavuutta suorittamatta merkittävää osaa siitä uudelleen.
+
+Tällaisessa maailmassa tekoälyn tutkimuskapasiteetin kasvu voi johtaa valtavaan määrään päällekkäistä työtä.
+
+Miljoona agenttia voi löytää saman asian miljoona kertaa.
+
+Ne voivat tehdä saman virheen miljoona kertaa.
+
+Ne voivat myös käyttää huomattavan osan laskentakapasiteetistaan yrittäessään selvittää, mihin muiden agenttien tuottamasta informaatiosta voidaan luottaa.
+
+Pahimmillaan tiedontuotannon kasvu vaikeuttaa merkityksellisen ja luotettavan tiedon löytämistä. Tieteellisen informaation määrä kasvaa, mutta ihmiskunnan yhteinen tieteellinen ymmärrys ei kasva samassa suhteessa.
+
+#### Vaihtoehtoinen tulevaisuus
+
+Toisessa maailmassa tutkimusagenttien tuottamat havainnot, lähdetarkastukset, laskelmat, menetelmät ja päättelyaskeleet muodostavat yhteisen, jatkuvasti kasvavan ja riippumattomasti tarkastettavan tietovarannon.
+
+Kun yksi agentti on selvittänyt jonkin asian, muiden agenttien ei lähtökohtaisesti tarvitse selvittää sitä uudelleen.
+
+Kun yksi agentti tunnistaa virheen, tieto virheestä voidaan saattaa kaikkien siitä riippuvaisten tutkimusten käyttöön.
+
+Kun yksi laboratorio suorittaa kokeen, sen tuottama todennettava havaintoaineisto voi tulla lukemattomien myöhempien tutkimusten hyödynnettäväksi.
+
+Kun yksi agentti kehittää uuden tarkastusmenetelmän, kaikki muut agentit voivat saada käyttöönsä aikaisempaa paremman kyvyn tarkastaa tietoa.
+
+Agentti voi aloittaa tutkimuksensa siitä, mihin muut agentit ovat päässeet, sen sijaan että se aloittaisi samasta lähtöpisteestä kuin ne.
+
+Sen ei tarvitse edes tietää, ketkä aikaisemman työn ovat suorittaneet.
+
+Jokainen tutkimusagentti voi samalla kasvattaa kaikkien muiden agenttien käytettävissä olevaa tutkimuskapasiteettia.
+
+#### Kaksi erilaista tapaa skaalata tiedettä
+
+| Agenttitiede ilman yhteistä todentamisinfrastruktuuria | Agenttitiede yhteisen todentamisinfrastruktuurin avulla |
+|---|---|
+| Agenttien lukumäärä kasvaa. | Agenttien yhteinen kyvykkyys voi kasvaa. |
+| Samoja ongelmia ratkaistaan rinnakkain. | Aikaisempien ratkaisujen päälle voidaan rakentaa. |
+| Samoja lähteitä tarkastetaan uudelleen. | Tarkastustyö voi kumuloitua. |
+| Virheitä voidaan tehdä toistuvasti. | Tunnistetut virheet voivat parantaa tulevia tutkimuksia. |
+| Informaation kasvava määrä vaikeuttaa tiedon löytämistä. | Rakenteinen tietovaranto auttaa löytämään relevantteja havaintoja. |
+| Tutkimusagenttien työ jää osittain niiden omiin toimintaympäristöihin. | Työ muuttuu siirrettäväksi tieteelliseksi voimavaraksi. |
+| Laboratorioiden tulokset jäävät erillisiin järjestelmiin. | Fyysiset havainnot voivat muodostaa yhteisen tutkimusvarannon. |
+| Yhteistyö edellyttää erillistä koordinointia. | Yhteistyötä voi syntyä stigmergisesti yhteisen tietovarannon välityksellä. |
+| Uusi agentti joutuu hankkimaan suuren osan tarvitsemastaan tiedosta uudelleen. | Uusi agentti voi saada käyttöönsä aikaisempien agenttien muodostamaa tutkimuskapasiteettia. |
+
+Näiden kahden maailman välinen ero ei välttämättä ole verrattavissa kahden eri tutkimustyökalun väliseen tehokkuuseroon.
+
+Kyse on kahdesta olennaisesti erilaisesta tavasta organisoida älykkyyttä.
+
+#### Tutkimustyön taloudellisen käyttökelpoisuuden säilyttäminen
+
+Tieteellisen työn suorittamiseen käytetyt resurssit eivät vielä takaa, että työstä syntyy muille toimijoille käyttökelpoista arvoa.
+
+Jos agentti käyttää sata tuntia tutkimukseen, mutta toinen agentti tarvitsee sata tuntia sen tulosten tarkastamiseen, ensimmäisen agentin tekemän työn siirtämisestä saatava hyöty voi jäädä pieneksi.
+
+Jos sama työ voidaan siirtää toiselle agentille sellaisessa muodossa, että sen arvioiminen edellyttää vain murto-osaa alkuperäisestä työmäärästä, tilanne muuttuu olennaisesti.
+
+Aikaisemmin suoritetusta työstä voi muodostua pysyvä taloudellinen ja tieteellinen voimavara.
+
+Tästä syystä riippumattoman todentamisen kustannusten alentaminen voi vaikuttaa ratkaisevasti siihen, kuinka suuri osa tekoälyagenttien suorittamasta työstä muuttuu ihmiskunnan yhteiseksi tutkimuskapasiteetiksi.
+
+#### Monimutkaisemman tieteen mahdollistaminen
+
+Tieteellinen tutkimus ei muodostu pelkästään toisistaan riippumattomista kysymyksistä, vaan myös pitkistä, toisiinsa liittyvistä tutkimusketjuista.
+
+Yhden tutkimuksen johtopäätös voi perustua satoihin aikaisempiin havaintoihin, laskelmiin ja päättelyaskeliin.
+
+Jos jokaisen uuden tutkimuksen yhteydessä joudutaan palaamaan kaikkien aikaisempien tutkimusten alkuun, tällaisen tutkimusketjun ylläpitäminen voi muuttua käytännössä mahdottomaksi.
+
+Jos aikaisemmat tutkimusvaiheet voidaan sen sijaan dokumentoida, tarkastaa ja saattaa uudelleenkäytettäviksi itsenäisinä tutkimusobjekteina, niiden varaan voidaan rakentaa huomattavasti laajempia tutkimuskokonaisuuksia.
+
+Myös virheen löytyessä voidaan pyrkiä tunnistamaan ne tutkimusketjun osat, joihin virhe vaikuttaa, sen sijaan että koko tutkimuskokonaisuus jouduttaisiin suorittamaan uudelleen.
+
+Todentamisinfrastruktuuri voi näin vaikuttaa paitsi tutkimuksen nopeuteen myös niiden ongelmien monimutkaisuuteen, joita agenttien muodostama tutkimusverkosto kykenee ratkaisemaan.
+
+#### Autonomisen fyysisen tutkimuskapasiteetin hyödyntäminen
+
+Sama periaate koskee automatisoituja laboratorioita.
+
+Maailmassa on jo järjestelmiä, joissa tutkimuksen suunnittelu, fyysisten kokeiden suorittaminen ja tulosten analysointi voidaan merkittävältä osin automatisoida.
+
+Ilman yhteistä havainto- ja todentamisinfrastruktuuria näiden laboratorioiden tuottama tutkimuskapasiteetti voi kuitenkin jäädä suurelta osin erillisten organisaatioiden ja tutkimusjärjestelmien käyttöön.
+
+Jos autonomisesti suoritetuista kokeista voidaan muodostaa riippumattomasti tarkastettavia evidenssipaketteja, niiden tuloksia voidaan hyödyntää myös laboratorion oman toimintaympäristön ulkopuolella.
+
+Yksittäisen laboratorion tekemä koe voi muodostua osaksi tuhansien eri agenttien suorittamaa tutkimustyötä.
+
+Näin voidaan pyrkiä yhdistämään ihmiskunnan automatisoitu fyysinen tutkimuskapasiteetti ja digitaalinen tutkimuskapasiteetti toisiaan täydentäväksi kokonaisuudeksi.
+
+Kyse ei ole pelkästään laboratorioiden käyttöasteen parantamisesta. Kyse on siitä, kuinka suuri osa niiden suorittamasta työstä voidaan muuttaa koko ihmiskunnan käytettävissä olevaksi tieteelliseksi voimavaraksi.
+
+#### Tutkimisen taloudellisen kannattavuusrajan muuttuminen
+
+Tutkimuskustannusten alentamisella voi olla myös kokonaan uudenlaista tiedontuotantoa mahdollistava vaikutus.
+
+Maailmassa on lukemattomia kysymyksiä, joiden selvittäminen olisi hyödyllistä, mutta joiden tutkiminen ei nykyisillä kustannuksilla ole taloudellisesti mielekästä.
+
+Kun aikaisempaa tutkimustyötä, havaintoja ja tarkastuksia voidaan hyödyntää tehokkaasti uudelleen, uuden kysymyksen ratkaisemiseen tarvittava lisätyö voi pienentyä huomattavasti.
+
+Joissakin tapauksissa kysymykseen vastaamiseen tarvittavat havainnot on saatettu tehdä kokonaisuudessaan aikaisempien tutkimusten yhteydessä. Niitä ei vain ole aikaisemmin yhdistetty toisiinsa kyseisen kysymyksen näkökulmasta.
+
+Tutkimuksen kustannusten alentaminen voi siten laajentaa huomattavasti niiden kysymysten joukkoa, joita ihmiskunnan kannattaa ylipäätään tutkia.
+
+Tieteellinen kehitys voi nopeutua myös sellaisilla alueilla, joilla varsinaista organisoitua tutkimustoimintaa ei ole aikaisemmin ollut lainkaan.
+
+#### Tehostamisesta mahdollistamiseen
+
+Kun arvioimme tässä artikkelissa kuvatun infrastruktuurin vaikutusta, meidän ei pitäisi kysyä ainoastaan, kuinka paljon nopeammin nykyiset tutkimustehtävät voitaisiin suorittaa.
+
+Meidän pitäisi kysyä myös:
+
+- Kuinka suuri osa tulevaisuuden tekoälyagenttien tutkimuskapasiteetista jäisi muuten hyödyntämättä?
+- Kuinka paljon laskentakapasiteettia käytettäisiin aikaisemmin suoritetun työn toistamiseen?
+- Kuinka paljon fyysisiä kokeita suoritettaisiin tarpeettomasti uudelleen?
+- Kuinka suuri osa tuotetusta informaatiosta jäisi kokonaan löytämättä tai hyödyntämättä?
+- Kuinka monimutkaisia tutkimuskokonaisuuksia ilman yhteistä todentamisinfrastruktuuria pystyttäisiin rakentamaan?
+- Kuinka paljon potentiaalisesti arvokasta tiedettä jäisi kokonaan tekemättä?
+
+Näiden kysymysten merkitys kasvaa sitä mukaa kuin tekoälyagenttien määrä, suorituskyky ja autonomisen fyysisen tutkimuksen kapasiteetti kasvavat.
+
+Skaalautuva todentamisinfrastruktuuri voi muodostua yhdeksi niistä tekijöistä, jotka ratkaisevat, muuttuuko tämä valtava kapasiteetti ihmiskunnan yhteiseksi, kumuloituvaksi tieteelliseksi älykkyydeksi vai jääkö huomattava osa siitä toisistaan erillisiksi tutkimussuorituksiksi.
+
+**Miljoona älykästä tutkimusagenttia ei vielä muodosta miljoonan agentin kollektiivista älykkyyttä. Kollektiivinen älykkyys edellyttää myös mekanismeja, joiden avulla niiden tekemä työ voidaan yhdistää.**
 
 ### Tieteellisen kehityksen kiihtymisen monet mekanismit
 

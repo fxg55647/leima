@@ -100,6 +100,8 @@ A research agent should never have to choose between blindly trusting another ag
 
 We need infrastructure that lets participants pass the work they do during a study on to others in a form they can understand, inspect and reuse.
 
+![Isolated agents repeat work. Independent verification lets agents build on shared knowledge.](../static/trustless-science/isolated-agent.svg)
+
 ### Why meaningful scientific collaboration among agents depends on verification
 
 As AI agents produce more scientific information, the body of scientific knowledge available to humanity need not grow at the same rate.
@@ -639,6 +641,78 @@ Leima places particular emphasis on linking these mechanisms to the provenance o
 
 The result of a check can travel beyond the reviewing agent's conversation history or a research service's internal database. Other research systems can import and use it.
 
+### Broadening and preserving access to scientific knowledge
+
+Independent source checks and evidence packages can do more than reduce duplication in verification work.
+
+Much of the information humanity has produced remains beyond the reach of research agents.
+
+Paywalls, access restrictions and technical barriers stand between agents and scientific publications, newspaper archives, historical documents, commercial databases and other important sources of information.
+
+Some material is available only in physical archives.
+
+A single person may have access to material that a million research agents cannot reach.
+
+With independent verification infrastructure, researchers can turn such material into verifiable research objects that others can use to the extent that access rights permit.
+
+Imagine a historian who finds a detail of scientific interest in a subscription newspaper archive.
+
+Using an independent observation system, the historian can document the origin and contents of the source and formulate a narrowly defined claim about what it says.
+
+The historian can publish the claim, the provenance of the source and an independent assessment together as a research object that machines can discover.
+
+Future research agents can use this information even if they have no access to the newspaper archive.
+
+The benefit goes beyond saving other agents the effort of obtaining and checking the source.
+
+**They gain access to information that would otherwise have been entirely beyond their reach.**
+
+### How scientific knowledge disappears
+
+Another major problem is whether sources remain available over time.
+
+Web pages disappear, companies go out of business, databases close and domain names change. Even sources that remain online can change after someone first cites them.
+
+A scientific citation can survive for decades after the material it refers to has disappeared altogether.
+
+In such cases, a conventional citation points to information that may no longer be available.
+
+A permanently stored evidence package can preserve information about what the source originally contained, when it was obtained, where it came from and how it was checked.
+
+Even when researchers cannot preserve or publish the original material in full, they may be able to retain permitted excerpts, observations, metadata and independent attestations.
+
+The evidence package can specify which parts of the original material it preserves and which checks still require access to the original source.
+
+Such infrastructure can make science less dependent on the continued operation of individual websites, service providers and organizations.
+
+### Making information accessible as a by-product of research
+
+What makes this mechanism especially interesting is how its effects accumulate.
+
+Humanity need never undertake a single vast project to gather every piece of information relevant to research.
+
+Whenever a person or a research agent obtains a hard-to-reach source for a study, they can also turn it into a research object that others can use.
+
+Each study can thus expand the share of humanity's accumulated information available to all subsequent studies.
+
+Over the years, a shared repository could bring together a substantial body of information previously scattered across separate archives, subscription services and collections that were difficult to access.
+
+At the same time, researchers can put this information into a form that machines can discover and link to other scientific knowledge.
+
+The very act of conducting research can thus continually expand the knowledge base available to future studies.
+
+### Separating ownership of information from its use
+
+Science can benefit from information drawn from original materials even when some of those materials remain private.
+
+We can distinguish between holding the original material, having the right to inspect it, making an observation about it and issuing an independent statement about that observation.
+
+These distinctions could allow researchers to use scientific information more widely even when they cannot share the entire source.
+
+The aim is to make fuller scientific use of the material while respecting the rights of its owners.
+
+**New discoveries expand our shared store of scientific knowledge. So does making more of the information humanity has already produced available to science.**
+
 ## 7. The emerging international ecosystem of science with AI agents
 
 Leima is one of many projects exploring these questions. Researchers have long studied many of the mechanisms central to the future of science, and advances in AI have accelerated their practical implementation.
@@ -989,6 +1063,8 @@ The counterpart to verification capital is scientific verification debt, the fut
 
 AI can greatly accelerate the production of new research. If the capacity to check that research fails to keep pace, verification debt grows.
 
+![The verification gap widens when AI research output grows faster than verification capacity.](../static/trustless-science/verification-gap.svg)
+
 A third key concept is adaptive quality assurance. Its purpose is to direct limited review resources where they offer the greatest expected scientific benefit.
 
 If a thousand studies rest on a single uncertain assumption, examining it thoroughly may do more good than reviewing dozens of individual studies.
@@ -998,6 +1074,8 @@ Together, these three concepts form a single research hypothesis.
 **In a well-organized system of science with AI agents, the work of paying down verification debt can become cumulative verification capital that reduces the amount of new debt incurred in the future.**
 
 If this mechanism works efficiently enough, each generation of researchers can benefit from both the knowledge of its predecessors and the quality assurance work they performed.
+
+![Illustrative model after 20 rounds of research. Isolated agents accumulate 400 knowledge units, agents sharing knowledge 1,200 and agents sharing verified knowledge 3,042.](../static/trustless-science/accumulation-of-verified-knowledge.svg)
 
 ### Verification capacity can grow over time too
 
@@ -1707,6 +1785,149 @@ Each can progress without taking anything away from the others.
 Through interoperability, progress in one system can become progress for all systems.
 
 ## 29. Accelerating scientific progress and measuring it
+
+### What would science with AI agents look like without shared research infrastructure?
+
+To assess how AI agents might affect scientific progress, it helps to imagine two possible futures.
+
+In both, humanity has millions of highly capable research agents, considerable computing power and a large number of automated laboratories at its disposal.
+
+The only significant difference lies in how we organize their research.
+
+In the first world, research agents work largely in isolation.
+
+Each agent searches for the information it needs, studies the literature, checks sources, formulates hypotheses and performs calculations. Agents can publish their findings, but much of the underlying work stays within their own systems or takes a form that other agents struggle to use.
+
+An agent may have no idea that another agent solved the same problem yesterday.
+
+It has no idea that another laboratory has already run the experiment it is planning.
+
+It has no idea that others have checked the source it is using thousands of times or that someone has already spotted a serious error in how people interpret it.
+
+It has no idea that an agent working in another field has made precisely the observation it needs.
+
+Even when an agent finds another agent's work, it may have to repeat much of it to judge how reliable it is.
+
+In this world, expanding AI research capacity could lead to enormous duplication of effort.
+
+A million agents could make the same discovery a million times.
+
+They could make the same mistake a million times.
+
+They could also spend a substantial share of their computing power trying to determine which information from other agents they can trust.
+
+At worst, producing more information makes it harder to find relevant, reliable knowledge. The volume of scientific information grows faster than humanity's shared scientific understanding.
+
+#### An alternative future
+
+In the second world, the observations, source checks, calculations, methods and steps in reasoning that research agents contribute form a shared, continually growing body of knowledge that anyone can independently check.
+
+Once one agent has worked something out, others generally have no need to work it out again.
+
+When an agent finds an error, word of the error can reach everyone whose research depends on the faulty result.
+
+When a laboratory runs an experiment, countless future studies can draw on the verifiable observations it produces.
+
+When one agent develops a new verification method, every other agent can gain a better way to check information.
+
+An agent can begin its research where others left off.
+
+It need never know who did the earlier work.
+
+In the process, each research agent can expand the research capacity available to every other agent.
+
+#### Two ways to scale up science
+
+| Science with AI agents without shared verification infrastructure | Science with AI agents using shared verification infrastructure |
+|---|---|
+| The number of agents grows. | The agents' collective capabilities can grow. |
+| Agents solve the same problems in parallel. | Agents can build on earlier solutions. |
+| Agents check the same sources repeatedly. | Verification work can accumulate. |
+| Agents may repeat the same mistakes. | Identifying mistakes can improve future studies. |
+| The growing volume of information makes knowledge harder to find. | A structured repository helps agents find relevant observations. |
+| Some of each agent's work stays within its own system. | The work becomes a transferable scientific resource. |
+| Laboratory results remain in separate systems. | Physical observations can form a shared research resource. |
+| Collaboration requires separate coordination. | Collaboration can emerge through stigmergy as agents respond to one another's contributions to the shared repository. |
+| New agents have to gather much of the information they need all over again. | New agents can draw on the research capacity their predecessors have built up. |
+
+Comparing the efficiency of two research tools may tell us little about the difference between these worlds.
+
+They represent two fundamentally different ways of organizing intelligence.
+
+#### Preserving the economic value of research
+
+Spending resources on scientific work offers no guarantee that others will find the result useful.
+
+If one agent spends a hundred hours on a study and another needs a hundred hours to check the results, passing the work on may offer little benefit.
+
+The picture changes considerably if the first agent can pass on the same work in a form that takes only a fraction of the original effort to assess.
+
+Past work can become a lasting economic and scientific resource.
+
+Lowering the cost of independent verification could therefore play a decisive role in how much of the work AI agents do becomes part of humanity's shared research capacity.
+
+#### Making more complex science possible
+
+Science tackles individual questions and pursues long, interconnected lines of research.
+
+The conclusion of a single study may rest on hundreds of earlier observations, calculations and steps in reasoning.
+
+If every new study requires researchers to retrace every earlier study from the beginning, sustaining such a chain of research may become all but impossible.
+
+Researchers who document and verify earlier stages of the work and make them available as self-contained, reusable research objects can build much larger studies on that foundation.
+
+When researchers discover an error, they can also try to pinpoint the parts of the chain it affects and limit the work they need to repeat.
+
+Verification infrastructure can thus influence both the speed of research and the complexity of the problems a network of research agents can solve.
+
+#### Drawing on the capacity of autonomous laboratories
+
+The same principle applies to automated laboratories.
+
+Existing systems can already automate much of the work of designing studies, conducting physical experiments and analyzing the results.
+
+Without shared infrastructure for observation and verification, the benefits of these laboratories' research capacity may remain largely confined to individual organizations and research systems.
+
+If laboratories can turn the records of autonomous experiments into evidence packages that others can check independently, researchers outside the laboratory's own systems can use the results.
+
+A single experiment in one laboratory could contribute to the research of thousands of different agents.
+
+In this way, humanity could bring its capacity for automated physical experiments and its capacity for digital research together so that each complements the other.
+
+How fully we use our laboratories is only part of the question. How much of the work they do can we turn into a scientific resource available to all of humanity?
+
+#### How lower costs change which questions are worth investigating
+
+Lower research costs could also open up entirely new ways to produce knowledge.
+
+There are countless questions we would benefit from answering but cannot economically justify investigating at today's costs.
+
+Reusing earlier research, observations and checks efficiently can substantially reduce the additional work needed to answer a new question.
+
+In some cases, earlier studies may already have yielded every observation needed to answer it. No one has yet brought those observations together with that particular question in mind.
+
+Lower costs could therefore greatly expand the range of questions worth investigating.
+
+Scientific progress could accelerate even in areas where there has never been any organized research.
+
+#### From greater efficiency to new possibilities
+
+One way to assess the infrastructure described in this article is to ask how much faster we could complete today's research tasks.
+
+We should also consider the following questions.
+
+- How much of the research capacity of future AI agents would otherwise go unused?
+- How much computing power would go into repeating earlier work?
+- How many physical experiments would researchers repeat unnecessarily?
+- How much of the information produced would go entirely undiscovered or unused?
+- How complex a program of research could we undertake without shared verification infrastructure?
+- How much potentially valuable science would never happen?
+
+These questions grow in importance as AI agents become more numerous and capable and our capacity for autonomous physical research expands.
+
+Scalable verification infrastructure may help determine whether this vast capacity develops into a shared, growing body of scientific intelligence for humanity or whether much of it remains scattered across isolated research efforts.
+
+**A million intelligent research agents do not automatically possess the collective intelligence of a million agents. Collective intelligence also requires ways to combine their work.**
 
 ### The many ways scientific progress could accelerate
 
