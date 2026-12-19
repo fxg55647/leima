@@ -68,6 +68,10 @@ Nyt tekniset ja taloudelliset reunaehdot muuttuvat.
 
 Tekoäly mahdollistaa valtavan määrän edullista tiedonkäsittelyä, analyysia ja koordinointia. Kryptografia mahdollistaa digitaalisen aineiston eheyden todentamisen. Avoimet protokollat mahdollistavat yhteistyön sellaisten toimijoiden välillä, jotka eivät tunne toisiaan eivätkä kuulu samaan organisaatioon. Hajautettu tallentaminen mahdollistaa yhteisten tietovarantojen rakentamisen ilman yhtä hallitsevaa instituutiota.
 
+Nykyaikainen älypuhelin on monipuolinen havaintolaite. Sen kameroiden, mikrofonien, paikannusjärjestelmien ja muiden sensorien avulla voidaan kerätä havaintoja moniin tutkimustarkoituksiin. Kun havaintojen keruussa hyödynnetään myös laitteen laitteistopohjaisia turvaominaisuuksia, voidaan rakentaa havainnointijärjestelmä, jonka suoja peukalointia vastaan riittää moniin tutkimustehtäviin.
+
+**Miljardeilla ihmisillä on jo hallussaan laite, joka voi toimia osana maailmanlaajuista riippumatonta tieteellistä havaintoverkostoa.**
+
 Näiden teknologioiden yhteisvaikutus voi olla huomattavasti suurempi kuin niiden yksittäiset vaikutukset.
 
 **Tekoäly antaa meille mahdollisuuden paitsi automatisoida nykyistä tiedettä myös arvioida uudelleen, miten tiede ylipäätään kannattaa organisoida.**
@@ -2093,27 +2097,79 @@ Paremmat tekoälyt voivat kehittää yhteistä tutkimusinfrastruktuuria, ja pare
 
 ### Kuinka suuresta muutoksesta voi olla kyse?
 
-Yksittäisten mekanismien vaikutusten suuruutta ei vielä tunneta, eikä niiden tehostamiskertoimia voida yksinkertaisesti kertoa keskenään.
+Tässä artikkelissa kuvatun infrastruktuurin merkitystä ei pitäisi arvioida ainoastaan sen perusteella, kuinka paljon se voisi nopeuttaa nykyistä tieteellistä työtä.
 
-Eri tieteenaloilla tutkimuksen pullonkaulat ovat erilaisia. Joissakin tutkimuksissa suuri osa työstä on digitaalisen aineiston hankkimista ja analysointia. Toisissa kehitystä rajoittavat fyysisten kokeiden kesto, kalliit tutkimuslaitteet tai biologisten prosessien vaatima aika.
+Mahdollisen muutoksen suuruutta voidaan tarkastella ainakin neljästä toisistaan osittain riippumattomasta näkökulmasta.
 
-Merkittävä tutkimuskysymys on kuitenkin se, kuinka suuri osa näistä pullonkauloista voidaan poistaa, kuinka paljon niitä voidaan lieventää ja kuinka paljon niiden vaikutuksia voidaan vähentää tutkimustyön paremmalla organisoinnilla.
+#### Nykyisen tieteen tehostuminen
 
-Tieteellisen kehityksen nopeutumista ei pitäisi mitata ainoastaan sillä, kuinka monta tutkimusartikkelia voidaan tuottaa tietyssä ajassa.
+Aikaisemmin suoritetun tutkimus- ja tarkastustyön uudelleenkäyttäminen, riippumattoman todentamisen automatisointi sekä tutkimusresurssien tehokkaampi kohdentaminen voivat vähentää huomattavasti tieteellisen työn kustannuksia.
 
-Olennaisempaa voi olla se, kuinka nopeasti ihmiskunta kykenee muodostamaan luotettavaa uutta tietoa, korjaamaan aikaisempia virheitään, ratkaisemaan avoimia kysymyksiä ja muuttamaan suoritetun tutkimustyön pysyväksi yhteiseksi tutkimuskapasiteetiksi.
+Samalla tutkimuksen käytettäväksi voidaan saada informaatiota, joka on aikaisemmin ollut teknisten, taloudellisten tai institutionaalisten esteiden takana.
 
-**Yksittäisen tutkimuksen automatisointi tekee tutkimisesta nopeampaa. Kumuloituvan tieteellisen infrastruktuurin rakentaminen voi tehdä itse tieteestä jatkuvasti tehokkaampaa.**
+Jo näiden muutosten vaikutukset voivat olla erittäin suuria.
 
-Agenttitieteen infrastruktuurin vaikutusta ei pitäisi arvioida pelkästään sillä perusteella, kuinka paljon yksittäisen tutkimuksen tekeminen nopeutuu.
+#### Laajamittaisen agenttitieteen mahdollistaminen
 
-Huomattavasti suurempi vaikutus voi syntyä siitä, että jokainen tehty tutkimus parantaa seuraavien tutkimusten tekemisen edellytyksiä.
+Huomattavasti perustavanlaatuisempi kysymys on, missä määrin tehokas, laajamittainen agenttitiede on ylipäätään mahdollista ilman tässä artikkelissa kuvattujen kaltaisia mekanismeja.
 
-Yhteinen havaintovaranto kasvaa, lähteiden hankkimisen ja tarkastamisen kustannukset alenevat, aikaisempien tutkimusten virheet tunnistetaan nopeammin ja tutkimusresursseja voidaan kohdistaa tarkemmin.
+Tekoälyagenttien määrää ja suorituskykyä voidaan kasvattaa valtavasti. Jos agentit eivät kuitenkaan kykene tehokkaasti ja luotettavasti hyödyntämään toistensa tekemää työtä, huomattava osa tästä potentiaalista voidaan menettää päällekkäiseen tutkimustyöhön, aikaisempien tulosten tarkastamiseen ja virheellisen informaation käsittelemiseen.
 
-Nämä mekanismit voivat vahvistaa toisiaan.
+**Skaalautuva, riippumaton todentaminen ja aikaisemman tutkimustyön uudelleenkäytettävyys voivat olla tehokkaan, laajamittaisen agenttitieteen perusedellytyksiä.**
 
-Niiden todellista vaikutusta voidaan tutkia vertailevalla tutkimusasetelmalla, jossa samaan tai vertailukelpoiseen tutkimuskysymykseen vastataan neljällä eri toimintamallilla:
+#### Ihmiskunnan hyödyntämättömän tutkimuskapasiteetin mobilisoiminen
+
+Ihmiskunnan tieteellinen potentiaali ei rajoitu ammattitutkijoihin eikä tulevaisuudessakaan tekoälyagentteihin.
+
+Miljardeilla ihmisillä on erilaisia kokemuksia, havaintoja, erityisosaamista, paikallistuntemusta, kiinnostuksen kohteita ja ideoita. Nykyinen tiedejärjestelmä kykenee hyödyntämään tästä potentiaalista vain rajallisen osan.
+
+Tekoäly voi auttaa ihmisiä muodostamaan tutkimuskysymyksiä, kehittämään hypoteeseja, suunnittelemaan kokeita, perehtymään aikaisempaan tutkimukseen ja tunnistamaan omien havaintojensa tieteellisen merkityksen.
+
+Riippumaton todentamisinfrastruktuuri voi puolestaan auttaa tekemään heidän kontribuutioistaan muiden ihmisten ja tutkimusagenttien hyödynnettävissä olevia.
+
+Ihminen voi osallistua merkittävän tieteellisen ongelman ratkaisemiseen ilman, että hänen tarvitsee hallita kaikkia sen ratkaisemiseen tarvittavia tieteenaloja, tuntea muita osallistujia tai kuulua tutkimusorganisaatioon.
+
+Tekoäly ei tällöin ainoastaan korvaa tai tehosta nykyisten tutkijoiden työtä. Se voi mahdollistaa huomattavasti suuremman osan ihmiskunnasta osallistumisen uuden tieteellisen tiedon tuottamiseen.
+
+#### Tieteellisen toimintakyvyn kumuloituminen
+
+Erityisen merkittävä mahdollisuus syntyy siitä, että yhteisen tutkimusjärjestelmän kehittyminen ei rajoitu sen käytettävissä olevan tiedon määrän kasvamiseen.
+
+Myös järjestelmän kyky hankkia, tarkastaa, yhdistää ja hyödyntää tietoa voi jatkuvasti parantua.
+
+Jokainen suoritettu tarkastus voi alentaa tulevien tutkimusten kustannuksia. Jokainen tunnistettu virhelähde voi johtaa uuteen yleiskäyttöiseen tarkastusmenetelmään. Jokainen kehitetty havaintoväline voi laajentaa muiden toimijoiden mahdollisuuksia tutkia todellisuutta. Jokainen tunnistettu tutkimusmenetelmän puute voi auttaa parantamaan tulevien tutkimusten laatua.
+
+Tieteellinen työ voi siten sivutuotteenaan jatkuvasti kehittää infrastruktuuria, jonka avulla tieteellistä työtä tehdään.
+
+**Ihmiskunnan kollektiivinen tieteellinen toimintakyky voi tämän mekanismin ansiosta jatkaa kasvamistaan, vaikka yksittäisten tekoälymallien suorituskyky ei enää paranisi.**
+
+Jos samalla myös tekoälymallit, laskentakapasiteetti, robotiikka ja havaintoteknologia jatkavat kehittymistään, nämä kehityskulut voivat vahvistaa toisiaan.
+
+#### Maailmanlaajuinen tutkimusjärjestelmä
+
+Kuvitellaan maailma, jossa miljoonat ihmiset ja miljoonat tai miljardit tutkimusagentit osallistuvat yhteiseen, jatkuvasti kehittyvään tieteelliseen työhön.
+
+Ihmiset ja agentit muodostavat tutkimuskysymyksiä, kehittävät kilpailevia hypoteeseja, tekevät havaintoja, suunnittelevat kokeita, tarkastavat toistensa työtä ja jatkavat aikaisemmin aloitettuja tutkimuksia.
+
+Automatisoidut laboratoriot, tutkimusrobotit, mittalaitteet ja maailmanlaajuiset havaintoverkostot yhdistävät tämän toiminnan fyysisen todellisuuden tutkimiseen.
+
+Ihmiset voivat osallistua tutkimukseen omista lähtökohdistaan, omien kiinnostuksen kohteidensa ja kykyjensä mukaisesti. Tekoäly voi auttaa tunnistamaan, missä heidän kontribuutioistaan olisi eniten hyötyä.
+
+Kaikkien osallistujien ei tarvitse kuulua samaan organisaatioon, käyttää samoja ohjelmistoja, luottaa toisiinsa tai edes olla yhtä mieltä tutkimuksen lähtökohdista.
+
+Yhteinen tieteellinen tietovaranto, todentamispääoma ja tutkimusinfrastruktuuri mahdollistavat sen, että toisistaan riippumattomien toimijoiden työ voi muodostaa jatkuvasti kasvavan kokonaisuuden.
+
+Emme tällä hetkellä kykene luotettavasti arvioimaan, millaisia tieteellisiä, teknologisia, lääketieteellisiä, taloudellisia tai yhteiskunnallisia seurauksia tällaisen kollektiivisen tutkimuskapasiteetin syntymisellä olisi.
+
+Emme myöskään tiedä, kuinka suuri osa ihmiskunnan tällä hetkellä ratkaisemattomina pitämistä ongelmista olisi ratkaistavissa tällaisen järjestelmän avulla.
+
+Muutoksen suuruutta ei välttämättä ole mielekästä ilmaista nykyisen tieteen tehokkuuden moninkertaistumisena. Kyse voi olla sellaisen tieteellisen toimintakyvyn syntymisestä, jolle ihmiskunnan historiassa ei ole vertailukohtaa.
+
+Yksi aikamme merkittävimmistä teknisistä kysymyksistä saattaakin olla se, miten ihmiskunnan inhimillinen ja kasvava koneellinen tutkimuskapasiteetti voidaan yhdistää yhteiseksi, luotettavaksi ja jatkuvasti kumuloituvaksi tieteelliseksi älykkyydeksi.
+
+### Miten vaikutuksia voidaan mitata?
+
+Infrastruktuurin vaikutuksia voidaan tutkia vertailevalla tutkimusasetelmalla, jossa samaan tai vertailukelpoiseen tutkimuskysymykseen vastataan neljällä eri toimintamallilla.
 
 - Perinteinen ihmisen tekemä tutkimus.
 

@@ -68,6 +68,10 @@ The technical and economic conditions are now changing.
 
 AI makes it possible to process information, conduct analyses and coordinate work on a vast scale at low cost. Cryptography lets us verify the integrity of digital material. Open protocols allow people who have never met and belong to different organizations to work together. Distributed storage lets them build shared repositories without a single institution in control.
 
+A modern smartphone is a versatile tool for scientific observation. Its cameras, microphones, positioning systems and other sensors can capture observations for a wide range of studies. By combining these capabilities with the phone’s hardware-backed security features, researchers can build an observation system that offers sufficient protection against tampering for many research tasks.
+
+**Billions of people already carry a device that could form part of a global network for independent scientific observation.**
+
 The combined effect of these technologies could far exceed their individual effects.
 
 **AI gives us the opportunity both to automate science as we practice it today and to reconsider how best to organize science in the first place.**
@@ -2093,27 +2097,77 @@ More capable AI systems can improve shared research infrastructure, and better i
 
 ### How large could the change be?
 
-We do not yet know the magnitude of the individual effects, and we cannot simply multiply the efficiency gains together.
+How much faster could we conduct research with the infrastructure described in this article? That question captures only part of its potential impact.
 
-Research bottlenecks differ across disciplines. In some studies, acquiring and analyzing digital material accounts for much of the work. In others, the duration of physical experiments, expensive equipment or the time biological processes require limits progress.
+We can consider the scale of the change from at least four angles.
 
-An important research question is how many of these bottlenecks we can eliminate, how far we can ease them and how much better organization of research can reduce their impact.
+#### Making research more efficient today
 
-Counting the papers produced in a given time offers only one measure of how fast scientific progress is accelerating.
+Reusing earlier research and verification work, automating independent checks and directing resources where they can do the most good could substantially reduce the cost of research.
 
-What may matter more is how quickly humanity can produce reliable new knowledge, correct past errors, answer open questions and turn completed research into lasting, shared research capacity.
+Researchers could also gain access to information that technical, financial or institutional barriers once put beyond their reach.
 
-**Automating a single study makes research faster. Building scientific infrastructure that grows with each study can make science itself increasingly efficient.**
+These changes alone could have a substantial impact.
 
-The time saved on an individual study tells only part of the story when assessing the impact of infrastructure for science with AI agents.
+#### Enabling AI agents to conduct science at scale
 
-A much greater effect may arise when every completed study improves the conditions for conducting the next ones.
+A more fundamental question is whether large numbers of AI agents can conduct research together effectively without mechanisms like those described in this article.
 
-The shared collection of observations grows, the costs of acquiring and checking sources fall, researchers identify errors in earlier studies sooner and resources can go where they are most useful.
+We could vastly increase both the number of AI agents and their capabilities. Yet if agents cannot reliably and efficiently use one another’s work, they may spend much of that capacity duplicating research, rechecking earlier results and dealing with erroneous information.
 
-These mechanisms can reinforce one another.
+**Independent verification at scale and the ability to reuse earlier research may be prerequisites for large numbers of AI agents to conduct science effectively together.**
 
-A comparative study could measure their actual impact by answering the same research question, or comparable questions, in four different ways.
+#### Drawing on humanity’s untapped capacity for research
+
+Professional researchers represent only a fraction of humanity’s scientific potential. Even in a future with highly capable AI agents, much of that potential will reside in people outside the profession.
+
+Billions of people bring different experiences, observations, specialized skills, local knowledge, interests and ideas. Science today draws on only a fraction of what they could contribute.
+
+AI can help people frame research questions, develop hypotheses, design experiments, explore earlier work and recognize the scientific significance of their own observations.
+
+Infrastructure for independent verification could help other people and research agents make use of those contributions.
+
+Someone could help solve a major scientific problem without mastering every discipline involved, knowing the other participants or belonging to a research organization.
+
+Alongside automating tasks that researchers perform today, AI could enable a much larger share of humanity to take part in producing new scientific knowledge.
+
+#### Building scientific capacity over time
+
+One particularly promising prospect is that as a shared research system accumulates knowledge, it could also improve its ability to acquire, verify, connect and use that knowledge.
+
+Each completed check could lower the cost of future studies. Each source of error uncovered could inspire a new, widely applicable verification method. Each new instrument could expand what others can observe. Each flaw identified in a research method could help improve the quality of future studies.
+
+In this way, research could continually improve the infrastructure on which it depends.
+
+**Humanity’s collective capacity for science could continue to grow even if individual AI models stopped improving.**
+
+If AI models, computing power, robotics and observation technologies also continue to advance, these developments could reinforce one another.
+
+#### A global research system
+
+Imagine a world in which millions of people and millions or even billions of research agents take part in a shared, evolving scientific endeavor.
+
+People and agents frame research questions, develop competing hypotheses, make observations, design experiments, check one another’s work and pick up where earlier studies left off.
+
+Automated laboratories, research robots, measuring instruments and global observation networks connect this work to the physical world.
+
+People can participate on their own terms, guided by their interests and abilities. AI can help identify where their contributions would be most useful.
+
+Participants need not belong to the same organization, use the same software, trust one another or even agree on the premises of a study.
+
+A shared repository of scientific knowledge, accumulated verification capital and common research infrastructure allow independent contributions to build on one another over time.
+
+We cannot yet reliably assess the scientific, technological, medical, economic or social consequences of developing such a collective capacity for research.
+
+Nor do we know how many of the problems humanity currently considers unsolvable might yield to such a system.
+
+It may make little sense to express the scale of this change as a multiple of today’s scientific productivity. The result could be a capacity for science without precedent in human history.
+
+One of the most important technical questions of our time may be how to combine human research capabilities with the growing capabilities of machines to build a shared, reliable form of scientific intelligence that continues to grow with each contribution.
+
+### How can we measure the impact?
+
+A comparative study could measure the impact of shared research infrastructure by answering the same research question, or comparable questions, in four different ways.
 
 - Conventional research conducted by people.
 
