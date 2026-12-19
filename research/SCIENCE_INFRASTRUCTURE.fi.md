@@ -1,6 +1,4 @@
-# TRUSTLESS SCIENCE
-
-## Leima ja tieteen seuraava infrastruktuuri
+# Trustless Science – Leima ja tieteen seuraava infrastruktuuri
 
 *Riippumaton havainnointi, agenttitiede, kumuloituva todentamispääoma ja ihmiskunnan tieteellisen yhteistyön uudelleenorganisointi*
 

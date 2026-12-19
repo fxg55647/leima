@@ -1,6 +1,4 @@
-# TRUSTLESS SCIENCE
-
-## Leima and the next infrastructure for science
+# Trustless Science – Leima and the next infrastructure for science
 
 *Independent observation, science with AI agents, cumulative verification capital and the reorganization of global scientific collaboration*
 

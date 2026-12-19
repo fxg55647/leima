@@ -1708,12 +1708,12 @@ async def doc_page(request: Request, name: str):
             "trustless-science": "Table of contents",
             "trustless-science-fi": "Sisällysluettelo",
         }.get(name)
-        # The first H2 is the subtitle, before the article sections.
-        sections = parser.toc_tokens[0]["children"][1:] if toc_label and parser.toc_tokens else []
+        sections = parser.toc_tokens[0]["children"] if toc_label and parser.toc_tokens else []
         content = _fix_doc_links(content)
         front_matter = ""
-        for section in sections:
+        for index, section in enumerate(sections):
             if section["name"].startswith("1. "):
+                sections = sections[index:]
                 before, heading, after = content.partition(f'<h2 id="{section["id"]}"')
                 if heading:
                     front_matter, content = before, heading + after

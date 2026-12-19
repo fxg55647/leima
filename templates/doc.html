@@ -82,7 +82,9 @@
 
 {% block main_content %}
   <div class="doc-wrap">
+    {% if not toc_label %}
     <div class="doc-heading">{{ title }}</div>
+    {% endif %}
     {% if front_matter %}
     <div class="prose">{{ front_matter | safe }}</div>
     {% endif %}
