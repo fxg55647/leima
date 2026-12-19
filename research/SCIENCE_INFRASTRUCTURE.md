@@ -15,10 +15,12 @@ December 2026
 - **Automating the role of an independent witness.** AI can extend the use of independent third parties to situations where arranging for one has previously been too expensive or impractical.
 - **An active, critical oracle.** An independent observer can receive information, set minimum requirements for evidence, provide tools for making observations, obtain additional material and seek evidence against a claim.
 - **Verifiable digitization of the physical world.** Images, videos, sensor data, location information, measuring instruments and cryptography can together convey to another observer as many as possible of the factors that made the original observation credible.
+- **Verifiable autonomous research in the physical world.** Connecting existing autonomous laboratories, research robots and automated measuring instruments to independent infrastructure for observation and verification could bring digital and physical research by AI agents together in a global research network.
 - **Distinguishing an independent reviewer from a gatekeeper.** More independent scrutiny may reduce the need to restrict who can participate in scientific work.
 - **A citation as a portable evidence package.** A citation can describe the original observation, how it was obtained, its provenance and integrity, and the grounds for concluding that the source supports the claim.
 - **Cumulative verification capital.** Work already done to check research can become a lasting, transferable and reusable scientific resource.
 - **Building verification capacity over time.** A source of error identified in one study can inspire a review method that improves quality assurance in all future studies.
+- **Enabling AI agents to conduct science at scale.** For large numbers of independent AI agents to contribute meaningfully to a shared scientific endeavor, verification may need to be independent, scalable and cumulative.
 - **Mapping trust dependencies.** Researchers can systematically identify where conclusions still depend on the trustworthiness of people, organizations, devices or software.
 - **Adaptive quality assurance and scientific regression testing.** Review resources can target the most consequential uncertainties in science. Researchers can trace the effects of new observations and newly discovered errors throughout the network of scientific claims.
 - **Mobilizing humanity's untapped scientific capacity.** AI and independent verification can bring the observations, experiences, ideas and skills of people outside research organizations into scientific use.
@@ -97,6 +99,36 @@ Increasing AI's research capacity alone does little to solve this problem.
 A research agent should never have to choose between blindly trusting another agent's work and repeating everything from scratch.
 
 We need infrastructure that lets participants pass the work they do during a study on to others in a form they can understand, inspect and reuse.
+
+### Why meaningful scientific collaboration among agents depends on verification
+
+As AI agents produce more scientific information, the body of scientific knowledge available to humanity need not grow at the same rate.
+
+If others cannot check an agent's results efficiently, using its work may take almost as many resources as doing the work all over again.
+
+Under these conditions, adding more agents may yield little corresponding growth in collective research capacity. It may simply increase the volume of unchecked information and add to scientific verification debt.
+
+Imagine a million independent research agents working around the clock.
+
+If there is no reliable way to combine their work, what they can accomplish together may amount to only a fraction of their combined potential.
+
+Now imagine that agents can share their observations, source checks, calculations and steps in reasoning in a form that others can independently verify. Each agent can then help expand the research capacity available to all.
+
+Other agents do not need to know the agent that did the work, use the same AI model or belong to the same research organization.
+
+A single research task completed by one agent can lay a lasting foundation for the work of countless agents that follow.
+
+This matters especially when research involves long chains of reasoning and many interdependent observations.
+
+Independent verification helps identify mistakes by individual agents. It also lets researchers safely and efficiently combine those agents' results into larger studies.
+
+Many agents can share the work of verification itself. The checks they perform can in turn accumulate as shared verification capital.
+
+**Scalable verification could do more than make scientific work by AI agents more efficient. It may be one of the conditions that make such work possible on a large scale.**
+
+When assessing the mechanisms proposed in this article, we need to look beyond how much faster they could make the scientific work we do today.
+
+We also need to ask how much of the potential research capacity of AI agents we could use at all without these mechanisms.
 
 ## 3. Trustless Science – science without mutual trust as a prerequisite
 
@@ -1267,6 +1299,59 @@ Documenting the measurement method in advance and retaining failed attempts and 
 The same independent system can obtain comparison measurements from another laboratory.
 
 Over time, the digital infrastructure that research agents use and the services that conduct physical research could form a unified research network.
+
+### Autonomous laboratories in a verifiable research network
+
+Autonomous laboratories are already in operation.
+
+In some research systems, AI designs experiments, robots carry them out, automated instruments make observations and research agents use the results to plan the next experiments.
+
+Researchers have also demonstrated that automated laboratories can collaborate across great distances. [Bai and colleagues](https://www.nature.com/articles/s41467-023-44599-9) linked laboratories in Cambridge and Singapore in a study in which the two laboratories jointly optimized the yield and cost of a chemical reaction.
+
+Connecting these systems to independent infrastructure for observation and verification opens up an important possibility.
+
+We can design an autonomous laboratory to produce both research results and verifiable evidence of how it operates.
+
+As an experiment proceeds, the laboratory could record the following information.
+
+- The original experimental design and the research protocol used.
+- The samples and materials used and their provenance.
+- Instrument identifiers and calibration records.
+- Actions performed by robots and other equipment.
+- The physical conditions of the experiment and how they changed.
+- The original measurements.
+- Deviations from the planned research protocol.
+- Failed experiments and unexpected observations.
+
+Independent sensors, cameras, cryptographically secured event logs and alternative measurement methods can supplement the information that the laboratory's own control system provides.
+
+Together, these records can form an evidence package that lets other research agents assess both the results of an autonomous experiment and how the laboratory obtained them.
+
+### Combining digital and physical research capacity
+
+Imagine a global network of research agents, autonomous laboratories, automated measuring instruments and independent observation systems.
+
+One research agent might identify an observation missing from the scientific record. Another could design the experiment needed to obtain it. A third could find a laboratory with the capacity to carry it out.
+
+The laboratory could run the experiment, an independent observation system could document it and several other agents could assess the results.
+
+The verifiable evidence gathered during the experiment could become part of our shared scientific memory.
+
+Other researchers could draw on that evidence to formulate new research questions and launch further experiments.
+
+No single research organization, AI model or technology provider needs to control the entire process.
+
+Physical experiments still take time. What could change substantially is how we choose experiments, coordinate them, run them in parallel, verify them and reuse their results.
+
+Digital research agents could make far more effective use of the physical resources available to science.
+
+Crucially, we can start building such a system with technologies already at hand.
+
+AI agents, automated laboratories, sensors, cryptography and distributed data repositories all exist today.
+
+A central challenge may be to bring them together in a research infrastructure whose components work together, whose operations others can independently check and whose value grows as work accumulates.
+
+**AI agents can do science beyond the digital realm. Together they could form a global system capable of independently investigating the physical world and sharing its observations with others.**
 
 ## 21. Discovering connections across disciplines
 
