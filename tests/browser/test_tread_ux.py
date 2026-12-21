@@ -189,3 +189,19 @@ def test_older_sample_is_explained_when_live_commit_changes(page, live_url, stat
     page.goto(live_url + '/app')
     expect(page.locator('#tread-text')).to_contain_text('waiting for a verification sample for the live release')
     expect(page.locator('#tread-text')).not_to_contain_text('deploy matches git')
+
+
+def test_staging_preview_still_warns_about_monitor_files(page, live_url, status):
+    page.route('https://staging.leima.io/app', lambda route: route.fulfill(
+        response=page.request.get(live_url + '/app')))
+    status['monitor']['sys_env_mismatches'] = {
+        'VERCEL_ENV': {'actual': 'preview'},
+        'VERCEL_GIT_COMMIT_REF': {'actual': 'staging'},
+    }
+    page.goto('https://staging.leima.io/app')
+    expect(page.locator('#tread-text')).to_contain_text('staging preview')
+    expect(page.locator('#tread-text')).not_to_contain_text('Danger')
+    status['monitor'].update(ok=False, changed=['tread_check.py'])
+    refresh(page)
+    expect(page.locator('#tread-text')).to_contain_text('github files changed')
+    expect(page.locator('#tread-modal-overlay')).to_be_visible()

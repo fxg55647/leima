@@ -422,7 +422,8 @@
     }
 
     // Temporary rollout setting. The status bar still displays TREAD warnings.
-    const treadModalEnabled = window.location.hostname === 'staging.leima.io' ||
+    const isStagingHost = window.location.hostname === 'staging.leima.io';
+    const treadModalEnabled = isStagingHost ||
       {{ tread_modal_enabled | default(false) | tojson }};
     function showWarning(key, message, opts) {
       if (!treadModalEnabled) return;
@@ -537,7 +538,12 @@
           }
         }
 
-        const environmentMismatch = Object.keys(monitor?.sys_env_mismatches || {}).length > 0;
+        const environmentMismatches = monitor?.sys_env_mismatches || {};
+        const stagingPreview = isStagingHost && environmentMismatches.VERCEL_ENV?.actual === 'preview';
+        const environmentMismatch = Object.entries(environmentMismatches).some(([key, info]) =>
+          !stagingPreview || (key !== 'VERCEL_ENV' &&
+            !(key === 'VERCEL_GIT_COMMIT_REF' && info.actual === 'staging'))
+        );
         if (environmentMismatch) {
           environmentChanged = true;
           _lsSet('leima_environment_changed');
@@ -560,7 +566,7 @@
           fadeSet(row('Danger', '#ff6b6b', 'mismatch'), 'danger'); return;
         }
 
-        if (environmentChanged) {
+        if (environmentChanged && (!stagingPreview || environmentMismatch)) {
           const preview = monitor?.sys_env_mismatches?.VERCEL_ENV?.actual === 'preview';
           const reason = preview ? 'preview reported — production unverified' : 'production environment mismatch';
           if (!environmentMismatch && monitor?.ok === true) {
@@ -573,6 +579,7 @@
           return;
         }
         const warnings = [];
+        if (stagingPreview) warnings.push('staging preview — production unverified');
         if (!d) warnings.push('/version unreachable');
         if (monitor?.deploy_incoming || monitor?.pre_deploy_active)
           warnings.push(monitor.review_in_progress ? 'code review in progress — deploy imminent' : 'deploy incoming');
