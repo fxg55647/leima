@@ -6,8 +6,7 @@ pytestmark = pytest.mark.browser
 
 
 @pytest.fixture
-def status(page, app_module, monkeypatch):
-    monkeypatch.setitem(app_module.templates.env.globals, 'tread_modal_enabled', True)
+def status(page):
     state = {'tread': {'ok': True, 'cron_fresh': True, 'deployment_ok': True,
                        'review_ok': True, 'disabled_workflows': [], 'vercel_deploying': False,
                        'expected_commit': 'a'*40, 'vercel_deployed_commit': 'a'*40, 'checked_at': '2026-09-20 10:00:00 UTC'},

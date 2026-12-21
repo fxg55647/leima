@@ -423,11 +423,7 @@
       return { changed: changed.length ? changed : null, verified: !changed.length && prev.verified === true };
     }
 
-    // Temporary rollout setting. The status bar still displays TREAD warnings.
-    const treadModalEnabled = isStagingHost ||
-      {{ tread_modal_enabled | default(false) | tojson }};
     function showWarning(key, message, opts) {
-      if (!treadModalEnabled) return;
       if (isSuppressed(key)) return;
       const now = Date.now();
       if (lastModalKey === key && now - lastModalShownAt < REPEAT_INTERVAL_MS) return;
