@@ -604,7 +604,11 @@
           if (monitor.vercel_api_error !== false) warnings.push('Vercel API unavailable');
           if (monitor.github_actions_error !== false) warnings.push('GitHub Actions API unavailable');
         }
-        if (!/^[0-9a-f]{40}$/.test(p.expected_commit) || p.expected_commit !== p.vercel_deployed_commit ||
+        const sampleBehind = /^[0-9a-f]{40}$/.test(monitor?.live_commit) &&
+            p.deployment_ok === true && p.expected_commit === p.vercel_deployed_commit &&
+            p.vercel_deployed_commit !== monitor.live_commit;
+        if (sampleBehind) warnings.push('waiting for a verification sample for the live release');
+        else if (!/^[0-9a-f]{40}$/.test(p.expected_commit) || p.expected_commit !== p.vercel_deployed_commit ||
             monitor?.live_commit !== p.expected_commit || monitor?.deploying !== false ||
             p.ok !== true || p.deployment_ok !== true || p.cron_fresh !== true ||
             !Array.isArray(p.disabled_workflows) || p.vercel_deploying !== false)
