@@ -173,9 +173,19 @@ def test_visible_acceptance_only_covers_verified_files(page, live_url, status, w
     expect(page.locator('#tread-modal-verify')).to_be_hidden()
     accept.click()
     expect(page.locator('#tread-text')).to_contain_text('deploy matches git')
+    # An older tab can refresh the shared baseline without recording approval.
+    page.evaluate('''() => localStorage.setItem('leima_git_tree_v4',
+        JSON.stringify({ts: Date.now(), hashes: {'tread_check.py': 'original'}}))''')
     page.reload()
     expect(page.locator('#tread-text')).to_contain_text('deploy matches git')
     status['monitor']['hashes']['tread_check.py'] = 'another version'
     refresh(page)
     expect(page.locator('#tread-modal-body')).to_contain_text('tread_check.py')
     expect(accept).to_be_visible()
+
+
+def test_older_sample_is_explained_when_live_commit_changes(page, live_url, status):
+    status['monitor']['live_commit'] = 'b' * 40
+    page.goto(live_url + '/app')
+    expect(page.locator('#tread-text')).to_contain_text('waiting for a verification sample for the live release')
+    expect(page.locator('#tread-text')).not_to_contain_text('deploy matches git')

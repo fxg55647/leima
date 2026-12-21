@@ -404,22 +404,26 @@
     }
     // Keep the last accepted baseline across quiet periods.
     const GIT_TREE_LS_KEY = 'leima_git_tree_v4';
+    const VERIFIED_TREE_LS_KEY = 'leima_verified_monitor_tree';
     function acceptGitTreeBaseline(hashes, verified = false) {
       try {
-        localStorage.setItem(GIT_TREE_LS_KEY, JSON.stringify({ ts: Date.now(), hashes, verified }));
+        // Older tabs can refresh the original baseline. Keep explicit approval separate.
+        const key = verified ? VERIFIED_TREE_LS_KEY : GIT_TREE_LS_KEY;
+        localStorage.setItem(key, JSON.stringify({ ts: Date.now(), hashes, verified }));
         return true;
       } catch { return false; }
     }
     function checkGitTree(hashes) {
       let prev = null;
-      try { const s = localStorage.getItem(GIT_TREE_LS_KEY); if (s) prev = JSON.parse(s); } catch {}
+      try { const s = localStorage.getItem(VERIFIED_TREE_LS_KEY) || localStorage.getItem(GIT_TREE_LS_KEY); if (s) prev = JSON.parse(s); } catch {}
       if (!prev || !prev.hashes) { acceptGitTreeBaseline(hashes); return {}; }
       const changed = [...new Set([...Object.keys(prev.hashes), ...Object.keys(hashes)])].filter(k => hashes[k] !== prev.hashes[k]);
       return { changed: changed.length ? changed : null, verified: !changed.length && prev.verified === true };
     }
 
     // Temporary rollout setting. The status bar still displays TREAD warnings.
-    const treadModalEnabled = {{ tread_modal_enabled | default(false) | tojson }};
+    const treadModalEnabled = window.location.hostname === 'staging.leima.io' ||
+      {{ tread_modal_enabled | default(false) | tojson }};
     function showWarning(key, message, opts) {
       if (!treadModalEnabled) return;
       if (isSuppressed(key)) return;
