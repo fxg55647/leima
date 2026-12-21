@@ -146,3 +146,16 @@ def test_public_retry_requires_opt_in(app_module, monkeypatch):
     monkeypatch.setattr(app_module.http_requests, 'get', denied)
     assert app_module._fetch_monitor_hashes('test') is None
     assert len(calls) == 1
+
+
+@pytest.mark.parametrize('resource', ['version', 'tread-monitor'])
+def test_staging_relays_production_signal(client, app_module, monkeypatch, resource):
+    payload = {'ok': False, 'sys_env_mismatches': {'VERCEL_ENV': {'actual': 'preview'}}}
+    def get(url, **kwargs):
+        assert url == f'https://leima.io/{resource}'
+        assert kwargs['allow_redirects'] is False
+        return SimpleNamespace(status_code=200, json=lambda: payload)
+    monkeypatch.setattr(app_module.http_requests, 'get', get)
+    path = f'/_staging/tread/{resource}'
+    assert client.get(path, headers={'Host': 'staging.leima.io'}).json() == payload
+    assert client.get(path, headers={'Host': 'leima.io'}).status_code == 404

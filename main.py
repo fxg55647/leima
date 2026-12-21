@@ -1369,6 +1369,25 @@ async def tread_cron(request: Request):
         return JSONResponse({"dispatched": False, "error": str(e)}, status_code=500)
 
 
+@app.get("/_staging/tread/{resource}")
+async def staging_tread_signal(request: Request, resource: str):
+    """Relay public production signals for the staging status bar."""
+    if request.url.hostname != "staging.leima.io" or resource not in {"version", "tread-monitor"}:
+        raise HTTPException(status_code=404)
+    try:
+        upstream = await run_in_threadpool(
+            http_requests.get, f"https://leima.io/{resource}",
+            params={"_": int(time.time())}, timeout=7, allow_redirects=False,
+        )
+        if upstream.status_code == 200:
+            payload = upstream.json()
+            if isinstance(payload, dict):
+                return JSONResponse(payload, headers={"Cache-Control": "no-store"})
+    except (http_requests.RequestException, ValueError):
+        pass
+    raise HTTPException(status_code=502, detail="Production TREAD signal unavailable")
+
+
 @app.get("/tread-monitor")
 async def tread_monitor():
     try:

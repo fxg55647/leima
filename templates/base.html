@@ -368,7 +368,9 @@
     const _DEPLOY_LS_KEY = 'leima_deploy_start';
     let _gitTreeDanger = _lsGet('leima_monitor_changed');
     function _lsGet(key) { try { return !!localStorage.getItem(key); } catch { return false; } }
-    let environmentChanged = _lsGet('leima_environment_changed');
+    const isStagingHost = window.location.hostname === 'staging.leima.io';
+    const environmentWarningKey = isStagingHost ? 'leima_production_environment_changed' : 'leima_environment_changed';
+    let environmentChanged = _lsGet(environmentWarningKey);
     let observedDeploy = _lsGet('leima_observed_deploy');
     let expectedBuild = null;
     let gapSeen = _lsGet('leima_tread_gap');
@@ -422,7 +424,6 @@
     }
 
     // Temporary rollout setting. The status bar still displays TREAD warnings.
-    const isStagingHost = window.location.hostname === 'staging.leima.io';
     const treadModalEnabled = isStagingHost ||
       {{ tread_modal_enabled | default(false) | tojson }};
     function showWarning(key, message, opts) {
@@ -485,7 +486,7 @@
     }
     async function readSignal(path) {
       try {
-        const response = await fetch(path + '?_=' + Date.now(), {
+        const response = await fetch((isStagingHost ? '/_staging/tread' : '') + path + '?_=' + Date.now(), {
           cache: 'no-store', signal: AbortSignal.timeout(9000)
         });
         return response.ok ? await response.json() : null;
@@ -538,15 +539,10 @@
           }
         }
 
-        const environmentMismatches = monitor?.sys_env_mismatches || {};
-        const stagingPreview = isStagingHost && environmentMismatches.VERCEL_ENV?.actual === 'preview';
-        const environmentMismatch = Object.entries(environmentMismatches).some(([key, info]) =>
-          !stagingPreview || (key !== 'VERCEL_ENV' &&
-            !(key === 'VERCEL_GIT_COMMIT_REF' && info.actual === 'staging'))
-        );
+        const environmentMismatch = Object.keys(monitor?.sys_env_mismatches || {}).length > 0;
         if (environmentMismatch) {
           environmentChanged = true;
-          _lsSet('leima_environment_changed');
+          _lsSet(environmentWarningKey);
         }
         if (_gitTreeDanger) {
           const files = localChanged || (monitor && monitor.changed) || [];
@@ -566,20 +562,19 @@
           fadeSet(row('Danger', '#ff6b6b', 'mismatch'), 'danger'); return;
         }
 
-        if (environmentChanged && (!stagingPreview || environmentMismatch)) {
+        if (environmentChanged) {
           const preview = monitor?.sys_env_mismatches?.VERCEL_ENV?.actual === 'preview';
           const reason = preview ? 'preview reported — production unverified' : 'production environment mismatch';
           if (!environmentMismatch && monitor?.ok === true) {
             showWarning('environment_changed', 'This tab observed unexpected production settings.', {
               instructions: 'Verify the production domain, repository and branch independently.',
-              onAccept: () => { environmentChanged = false; _lsDel('leima_environment_changed'); }
+              onAccept: () => { environmentChanged = false; _lsDel(environmentWarningKey); }
             });
           }
           fadeSet(row('Danger', '#ff6b6b', reason), 'danger');
           return;
         }
         const warnings = [];
-        if (stagingPreview) warnings.push('staging preview — production unverified');
         if (!d) warnings.push('/version unreachable');
         if (monitor?.deploy_incoming || monitor?.pre_deploy_active)
           warnings.push(monitor.review_in_progress ? 'code review in progress — deploy imminent' : 'deploy incoming');
